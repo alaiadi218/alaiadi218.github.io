@@ -4,14 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PiQuiz — Awareness &amp; Security Arena</title>
-  <script src="https://sdk.minepi.com/pi-sdk.js"></script>
+  <script src="https://sdk.minepi.com/pi-sdk.js" async></script>
   <style>
     :root {
       --bg-dark: #090612;
       --bg-mid: #160d2b;
       --bg-end: #0f172a;
-      --panel: rgba(24, 16, 44, 0.9);
-      --panel-border: rgba(192, 132, 252, 0.24);
+      --panel: rgba(24, 16, 44, 0.92);
+      --panel-border: rgba(192, 132, 252, 0.28);
       --text: #f8fafc;
       --muted: #b8b0cc;
       --purple: #8b3dff;
@@ -32,6 +32,12 @@
       padding: 0;
     }
 
+    button {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      font-family: inherit;
+    }
+
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       min-height: 100vh;
@@ -43,7 +49,7 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 16px 14px 30px;
+      padding: 16px 14px 36px;
     }
 
     .container {
@@ -160,7 +166,7 @@
 
     .auth-msg {
       font-size: 0.8rem;
-      color: var(--muted);
+      color: var(--teal);
       min-height: 18px;
     }
 
@@ -187,7 +193,7 @@
     }
 
     .track-item.selected {
-      background: rgba(139, 61, 255, 0.22);
+      background: rgba(139, 61, 255, 0.24);
       border-color: var(--purple-light);
     }
 
@@ -216,23 +222,30 @@
 
     .btn-main {
       width: 100%;
-      padding: 13px 16px;
+      padding: 14px 16px;
       border: none;
       border-radius: var(--radius-md);
       background: linear-gradient(135deg, var(--purple), #6d28d9);
       color: #fff;
-      font-size: 0.95rem;
+      font-size: 0.96rem;
       font-weight: 700;
       cursor: pointer;
+    }
+
+    .btn-main:active,
+    .btn-alt:active,
+    .track-item:active,
+    .opt-btn:active {
+      transform: scale(0.99);
     }
 
     .btn-alt {
       width: 100%;
       margin-top: 8px;
-      padding: 11px 14px;
+      padding: 12px 14px;
       border-radius: var(--radius-md);
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       color: var(--text);
       font-size: 0.88rem;
       font-weight: 600;
@@ -299,11 +312,6 @@
       cursor: pointer;
     }
 
-    .opt-btn:hover:not(:disabled) {
-      border-color: var(--purple-light);
-      background: rgba(139, 61, 255, 0.14);
-    }
-
     .opt-btn.correct {
       background: var(--ok-bg);
       border-color: var(--ok-line);
@@ -318,7 +326,7 @@
       margin-top: 14px;
       padding: 13px;
       border-radius: var(--radius-md);
-      background: rgba(15, 23, 42, 0.78);
+      background: rgba(15, 23, 42, 0.85);
       border-left: 4px solid var(--gold);
     }
 
@@ -398,7 +406,6 @@
       </div>
     </header>
 
-    <!-- Entry & Mode Selection Screen -->
     <section class="card" id="entryScreen">
       <h1 class="title">Awareness &amp; Security Arena</h1>
       <p class="subtitle">
@@ -408,7 +415,7 @@
       <div class="auth-box" id="authBox">
         <button class="btn-main" id="piLoginBtn" type="button">Sign In with Pi</button>
         <button class="btn-alt" id="guestBtn" type="button">Continue as Guest</button>
-        <p class="auth-msg" id="authMsg"></p>
+        <p class="auth-msg" id="authMsg">Ready — choose a track and tap Start Quiz Run.</p>
       </div>
 
       <div class="tracks" id="trackGroup">
@@ -438,7 +445,6 @@
       <button class="btn-main" id="startRunBtn" type="button">Start Quiz Run</button>
     </section>
 
-    <!-- Active Gameplay Screen -->
     <section class="card hidden" id="gameScreen">
       <div class="progress-header">
         <span id="roundLabel">Round 1 of 8</span>
@@ -461,7 +467,444 @@
       <button class="btn-alt" id="exitRunBtn" type="button">Exit to Menu</button>
     </section>
 
-    <!-- Summary Screen -->
     <section class="card hidden" id="summaryScreen">
       <span class="q-type">Session Summary</span>
-      <h2 class="title" id="rank
+      <h2 class="title" id="rankHeading">Smart Navigator</h2>
+      <p class="subtitle" id="rankSummary"></p>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-num" id="sumScore">0</div>
+          <div class="stat-label">Points</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="sumAccuracy">0%</div>
+          <div class="stat-label">Accuracy</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="sumStreak">0</div>
+          <div class="stat-label">Top Streak</div>
+        </div>
+      </div>
+
+      <button class="btn-main" id="playAgainBtn" type="button">Play Again</button>
+      <button class="btn-alt" id="backMenuBtn" type="button">Change Track or Account</button>
+    </section>
+
+    <aside class="security-banner">
+      <strong>Security Notice:</strong> Never share your wallet passphrase or private keys with any website or message.
+    </aside>
+  </main>
+
+  <script>
+    (function () {
+      const QUESTIONS = {
+        security: [
+          {
+            type: "Security Trap",
+            question: "Someone messages you claiming you can unlock bonus rewards by typing your 24-word passphrase on an external page. What should you do?",
+            options: [
+              "Type half of the words first to see if it works",
+              "Refuse immediately and never enter your passphrase on any website",
+              "Ask an unknown account to check the page for you"
+            ],
+            correct: 1,
+            explanation: "Your wallet passphrase controls access to your wallet. Legitimate apps and support never request it."
+          },
+          {
+            type: "Link Hygiene",
+            question: "How can you reduce the risk of falling for a lookalike website or phishing link?",
+            options: [
+              "Check the exact domain carefully and open apps via Pi Browser",
+              "Click shortened links shared in public comment sections",
+              "Install random files sent by strangers"
+            ],
+            correct: 0,
+            explanation: "Attackers often use lookalike domains and urgent links. Verifying the address and environment helps keep sessions safe."
+          },
+          {
+            type: "Social Pressure",
+            question: "A message claims your account faces a sudden problem unless you share a verification code right now. What is the safest response?",
+            options: [
+              "Share the code immediately before time runs out",
+              "Never share codes; verify only through trusted official channels",
+              "Post account details publicly to get fast replies"
+            ],
+            correct: 1,
+            explanation: "Artificial urgency is a common tactic used to pressure users into handing over credentials."
+          },
+          {
+            type: "Device Safety",
+            question: "Why is keeping your browser and device updated important when using web apps?",
+            options: [
+              "Updates patch known security vulnerabilities and improve stability",
+              "Updates automatically increase quiz scores",
+              "Updates make password safety unnecessary"
+            ],
+            correct: 0,
+            explanation: "Regular updates fix security flaws in browsers and operating systems that malicious sites try to exploit."
+          }
+        ],
+        ecosystem: [
+          {
+            type: "Milestone",
+            question: "On which date is Pi Day celebrated, marking Pi Network's launch date in 2019?",
+            options: [
+              "January 1",
+              "March 14 (3/14)",
+              "December 25"
+            ],
+            correct: 1,
+            explanation: "Pi launched on March 14, 2019, aligning with Pi Day (3/14)."
+          },
+          {
+            type: "Testing Flow",
+            question: "Why do developers test apps in a Sandbox / Testnet environment before wider release?",
+            options: [
+              "To test behavior, flows, and integration safely before production",
+              "To skip testing completely",
+              "To make the app permanently read-only"
+            ],
+            correct: 0,
+            explanation: "Sandbox and Testnet environments let developers verify functionality and user experience safely."
+          },
+          {
+            type: "Transparency",
+            question: "Why is having a clear Privacy Policy useful for a web or ecosystem app?",
+            options: [
+              "It explains data handling clearly and sets honest expectations for users",
+              "It replaces testing the app itself",
+              "It blocks users from opening the app"
+            ],
+            correct: 0,
+            explanation: "Clear privacy information helps users understand what is or isn't collected and builds trust."
+          },
+          {
+            type: "Learning Design",
+            question: "What makes an educational quiz game more effective for awareness?",
+            options: [
+              "Short explanations after answers so players learn the reason behind each choice",
+              "Changing the right answer after a user clicks",
+              "Showing zero feedback until the end"
+            ],
+            correct: 0,
+            explanation: "Immediate explanations turn each round into a practical learning moment rather than guesswork."
+          }
+        ]
+      };
+
+      const SESSION_KEY = "piquiz_session_v1";
+      let session = { mode: "guest", user: null };
+      let selectedTrack = "mixed";
+      let rounds = [];
+      let idx = 0;
+      let score = 0;
+      let streak = 0;
+      let topStreak = 0;
+      let correctTotal = 0;
+
+      const entryScreen = document.getElementById("entryScreen");
+      const gameScreen = document.getElementById("gameScreen");
+      const summaryScreen = document.getElementById("summaryScreen");
+
+      const sessionStatus = document.getElementById("sessionStatus");
+      const scoreBadge = document.getElementById("scoreBadge");
+      const streakBadge = document.getElementById("streakBadge");
+      const logoutBtn = document.getElementById("logoutBtn");
+      const authBox = document.getElementById("authBox");
+      const piLoginBtn = document.getElementById("piLoginBtn");
+      const guestBtn = document.getElementById("guestBtn");
+      const authMsg = document.getElementById("authMsg");
+
+      const trackGroup = document.getElementById("trackGroup");
+      const startRunBtn = document.getElementById("startRunBtn");
+      const roundLabel = document.getElementById("roundLabel");
+      const bestLabel = document.getElementById("bestLabel");
+      const progressBar = document.getElementById("progressBar");
+      const qType = document.getElementById("qType");
+      const qText = document.getElementById("qText");
+      const optionsContainer = document.getElementById("optionsContainer");
+      const feedbackBox = document.getElementById("feedbackBox");
+      const feedbackTitle = document.getElementById("feedbackTitle");
+      const feedbackDesc = document.getElementById("feedbackDesc");
+      const nextRoundBtn = document.getElementById("nextRoundBtn");
+      const exitRunBtn = document.getElementById("exitRunBtn");
+      const playAgainBtn = document.getElementById("playAgainBtn");
+      const backMenuBtn = document.getElementById("backMenuBtn");
+
+      function initPiSdk() {
+        try {
+          if (window.Pi && typeof window.Pi.init === "function") {
+            window.Pi.init({ version: "2.0", sandbox: true });
+          }
+        } catch (_) {}
+      }
+
+      function getStorageKey() {
+        const id = session.mode === "pi" && session.user && session.user.uid
+          ? String(session.user.uid).replace(/[^a-zA-Z0-9_-]/g, "")
+          : "guest";
+        return "piquiz_best_" + id;
+      }
+
+      function loadBest() {
+        try {
+          const raw = localStorage.getItem(getStorageKey());
+          const num = Number(raw);
+          return Number.isFinite(num) && num >= 0 ? Math.floor(num) : 0;
+        } catch (_) {
+          return 0;
+        }
+      }
+
+      function saveBest(candidate) {
+        try {
+          if (candidate > loadBest()) {
+            localStorage.setItem(getStorageKey(), String(Math.floor(candidate)));
+          }
+        } catch (_) {}
+      }
+
+      function saveSession() {
+        try {
+          sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
+        } catch (_) {}
+      }
+
+      function restoreSession() {
+        try {
+          const raw = sessionStorage.getItem(SESSION_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.mode === "pi" && parsed.user && parsed.user.username) {
+            session = {
+              mode: "pi",
+              user: {
+                uid: String(parsed.user.uid || ""),
+                username: String(parsed.user.username)
+              }
+            };
+          }
+        } catch (_) {}
+      }
+
+      function refreshSessionUi() {
+        if (session.mode === "pi" && session.user) {
+          sessionStatus.textContent = "@" + session.user.username;
+          authBox.classList.add("hidden");
+          logoutBtn.classList.remove("hidden");
+        } else {
+          sessionStatus.textContent = "Guest Session";
+          authBox.classList.remove("hidden");
+          logoutBtn.classList.add("hidden");
+        }
+        scoreBadge.textContent = "Score: " + score;
+        streakBadge.textContent = "Streak: " + streak;
+        bestLabel.textContent = "Best: " + loadBest();
+      }
+
+      async function handlePiLogin() {
+        authMsg.textContent = "Connecting to Pi authentication...";
+        if (!window.Pi || typeof window.Pi.authenticate !== "function") {
+          authMsg.textContent = "Pi SDK unavailable in this browser. Tap Start Quiz Run as Guest.";
+          return;
+        }
+        try {
+          const authResult = await window.Pi.authenticate(["username"], function () {});
+          if (authResult && authResult.user && authResult.user.username) {
+            session = {
+              mode: "pi",
+              user: {
+                uid: String(authResult.user.uid || ""),
+                username: String(authResult.user.username)
+              }
+            };
+            saveSession();
+            authMsg.textContent = "";
+            refreshSessionUi();
+          } else {
+            authMsg.textContent = "Sign-in cancelled. Guest mode is ready.";
+          }
+        } catch (_) {
+          authMsg.textContent = "Sign-in unavailable here. Guest mode is ready.";
+        }
+      }
+
+      function handleGuestContinue() {
+        session = { mode: "guest", user: null };
+        saveSession();
+        authMsg.textContent = "Guest mode confirmed — tap Start Quiz Run below.";
+        refreshSessionUi();
+      }
+
+      function handleLogout() {
+        session = { mode: "guest", user: null };
+        try {
+          sessionStorage.removeItem(SESSION_KEY);
+        } catch (_) {}
+        score = 0;
+        streak = 0;
+        authMsg.textContent = "Signed out.";
+        refreshSessionUi();
+        showView(entryScreen);
+      }
+
+      function showView(target) {
+        entryScreen.classList.add("hidden");
+        gameScreen.classList.add("hidden");
+        summaryScreen.classList.add("hidden");
+        target.classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function shuffle(list) {
+        const arr = list.slice();
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const temp = arr[i];
+          arr[i] = arr[j];
+          arr[j] = temp;
+        }
+        return arr;
+      }
+
+      function buildRounds(track) {
+        if (track === "security") return shuffle(QUESTIONS.security);
+        if (track === "ecosystem") return shuffle(QUESTIONS.ecosystem);
+        return shuffle(QUESTIONS.security.concat(QUESTIONS.ecosystem));
+      }
+
+      function startQuiz() {
+        rounds = buildRounds(selectedTrack);
+        idx = 0;
+        score = 0;
+        streak = 0;
+        topStreak = 0;
+        correctTotal = 0;
+        refreshSessionUi();
+        showView(gameScreen);
+        renderQuestion();
+      }
+
+      function renderQuestion() {
+        const current = rounds[idx];
+        const total = rounds.length;
+
+        roundLabel.textContent = "Round " + (idx + 1) + " of " + total;
+        progressBar.style.width = ((idx / total) * 100) + "%";
+        qType.textContent = current.type;
+        qText.textContent = current.question;
+        feedbackBox.classList.add("hidden");
+        optionsContainer.textContent = "";
+
+        current.options.forEach(function (label, optionIndex) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt-btn";
+          btn.textContent = label;
+          btn.addEventListener("click", function () {
+            selectOption(optionIndex, btn);
+          });
+          optionsContainer.appendChild(btn);
+        });
+      }
+
+      function selectOption(chosenIndex, chosenBtn) {
+        const current = rounds[idx];
+        const buttons = optionsContainer.querySelectorAll(".opt-btn");
+        buttons.forEach(function (b) {
+          b.disabled = true;
+        });
+
+        const right = chosenIndex === current.correct;
+        buttons[current.correct].classList.add("correct");
+
+        if (right) {
+          streak += 1;
+          topStreak = Math.max(topStreak, streak);
+          correctTotal += 1;
+          const points = 100 + (streak - 1) * 20;
+          score += points;
+          feedbackTitle.textContent = "Correct (+" + points + " pts)";
+        } else {
+          streak = 0;
+          chosenBtn.classList.add("wrong");
+          feedbackTitle.textContent = "Not Quite — Key Takeaway";
+        }
+
+        saveBest(score);
+        refreshSessionUi();
+
+        feedbackDesc.textContent = current.explanation;
+        nextRoundBtn.textContent = idx + 1 === rounds.length ? "View Summary" : "Next Round";
+        feedbackBox.classList.remove("hidden");
+      }
+
+      function finishQuiz() {
+        progressBar.style.width = "100%";
+        const accuracy = rounds.length > 0 ? Math.round((correctTotal / rounds.length) * 100) : 0;
+
+        document.getElementById("sumScore").textContent = String(score);
+        document.getElementById("sumAccuracy").textContent = accuracy + "%";
+        document.getElementById("sumStreak").textContent = String(topStreak);
+
+        const rankHeading = document.getElementById("rankHeading");
+        const rankSummary = document.getElementById("rankSummary");
+
+        if (accuracy >= 85) {
+          rankHeading.textContent = "Pi Security Sentinel";
+          rankSummary.textContent = "Strong awareness across security scenarios and ecosystem concepts.";
+        } else if (accuracy >= 55) {
+          rankHeading.textContent = "Smart Navigator";
+          rankSummary.textContent = "Good progress—review the explanations to build even stronger habits.";
+        } else {
+          rankHeading.textContent = "Awareness Explorer";
+          rankSummary.textContent = "A great starting point—replay anytime to sharpen your security instincts.";
+        }
+
+        showView(summaryScreen);
+      }
+
+      trackGroup.addEventListener("click", function (ev) {
+        const item = ev.target.closest(".track-item");
+        if (!item) return;
+        selectedTrack = item.getAttribute("data-track") || "mixed";
+        trackGroup.querySelectorAll(".track-item").forEach(function (el) {
+          el.classList.remove("selected");
+        });
+        item.classList.add("selected");
+      });
+
+      piLoginBtn.addEventListener("click", handlePiLogin);
+      guestBtn.addEventListener("click", handleGuestContinue);
+      logoutBtn.addEventListener("click", handleLogout);
+      startRunBtn.addEventListener("click", startQuiz);
+
+      nextRoundBtn.addEventListener("click", function () {
+        if (idx + 1 < rounds.length) {
+          idx += 1;
+          renderQuestion();
+        } else {
+          finishQuiz();
+        }
+      });
+
+      exitRunBtn.addEventListener("click", function () {
+        streak = 0;
+        refreshSessionUi();
+        showView(entryScreen);
+      });
+
+      playAgainBtn.addEventListener("click", startQuiz);
+      backMenuBtn.addEventListener("click", function () {
+        refreshSessionUi();
+        showView(entryScreen);
+      });
+
+      restoreSession();
+      initPiSdk();
+      refreshSessionUi();
+    })();
+  </script>
+</body>
+</html>
