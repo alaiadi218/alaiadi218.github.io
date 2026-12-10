@@ -114,30 +114,40 @@ body{
   margin-bottom:12px
 }
 .hero-title-pi{font-size:2.65rem;color:var(--gold2)}
-.hero-title-quiz{font-size:1.5rem;color:var(--text);font-weight:700}
+.hero-title-quiz{font-size:1.5rem;color:#ffffff;font-weight:700}
 .hero-subtitle{
-  font-size:1.02rem;line-height:1.9;color:var(--muted);max-width:440px;margin:0 auto 16px
+  font-size:1.02rem;line-height:1.9;color:var(--muted);max-width:440px;margin:0 auto 22px
 }
-.mode-switch-row{
-  display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px
+.pace-picker{
+  margin-top:14px;padding:16px 14px;border-radius:20px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,216,110,.32);
+  animation:enter .25s ease
 }
-.mode-btn{
-  padding:10px 12px;border-radius:14px;
-  border:1px solid rgba(255,216,110,.26);
-  background:rgba(255,255,255,.05);
-  color:var(--muted);font-size:.88rem;font-weight:800;cursor:pointer;transition:.2s
+.pace-title{font-size:1.04rem;font-weight:800;color:var(--gold2);margin-bottom:6px}
+.pace-desc{font-size:.88rem;color:var(--muted);margin-bottom:14px;line-height:1.65}
+.pace-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pace-btn{
+  border:none;border-radius:15px;padding:13px 12px;font-size:.96rem;font-weight:800;
+  cursor:pointer;transition:.2s;line-height:1.4
 }
-.mode-btn.active{
-  background:rgba(255,216,110,.16);
-  border-color:var(--gold2);
-  color:var(--gold2)
+.pace-btn.fast{
+  color:#11261a;
+  background:linear-gradient(135deg,#9effc8,#28dc7c 55%,#149e52);
+  box-shadow:0 8px 18px rgba(40,220,124,.24)
 }
-.pioneer-strip{
-  margin-bottom:16px;padding:10px 12px;border-radius:14px;
-  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.11);
-  font-size:.84rem;color:var(--muted);line-height:1.65
+.pace-btn.slow{
+  color:#211504;
+  background:linear-gradient(135deg,var(--gold3),var(--gold2) 45%,var(--gold));
+  box-shadow:0 8px 18px rgba(228,189,78,.24)
 }
-.pioneer-strip strong{color:var(--green2)}
+.pace-btn:hover{transform:translateY(-2px);filter:brightness(1.05)}
+.pace-sub{display:block;font-size:.76rem;font-weight:700;opacity:.85;margin-top:2px}
+.cancel-pace-btn{
+  margin-top:10px;width:100%;border:none;background:transparent;color:var(--muted);
+  font-size:.86rem;font-weight:700;cursor:pointer;padding:6px
+}
+.cancel-pace-btn:hover{color:var(--text);text-decoration:underline}
+
 .primary-btn{
   width:100%;border:0;border-radius:17px;padding:15px 18px;color:#211504;
   background:linear-gradient(135deg,var(--gold3),var(--gold2) 35%,var(--gold) 72%,#ad801d);
@@ -298,19 +308,18 @@ body:not(.night-mode){background:radial-gradient(circle at 18% 8%,rgba(255,216,1
 body:not(.night-mode) .result-title{color:#1b122b}
 body:not(.night-mode) .app-container{background:linear-gradient(155deg,rgba(255,255,255,.94),rgba(246,242,255,.92));border-color:rgba(198,152,28,.35);box-shadow:0 22px 60px rgba(68,42,120,.14)}
 body:not(.night-mode) .brand-pi{background-image:linear-gradient(135deg,#9a6300 0%,#d49b00 100%)}
-body:not(.night-mode) .brand-quiz,.hero-title-quiz{color:#2d2144}
+body:not(.night-mode) .brand-quiz,body:not(.night-mode) .hero-title-quiz{color:#2d2144}
 body:not(.night-mode) .pi-user-status{color:#9a6300}
 body:not(.night-mode) .pi-login-btn{color:#128c49}
 body:not(.night-mode) .plain-icon-btn{color:#6d35d8}
 body:not(.night-mode) .plain-icon-btn:hover{color:#b87f00;background:transparent}
 body:not(.night-mode) .pi-circle-badge{background:radial-gradient(circle at 35% 25%,#ffffff,#ece3ff 72%);border-color:rgba(109,53,216,.16);box-shadow:0 0 0 5px rgba(212,163,34,.22),0 14px 32px rgba(109,53,216,.16)}
 body:not(.night-mode) .pi-symbol-glyph{color:#b87f00;text-shadow:0 2px 12px rgba(212,163,34,.28)}
-body:not(.night-mode) .hero-subtitle,body:not(.night-mode) .meta-row,body:not(.night-mode) .timer,body:not(.night-mode) .quick-note,body:not(.night-mode) .result-sub,body:not(.night-mode) .stat span,body:not(.night-mode) .footer-meta,body:not(.night-mode) .pioneer-strip,body:not(.night-mode) .mode-btn{color:#574b6e}
-body:not(.night-mode) .mode-btn.active{color:#9a6300;background:rgba(212,163,34,.14);border-color:#b47600}
-body:not(.night-mode) .stage-label-chip,body:not(.night-mode) .stat b,body:not(.night-mode) .step-badge,.grade-chip,.footer-links-row a{color:#b47600}
+body:not(.night-mode) .hero-subtitle,body:not(.night-mode) .meta-row,body:not(.night-mode) .timer,body:not(.night-mode) .quick-note,body:not(.night-mode) .result-sub,body:not(.night-mode) .stat span,body:not(.night-mode) .footer-meta,body:not(.night-mode) .pace-desc,body:not(.night-mode) .cancel-pace-btn{color:#574b6e}
+body:not(.night-mode) .stage-label-chip,body:not(.night-mode) .stat b,body:not(.night-mode) .step-badge,.grade-chip,.footer-links-row a,.pace-title{color:#b47600}
 body:not(.night-mode) .progress-bar-bg{background:rgba(22,163,87,.14);border-color:rgba(22,163,87,.28)}
 body:not(.night-mode) .meter-num{color:#128c49}
-body:not(.night-mode) .timer,body:not(.night-mode) .quick-note,body:not(.night-mode) .stat,body:not(.night-mode) .step-card,body:not(.night-mode) .pioneer-strip{background:rgba(109,53,216,.045);border-color:rgba(109,53,216,.14)}
+body:not(.night-mode) .timer,body:not(.night-mode) .quick-note,body:not(.night-mode) .stat,body:not(.night-mode) .step-card,body:not(.night-mode) .pace-picker{background:rgba(109,53,216,.045);border-color:rgba(109,53,216,.14)}
 body:not(.night-mode) .option-btn{color:#1b122b;background:#ffffff;border-color:rgba(109,53,216,.18);box-shadow:0 4px 12px rgba(45,25,85,.05)}
 body:not(.night-mode) .option-btn:hover:not(:disabled){background:#fff9e6;border-color:#d49b00}
 body:not(.night-mode) .option-btn.correct{background:rgba(36,184,106,.16);border-color:#1ea860;color:#0b572e}
@@ -338,15 +347,25 @@ body:not(.night-mode) .ui-toast{background:#ffffff;color:#1b122b;border-color:#b
       <span class="hero-title-pi">Pi</span>
       <span class="hero-title-quiz">Quiz</span>
     </h1>
-    <p class="hero-subtitle">تحدٍّ تدريجي من أربع مراحل (سهل، متوسط، صعب، خبير) حول الأمان الرقمي، السلامة السيبرانية، العملات الرقمية، ومستقبل شبكة Pi.</p>
-    <div class="mode-switch-row" role="group" aria-label="وضع الجولة">
-      <button type="button" class="mode-btn active" id="mode-full-btn" onclick="setRunMode('full')">جولة كاملة (40 سؤالاً)</button>
-      <button type="button" class="mode-btn" id="mode-quick-btn" onclick="setRunMode('quick')">جولة سريعة (12 سؤالاً)</button>
+    <p class="hero-subtitle">تحدٍّ تدريجي من أربع مراحل حول الأمان الرقمي، السلامة السيبرانية، العملات الرقمية، ومستقبل شبكة Pi.</p>
+
+    <button class="primary-btn" id="open-pace-btn" onclick="openPacePicker()">ابدأ التحدي الآن</button>
+
+    <div id="pace-picker" class="pace-picker hidden">
+      <div class="pace-title">هل تريد تحدي سريع أم بطيء؟</div>
+      <div class="pace-desc">اختر نمط التحدي المناسب لك الآن:</div>
+      <div class="pace-actions">
+        <button type="button" class="pace-btn fast" onclick="startQuizWithPace('fast')">
+          تحدي سريع
+          <span class="pace-sub">12 سؤالاً • وقت أسرع</span>
+        </button>
+        <button type="button" class="pace-btn slow" onclick="startQuizWithPace('slow')">
+          تحدي بطيء
+          <span class="pace-sub">40 سؤالاً • وقت أوسع</span>
+        </button>
+      </div>
+      <button type="button" class="cancel-pace-btn" onclick="closePacePicker()">رجوع</button>
     </div>
-    <div class="pioneer-strip" id="pioneer-readiness-box">
-      <strong>مسار جاهزية Pioneer:</strong> اختبار عملي للوعي بالأمان الرقمي وحماية المحافظ قبل التفاعل مع تطبيقات Pi.
-    </div>
-    <button class="primary-btn" onclick="startQuiz()">ابدأ التحدي الآن</button>
   </div>
 
   <div id="quiz-screen" class="hidden quiz-wrap">
@@ -410,7 +429,7 @@ body:not(.night-mode) .ui-toast{background:#ffffff;color:#1b122b;border-color:#b
         <div class="stat"><b id="best-stat">0%</b><span>أفضل نتيجة</span></div>
       </div>
       <button class="primary-btn" onclick="goToStep(4)">التالي: كلمة الشكر والتوديع</button>
-      <button class="secondary-btn" onclick="startQuiz()">بدء جولة جديدة</button>
+      <button class="secondary-btn" onclick="openPacePickerFromResult()">بدء جولة جديدة</button>
     </div>
 
     <div id="step-farewell" class="step-card hidden">
@@ -419,7 +438,7 @@ body:not(.night-mode) .ui-toast{background:#ffffff;color:#1b122b;border-color:#b
       <div class="farewell-message" id="farewell-box">
         نشكرك على تجربة Pi Quiz واستكشاف مراحل الأمان الرقمي ومنظومة Pi. نتمنى لك تجربة موفقة ومستمرة!
       </div>
-      <button class="primary-btn" onclick="startQuiz()">لعب جولة جديدة</button>
+      <button class="primary-btn" onclick="openPacePickerFromResult()">لعب جولة جديدة</button>
     </div>
   </div>
 
@@ -559,21 +578,21 @@ const questionBank = {
   ]
 };
 
-const fullStages=[
-  {key:'tier1',name:'سهل',count:8,time:20,pts:2},
-  {key:'tier2',name:'متوسط',count:10,time:18,pts:3},
-  {key:'tier3',name:'صعب',count:12,time:15,pts:4},
-  {key:'expert',name:'خبير',count:10,time:12,pts:5}
+const slowStages=[
+  {key:'tier1',name:'سهل',count:8,time:22,pts:2},
+  {key:'tier2',name:'متوسط',count:10,time:20,pts:3},
+  {key:'tier3',name:'صعب',count:12,time:18,pts:4},
+  {key:'expert',name:'خبير',count:10,time:16,pts:5}
 ];
 
-const quickStages=[
-  {key:'tier1',name:'سهل',count:3,time:18,pts:2},
-  {key:'tier2',name:'متوسط',count:3,time:16,pts:3},
-  {key:'tier3',name:'صعب',count:3,time:14,pts:4},
-  {key:'expert',name:'خبير',count:3,time:12,pts:5}
+const fastStages=[
+  {key:'tier1',name:'سهل',count:3,time:14,pts:2},
+  {key:'tier2',name:'متوسط',count:3,time:12,pts:3},
+  {key:'tier3',name:'صعب',count:3,time:11,pts:4},
+  {key:'expert',name:'خبير',count:3,time:10,pts:5}
 ];
 
-let runMode='full';
+let selectedPace='slow';
 let currentQuestions=[],currentIndex=0,score=0,correct=0,selectedRating=0,locked=false,timerId=null,quizTimeoutId=null,timeLeft=0;
 let piInitialized=false,piUser=null,toastTimer=null;
 let soundEnabled=safeGetItem('piquiz_sound','on')!=='off',audioCtx=null;
@@ -594,19 +613,26 @@ function showToast(msg){
   toastTimer=setTimeout(()=>el.classList.remove('show'),3000);
 }
 
-function setRunMode(mode){
-  runMode=mode==='quick'?'quick':'full';
-  document.getElementById('mode-full-btn').classList.toggle('active',runMode==='full');
-  document.getElementById('mode-quick-btn').classList.toggle('active',runMode==='quick');
+function openPacePicker(){
   playClick();
+  document.getElementById('open-pace-btn').classList.add('hidden');
+  document.getElementById('pace-picker').classList.remove('hidden');
 }
 
-function updatePioneerReadiness(){
-  const box=document.getElementById('pioneer-readiness-box');
-  if(!box)return;
-  const best=Number(safeGetItem('piquiz_best','0')||0);
-  const who=piUser && piUser.username ? `@${piUser.username}` : 'زائر / معاينة';
-  box.innerHTML=`<strong>مسار جاهزية Pioneer (${who}):</strong> أعلى نتيجة مسجلة: <b>${best}%</b> — يختبر أمان المحافظ، التصيّد، وآليات شبكة Pi عبر أربع مراحل.`;
+function closePacePicker(){
+  playClick();
+  document.getElementById('pace-picker').classList.add('hidden');
+  document.getElementById('open-pace-btn').classList.remove('hidden');
+}
+
+function openPacePickerFromResult(){
+  clearQuizTimers();
+  playClick();
+  document.getElementById('result-screen').classList.add('hidden');
+  document.getElementById('quiz-screen').classList.add('hidden');
+  document.getElementById('start-screen').classList.remove('hidden');
+  document.getElementById('open-pace-btn').classList.add('hidden');
+  document.getElementById('pace-picker').classList.remove('hidden');
 }
 
 function shouldUseSandbox(){
@@ -632,7 +658,6 @@ function updatePiStatusUI(){
     if(statusEl)statusEl.textContent=hasPi?'حساب Pi غير مربوط':'وضع المعاينة';
     if(authBtn)authBtn.textContent='ربط حساب Pi';
   }
-  updatePioneerReadiness();
 }
 
 function initPiSdk(){
@@ -680,7 +705,7 @@ function recordSessionHistory(pct,grade){
     const history=JSON.parse(safeGetItem('piquiz_history','[]'));
     history.unshift({
       user:piUser && piUser.username ? piUser.username : 'guest',
-      mode:runMode,
+      pace:selectedPace,
       score,
       correct,
       total:currentQuestions.length,
@@ -709,7 +734,7 @@ function pickFromSource(source,n,seen,usedInRun){
 }
 
 function buildQuiz(){
-  const activeStages=runMode==='quick'?quickStages:fullStages;
+  const activeStages=selectedPace==='fast'?fastStages:slowStages;
   let seen=new Set();
   try{seen=new Set(JSON.parse(safeGetItem('piquiz_seen_forever','[]')));}catch(e){}
   let usedInRun=new Set();
@@ -840,7 +865,8 @@ function render(){
   wrap.className='question-stage-enter';locked=false;startTimer();
 }
 
-function startQuiz(){
+function startQuizWithPace(pace){
+  selectedPace=pace==='fast'?'fast':'slow';
   clearQuizTimers();
   playClick();
   initPiSdk();
@@ -849,6 +875,8 @@ function startQuiz(){
   surveyStars.forEach(x=>x.classList.remove('active'));
   document.getElementById('meter-value').textContent='0';
   document.getElementById('progress-fill').style.width='0%';
+  document.getElementById('pace-picker').classList.add('hidden');
+  document.getElementById('open-pace-btn').classList.remove('hidden');
   document.getElementById('start-screen').classList.add('hidden');
   document.getElementById('result-screen').classList.add('hidden');
   document.getElementById('quiz-screen').classList.remove('hidden');
@@ -932,7 +960,6 @@ function showResult(){
   let best=Math.max(Number(safeGetItem('piquiz_best','0')||0),pct);
   safeSetItem('piquiz_best',String(best));
   recordSessionHistory(pct,grade);
-  updatePioneerReadiness();
 
   document.getElementById('final-score').textContent=pct+'%';
   document.getElementById('answer-grade').textContent=grade;
