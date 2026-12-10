@@ -4,21 +4,28 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PiQuiz - تحدي ومستقبل باي نتورك</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --pi-purple: #4b246d;
-      --pi-dark: #1d0e2b;
-      --pi-card: #2a153d;
+      --pi-dark: #190b26;
+      --pi-card: #27123b;
       --pi-gold: #f5a623;
-      --pi-gold-hover: #ffb940;
+      --pi-gold-hover: #ffbe4d;
       --text-light: #ffffff;
-      --text-muted: #cbbad9;
-      --success: #2ecc71;
-      --danger: #e74c3c;
+      --text-muted: #d2c2e0;
+      --pure-green: #22c55e;
+      --pure-red: #ef4444;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Tajawal', sans-serif;
+    }
 
     body {
       background: radial-gradient(circle at top, var(--pi-purple), var(--pi-dark));
@@ -26,30 +33,34 @@
       min-height: 100vh;
       display: flex;
       justify-content: center;
-      align-items: center;
-      padding: 16px;
+      align-items: flex-start;
+      padding: 20px 16px;
+      overflow-x: hidden;
     }
 
     .app-container {
       width: 100%;
-      max-width: 480px;
-      background: rgba(42, 21, 61, 0.92);
-      border: 1px solid rgba(245, 166, 35, 0.25);
+      max-width: 520px;
+      background: rgba(39, 18, 59, 0.95);
+      border: 1px solid rgba(245, 166, 35, 0.3);
       border-radius: 24px;
       padding: 24px;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
-      backdrop-filter: blur(10px);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.5);
+    }
+
+    .bdi-inline {
+      unicode-bidi: isolate;
     }
 
     .header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
 
     .logo {
-      font-size: 1.4rem;
+      font-size: 1.45rem;
       font-weight: 800;
       color: var(--pi-gold);
       display: flex;
@@ -58,29 +69,30 @@
     }
 
     .score-badge {
-      background: rgba(245, 166, 35, 0.15);
+      background: rgba(245, 166, 35, 0.16);
       border: 1px solid var(--pi-gold);
       color: var(--pi-gold);
-      padding: 4px 14px;
+      padding: 5px 14px;
       border-radius: 20px;
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
     }
 
+    /* الشريط العلوي: يتقوى بالإجابة الصحيحة ويبقى بالخطأ، بلون أخضر خالص */
     .progress-bar-bg {
       width: 100%;
-      height: 8px;
-      background: rgba(255, 255, 255, 0.1);
+      height: 10px;
+      background: rgba(255, 255, 255, 0.12);
       border-radius: 10px;
       overflow: hidden;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .progress-bar-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, var(--pi-gold), #ffd166);
-      transition: width 0.4s ease;
+      background-color: var(--pure-green);
+      transition: width 0.35s ease, background-color 0.25s ease;
     }
 
     .meta-row {
@@ -88,146 +100,167 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 14px;
-      font-size: 0.85rem;
+      font-size: 0.88rem;
       color: var(--text-muted);
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .difficulty-tag {
-      padding: 3px 10px;
-      border-radius: 8px;
+      padding: 4px 12px;
+      border-radius: 10px;
       font-weight: 700;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
     }
-    .diff-easy { background: rgba(46, 204, 113, 0.2); color: #2ecc71; }
-    .diff-medium { background: rgba(52, 152, 219, 0.2); color: #5dade2; }
-    .diff-hard { background: rgba(245, 166, 35, 0.2); color: #f5a623; }
-    .diff-expert { background: rgba(231, 76, 60, 0.2); color: #ff6b6b; }
+    .diff-easy { background: rgba(34, 197, 94, 0.18); color: #4ade80; }
+    .diff-medium { background: rgba(59, 130, 246, 0.2); color: #60a5fa; }
+    .diff-hard { background: rgba(245, 166, 35, 0.2); color: #fbbf24; }
+    .diff-expert { background: rgba(239, 68, 68, 0.2); color: #f87171; }
 
     .question-text {
       font-size: 1.15rem;
       font-weight: 700;
-      line-height: 1.6;
-      margin-bottom: 20px;
-      min-height: 60px;
+      line-height: 1.65;
+      margin-bottom: 18px;
+      min-height: 62px;
     }
 
     .options-list {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
     .option-btn {
       background: rgba(255, 255, 255, 0.06);
       border: 1.5px solid rgba(255, 255, 255, 0.14);
       color: var(--text-light);
-      padding: 14px 16px;
+      padding: 13px 16px;
       border-radius: 14px;
       text-align: right;
-      font-size: 1rem;
-      font-weight: 600;
+      font-size: 0.98rem;
+      font-weight: 500;
+      line-height: 1.5;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
     }
 
     .option-btn:hover:not(:disabled) {
       border-color: var(--pi-gold);
-      background: rgba(245, 166, 35, 0.12);
-      transform: translateY(-2px);
+      background: rgba(245, 166, 35, 0.13);
     }
 
     .option-btn.correct {
-      background: rgba(46, 204, 113, 0.25);
-      border-color: var(--success);
-      color: #fff;
+      background-color: var(--pure-green);
+      border-color: var(--pure-green);
+      color: #062812;
+      font-weight: 700;
     }
 
     .option-btn.wrong {
-      background: rgba(231, 76, 60, 0.25);
-      border-color: var(--danger);
-      color: #fff;
+      background-color: var(--pure-red);
+      border-color: var(--pure-red);
+      color: #ffffff;
+      font-weight: 700;
     }
 
     .primary-btn {
       width: 100%;
-      margin-top: 20px;
+      margin-top: 16px;
       padding: 14px;
       border: none;
       border-radius: 14px;
       background: linear-gradient(135deg, var(--pi-gold), #e08e0b);
-      color: #1d0e2b;
+      color: #190b26;
       font-size: 1.05rem;
       font-weight: 800;
       cursor: pointer;
-      transition: transform 0.2s, opacity 0.2s;
     }
 
-    .primary-btn:hover { transform: scale(1.02); }
     .hidden { display: none !important; }
 
-    /* قسم التقييم النهائي */
+    /* قسم التقييم النهائي في الأسفل */
     .survey-box {
       text-align: center;
     }
+
     .survey-title {
       color: var(--pi-gold);
       font-size: 1.3rem;
       font-weight: 800;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
+      line-height: 1.5;
     }
+
     .survey-sub {
       color: var(--text-muted);
-      font-size: 0.9rem;
+      font-size: 0.92rem;
+      line-height: 1.6;
       margin-bottom: 18px;
     }
+
     .stars-container {
       display: flex;
       justify-content: center;
       gap: 10px;
-      margin: 12px 0 20px;
+      margin: 10px 0 18px;
       direction: ltr;
     }
+
     .star {
       font-size: 2.2rem;
       cursor: pointer;
       color: rgba(255, 255, 255, 0.2);
       transition: color 0.2s, transform 0.2s;
+      user-select: none;
     }
+
     .star.active, .star:hover {
       color: var(--pi-gold);
-      transform: scale(1.15);
+      transform: scale(1.12);
     }
+
     .poll-group {
       text-align: right;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       background: rgba(255, 255, 255, 0.04);
-      padding: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 13px;
       border-radius: 14px;
     }
+
     .poll-group label {
       display: block;
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       margin-bottom: 8px;
-      color: #f3e6ff;
+      color: #f6ecff;
+      line-height: 1.5;
     }
+
     .poll-select {
       width: 100%;
-      padding: 10px;
+      padding: 10px 12px;
       border-radius: 10px;
-      background: #1d0e2b;
+      background: #190b26;
       color: #fff;
-      border: 1px solid rgba(245, 166, 35, 0.4);
+      border: 1px solid rgba(245, 166, 35, 0.45);
       font-size: 0.9rem;
+      line-height: 1.5;
     }
+
+    .bottom-result-area {
+      margin-top: 18px;
+    }
+
     .stats-summary {
-      margin-top: 16px;
-      padding: 14px;
+      padding: 15px;
       border-radius: 14px;
-      background: rgba(46, 204, 113, 0.12);
-      border: 1px solid rgba(46, 204, 113, 0.4);
-      font-size: 0.9rem;
-      line-height: 1.7;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid var(--pure-green);
+      font-size: 0.94rem;
+      line-height: 1.75;
+      text-align: center;
     }
   </style>
 </head>
@@ -236,10 +269,12 @@
 <div class="app-container">
   <!-- شاشة البداية -->
   <div id="start-screen" style="text-align: center;">
-    <div style="font-size: 3.5rem; margin-bottom: 10px;">π</div>
-    <h1 style="color: var(--pi-gold); font-size: 1.7rem; margin-bottom: 10px;">تحدي PiQuiz المطور</h1>
-    <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; margin-bottom: 22px;">
-      اختبر معلوماتك عبر 8 مراحل متدرجة الصعوبة من السهل إلى مستوى الخبراء، وشارك في التقييم العام لمستقبل عملة Pi Network!
+    <div style="font-size: 3.4rem; color: var(--pi-gold); margin-bottom: 8px;">π</div>
+    <h1 style="color: var(--pi-gold); font-size: 1.65rem; font-weight: 800; margin-bottom: 10px;">
+      تحدي <span class="bdi-inline">PiQuiz</span> ومستقبل الشبكة
+    </h1>
+    <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.7; margin-bottom: 18px;">
+      20 سؤالاً متدرجة في 4 مراحل (6 أسئلة سهلة، 5 متوسطة، 4 صعبة، و5 أسئلة خبير بخيارات دقيقة ومتقاربة)، وفي النهاية تقييم كامل لمستقبل <span class="bdi-inline">Pi Network</span>.
     </p>
     <button class="primary-btn" onclick="startQuiz()">ابدأ التحدي الآن</button>
   </div>
@@ -247,339 +282,206 @@
   <!-- شاشة الأسئلة -->
   <div id="quiz-screen" class="hidden">
     <div class="header">
-      <div class="logo"><span>π</span> PiQuiz</div>
+      <div class="logo"><span>π</span> <span class="bdi-inline">PiQuiz</span></div>
       <div class="score-badge">النقاط: <span id="score">0</span></div>
     </div>
 
+    <!-- الشريط العلوي الأخضر -->
     <div class="progress-bar-bg">
       <div class="progress-bar-fill" id="progress-fill"></div>
     </div>
 
     <div class="meta-row">
-      <span id="question-counter">السؤال 1 من 8</span>
-      <span id="difficulty-badge" class="difficulty-tag diff-easy">مستوى: سهل</span>
+      <span id="question-counter">السؤال 1 من 20</span>
+      <span id="difficulty-badge" class="difficulty-tag diff-easy">المستوى الأول: سهل</span>
     </div>
 
     <div class="question-text" id="question-text"></div>
     <div class="options-list" id="options-list"></div>
   </div>
 
-  <!-- شاشة التقييم واستطلاع مستقبل باي نتورك -->
+  <!-- شاشة التقييم في نهاية الأسئلة بالكامل -->
   <div id="survey-screen" class="hidden survey-box">
-    <div class="survey-title">انتهت الأسئلة! نتيجتك: <span id="final-score">0</span></div>
-    <p class="survey-sub">قبل عرض الترتيب، شاركنا تقييمك الشخصي لمستقبل Pi Network (يصل تقييمك مباشرة لإدارة اللعبة):</p>
+    <div class="survey-title">
+      انتهت جميع الأسئلة! نتيجتك: <span id="final-score" class="bdi-inline">0</span>
+    </div>
+    <p class="survey-sub">
+      شاركنا تقييمك وموقفك من مستقبل <span class="bdi-inline">Pi Network</span>؛ ستظهر نتيجة التقييم أسفل القائمة فور الإرسال.
+    </p>
 
-    <div style="font-weight: 700; font-size: 0.95rem;">1. تقييمك العام لثقتك في مستقبل Pi Network:</div>
-    <div class="stars-container" id="stars-box">
-      <span class="star" data-val="1">★</span>
-      <span class="star" data-val="2">★</span>
-      <span class="star" data-val="3">★</span>
-      <span class="star" data-val="4">★</span>
-      <span class="star" data-val="5">★</span>
+    <div class="poll-group">
+      <label>1. ما هو تقييمك العام لثقتك في مستقبل <span class="bdi-inline">Pi Network</span>؟</label>
+      <div class="stars-container" id="stars-box">
+        <span class="star" data-val="1">★</span>
+        <span class="star" data-val="2">★</span>
+        <span class="star" data-val="3">★</span>
+        <span class="star" data-val="4">★</span>
+        <span class="star" data-val="5">★</span>
+      </div>
     </div>
 
     <div class="poll-group">
-      <label>2. ما هو توقعك لعملة Pi Network بحلول عام 2030؟</label>
+      <label>2. ما هو توقعك لعملة <span class="bdi-inline">Pi Network</span> بحلول عام <span class="bdi-inline">2030</span>؟</label>
       <select id="poll-2030" class="poll-select">
-        <option value="global_adoption">ستصبح عملة رقمية عالمية معتمدة في التجارة اليومية</option>
-        <option value="moderate_success">ستحقق نجاحاً متوسطاً وتستقر كمشروع جيد</option>
-        <option value="uncertain">مستقبلها غامض ويعتمد على سرعة فتح النظام البيئي</option>
-        <option value="weak">أعتقد أنها ستتراجع ولن تحقق التوقعات</option>
+        <option value="global_adoption">ستصبح عملة رقمية واسعة الاستخدام في المعاملات والخدمات</option>
+        <option value="moderate_success">ستحقق حضوراً متوسطاً ومستقراً ضمن تطبيقاتها</option>
+        <option value="uncertain">مستقبلها غير محسوم ويعتمد على توسع النظام البيئي الحقيقي</option>
+        <option value="weak">أتوقع تراجع زخمها وعدم بلوغ التوقعات المعلنة</option>
       </select>
     </div>
 
     <div class="poll-group">
-      <label>3. كيف تقيّم مستوى الأمان وحماية المحافظ في Pi Network؟</label>
+      <label>3. ما هو توقعك لمستقبل الأمان وحماية المحافظ في <span class="bdi-inline">Pi Network</span>؟</label>
       <select id="poll-security" class="poll-select">
-        <option value="very_high">قوي جداً بفضل نظام KYC وعبارة المرور</option>
-        <option value="good_needs_awareness">جيد تقنياً لكن المستخدمين بحاجة لوعي أكبر ضد الاحتيال</option>
-        <option value="needs_upgrade">يحتاج إلى ميزات أمان إضافية مثل المصادقة الثنائية المتقدمة</option>
+        <option value="strong_system">سيبقى قوياً بفضل التحقق من الهوية وبنية الشبكة</option>
+        <option value="needs_user_awareness">التقنية جيدة لكن الخطر الأكبر يظل في وعي المستخدم وحماية مفاتيحه</option>
+        <option value="needs_stronger_tools">يحتاج لتطوير إضافي في أدوات الحماية واستعادة الحسابات</option>
       </select>
     </div>
 
     <div class="poll-group">
-      <label>4. هل ترى أن مشروع Pi Network ناجح أم فاشل؟</label>
+      <label>4. هل ترى أن مشروع <span class="bdi-inline">Pi Network</span> ناجح أم فاشل؟</label>
       <select id="poll-verdict" class="poll-select">
-        <option value="strong_success">مشروع ناجح ومبتكر بفضل مجتمعه الضخم</option>
-        <option value="potential">ناجح مبدئياً لكن نجاحه النهائي مرهون بالتطبيقات الفعلية</option>
-        <option value="failed">أراه مشروعاً بطيئاً أو غير مقنع</option>
+        <option value="successful_project">مشروع ناجح ومميز بفضل حجم المجتمع وفكرة الانتشار</option>
+        <option value="conditional_success">نجاحه مرهون بتحويل المجتمع إلى نشاط اقتصادي وتطبيقات فعلية</option>
+        <option value="failed_project">أراه مشروعاً فاشلاً أو بطيئاً أكثر من اللازم</option>
       </select>
     </div>
 
-    <button class="primary-btn" id="submit-survey-btn" onclick="submitRating()">إرسال التقييم وعرض الإحصائيات</button>
-
-    <div id="community-result" class="stats-summary hidden"></div>
-    <button id="restart-btn" class="primary-btn hidden" onclick="startQuiz()" style="background: rgba(255,255,255,0.12); color: #fff;">لعب جولة جديدة بأسئلة مختلفة</button>
+    <div class="bottom-result-area" id="bottom-result-area">
+      <button class="primary-btn" id="submit-survey-btn" onclick="submitRating()">إرسال التقييم وعرض النتيجة بالأسفل</button>
+      <div id="community-result" class="stats-summary hidden"></div>
+      <button id="restart-btn" class="primary-btn hidden" onclick="startQuiz()" style="background: rgba(255,255,255,0.14); color: #fff;">
+        لعب جولة جديدة بأسئلة مختلفة
+      </button>
+    </div>
   </div>
 </div>
 
 <script>
-  // بنك الأسئلة مقسم حسب الصعوبة (20 سؤالاً متنوعاً لمنع التكرار)
+  // توليد نغمات صوتية واضحة دون الحاجة لملفات صوتية خارجية
+  let audioCtx = null;
+  function getAudioContext() {
+    if (!audioCtx) {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (Ctx) audioCtx = new Ctx();
+    }
+    if (audioCtx && audioCtx.state === "suspended") {
+      audioCtx.resume();
+    }
+    return audioCtx;
+  }
+
+  function playCorrectTone() {
+    const ctx = getAudioContext();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    const notes = [523.25, 659.25, 783.99]; // نغمة صاعدة مريحة للإجابة الصحيحة
+    notes.forEach((freq, i) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, now + i * 0.08);
+      gain.gain.setValueAtTime(0.001, now + i * 0.08);
+      gain.gain.exponentialRampToValueAtTime(0.18, now + i * 0.08 + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.16);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now + i * 0.08);
+      osc.stop(now + i * 0.08 + 0.17);
+    });
+  }
+
+  function playWrongTone() {
+    const ctx = getAudioContext();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    const notes = [260, 195]; // نغمة هابطة واضحة للإجابة الخاطئة
+    notes.forEach((freq, i) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(freq, now + i * 0.13);
+      gain.gain.setValueAtTime(0.001, now + i * 0.13);
+      gain.gain.exponentialRampToValueAtTime(0.2, now + i * 0.13 + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.13 + 0.22);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now + i * 0.13);
+      osc.stop(now + i * 0.13 + 0.23);
+    });
+  }
+
   const questionBank = {
     easy: [
-      {
-        q: "في أي عام تم إطلاق مشروع Pi Network لأول مرة؟",
-        options: ["2017", "2019", "2021", "2022"],
-        answer: 1
-      },
-      {
-        q: "في أي يوم من السنة يحتفل مجتمع باي بيوم (Pi Day) العالمي؟",
-        options: ["14 مارس (3.14)", "1 يناير", "28 يونيو", "10 أكتوبر"],
-        answer: 0
-      },
-      {
-        q: "ما هو الهدف الأساسي من عملية توثيق الهوية (KYC) في شبكة Pi؟",
-        options: ["زيادة سرعة الإنترنت", "التأكد من أن كل حساب يخص شخصاً حقيقياً ومنع الحسابات الوهمية", "تغيير لون التطبيق", "شراء الهواتف"],
-        answer: 1
-      },
-      {
-        q: "ما اسم المتصفح الرسمي الخاص بتطبيقات النظام البيئي لـ Pi؟",
-        options: ["Pi Chrome", "Pi Browser", "Pi Explorer X", "Pi Web3"],
-        answer: 1
-      },
-      {
-        q: "كم عدد الكلمات السرية التي تتكون منها عبارة استرداد محفظة Pi (Passphrase)؟",
-        options: ["12 كلمة", "18 كلمة", "24 كلمة", "32 كلمة"],
-        answer: 2
-      }
+      { q: "في أي عام بدأ مشروع Pi Network نشاطه لأول مرة؟", options: ["2017", "2019", "2021", "2023"], answer: 1 },
+      { q: "متى يوافق يوم (Pi Day) المرتبط بالثابت الرياضي π؟", options: ["14 مارس", "3 أبريل", "1 مايو", "28 يونيو"], answer: 0 },
+      { q: "ما الهدف الأساسي من خطوة توثيق الهوية (KYC) في شبكة Pi؟", options: ["تسريع شحن الهاتف", "التحقق من أن الحساب يخص إنساناً حقيقياً ومنع التكرار الوهمي", "إلغاء رسوم الشبكة", "تغيير لغة المتصفح"], answer: 1 },
+      { q: "ما اسم المتصفح المخصص لتشغيل تطبيقات النظام البيئي لـ Pi؟", options: ["Pi Browser", "Pi Shield", "Pi Wallet Pro", "Pi Node Web"], answer: 0 },
+      { q: "كم كلمة تتكون منها عبارة استرداد المحفظة القياسية (Passphrase) في Pi؟", options: ["12 كلمة", "18 كلمة", "24 كلمة", "30 كلمة"], answer: 2 },
+      { q: "ما الاسم الذي يُطلق على الشبكة التجريبية التي يختبر عليها المطورون تطبيقاتهم؟", options: ["Mainnet", "Testnet", "Coldnet", "Seednet"], answer: 1 },
+      { q: "ما الوظيفة الأساسية لزر التعدين اليومي داخل تطبيق Pi؟", options: ["تداول العملات في البورصات فوراً", "إثبات الحضور اليومي للمساهمة في حساب مكافآت الشبكة", "إرسال رسائل بريد إلكتروني", "حذف سجل المعاملات"], answer: 1 }
     ],
     medium: [
-      {
-        q: "ما هي الخوارزمية التي تعتمد عليها شبكة Pi لتحقيق التوافق (Consensus) دون استهلاك طاقة هائل؟",
-        options: ["إثبات العمل (PoW)", "بروتوكول توافق ستيلار (SCP)", "إثبات الحصة المفوض (DPoS)", "خوارزمية SHA-256"],
-        answer: 1
-      },
-      {
-        q: "ما الدور الرئيسي لـ (دائرة الأمان - Security Circle) في Pi Network؟",
-        options: ["تعدين البيتكوين", "بناء رسم بياني عالمي للثقة لتأمين المعاملات", "إرسال رسائل نصية مجانية", "تخزين الصور"],
-        answer: 1
-      },
-      {
-        q: "ماذا تعني ميزة (Lockup - القفل) في محفظة Pi؟",
-        options: ["إغلاق الحساب نهائياً", "تجميد جزء من الرصيد لفترة محددة لزيادة معدل التعدين ودعم استقرار الشبكة", "حظر المستخدمين", "تحويل العملات إلى دولار فوراً"],
-        answer: 1
-      },
-      {
-        q: "أين تم تأسيس مشروع Pi Network أكاديمياً؟",
-        options: ["جامعة هارفارد", "جامعة ستانفورد (Stanford)", "معهد MIT", "جامعة أكسفورد"],
-        answer: 1
-      },
-      {
-        q: "ما هو الغرض من شبكة الاختبار (Testnet) للمطورين في Pi؟",
-        options: ["بيع العملات الحقيقية", "تجربة التطبيقات والمدفوعات بعملات تجريبية قبل إطلاقها على الشبكة الرئيسية", "تعدين عملات إضافية", "تغيير كلمة المرور"],
-        answer: 1
-      }
+      { q: "أي نموذج توافق تعتمد عليه شبكة Pi لتحقيق الاتفاق بين العُقد دون استهلاك طاقة التعدين التقليدي؟", options: ["بروتوكول توافق ستيلار (SCP)", "إثبات العمل الكلاسيكي (PoW)", "إثبات الحرق (Proof of Burn)", "خوارزمية التجزئة الثابتة فقط"], answer: 0 },
+      { q: "ما الدور الرئيسي لـ (دائرة الأمان - Security Circle) في بنية شبكة Pi؟", options: ["تعدين عملات أخرى في الخلفية", "تكوين شبكة ثقة تساعد في تأمين تدفق المعاملات", "ضغط بيانات التطبيق", "إدارة الإعلانات"], answer: 1 },
+      { q: "ما الذي يترتب على اختيار نسبة ومدة أعلى في ميزة القفل (Lockup)؟", options: ["حذف الرصيد بعد انتهاء المدة", "تجميد الرصيد للفترة المحددة مقابل تعزيز معدل المكافآت وفق الضوابط", "تحويل العملات تلقائياً إلى نقد ورقي", "تعطيل المحفظة نهائياً"], answer: 1 },
+      { q: "ما الذي يميّز المحفظة غير الحاضنة (Non-Custodial) مثل محفظة Pi؟", options: ["تحتفظ جهة وسيطة بكلمة مرورك وتستعيدها لك", "المستخدم وحده يملك مفاتيح الوصول وعبارة الاسترداد دون وسيط مركزي", "تعمل فقط عند الاتصال بكابل الشبكة", "لا تحتاج إلى أي مفتاح تشفير"], answer: 1 },
+      { q: "ما الغرض من تشغيل عقدة Pi Node على جهاز حاسوب؟", options: ["تصميم واجهات المستخدم فقط", "المشاركة في التحقق من المعاملات وصحة الحالة الموزعة للشبكة", "زيادة سعة القرص الصلب", "تجاوز خطوات التحقق للمستخدمين"], answer: 1 },
+      { q: "لماذا تركز مشاريع Web3 على ربط الهوية والتطبيقات بالشبكة مباشرة؟", options: ["لتسهيل وصول التطبيقات وبناء خدمات رقمية متكاملة داخل النظام البيئي", "لإلغاء الحاجة إلى الخوادم والبيانات", "لجعل التطبيق يعمل بدون أي قواعد بيانات", "لمنع استخدام الهواتف الذكية"], answer: 0 }
     ],
     hard: [
-      {
-        q: "ما هو الحد الأقصى لإجمالي المعروض (Max Supply) المعلن لعملة Pi Network؟",
-        options: ["21 مليون عملة", "10 مليار عملة", "100 مليار عملة", "غير محدود"],
-        answer: 2
-      },
-      {
-        q: "كيف تُوزع نسبة الـ 80% المخصصة للمجتمع من إجمالي معروض Pi؟",
-        options: ["تُوزع بالتساوي في يوم واحد", "65% مكافآت تعدين، 10% لدعم النظام البيئي، و5% مجمعات سيولة", "تُحرق بالكامل", "تذهب للمستثمرين فقط"],
-        answer: 1
-      },
-      {
-        q: "ما هي وظيفة العُقد (Pi Nodes) التي يتم تشغيلها على أجهزة الحاسوب؟",
-        options: ["تصميم واجهات التطبيقات", "التحقق من صحة المعاملات والحفاظ على لامركزية السجل الموزع", "تخزين فيديوهات المستخدمين", "تسريع شحن بطارية الهاتف"],
-        answer: 1
-      },
-      {
-        q: "لماذا تعتمد شبكة Pi على نظام (الأغلبية الفيدرالية البيزنطية - FBA)؟",
-        options: ["للسماح بتأكيد المعاملات بسرعة وأمان عبر تقاطع دوائر الثقة دون حرق كهرباء", "لإخفاء هوية المطورين", "لمنع استخدام الهواتف الذكية", "لتقليل حجم التطبيق فقط"],
-        answer: 0
-      },
-      {
-        q: "ما الذي يميز تطبيقات Web3 داخل Pi Ecosystem عن التطبيقات التقليدية؟",
-        options: ["تعمل بدون إنترنت", "تدمج الهوية الرقمية والمحفظة اللامركزية مباشرة داخل تجربة المستخدم", "لا تحتاج إلى برمجة", "تعمل على الحواسيب العملاقة فقط"],
-        answer: 1
-      }
+      { q: "ما الحد الأقصى المعلن لإجمالي معروض عملة Pi في التصميم الاقتصادي للشبكة؟", options: ["21 مليون عملة", "10 مليارات عملة", "100 مليار عملة", "تريليون عملة"], answer: 2 },
+      { q: "في التوزيع المعلن لـ 80% المخصصة للمجتمع، كيف تتوزع النسب الرئيسية؟", options: ["80% مكافآت تعدين فقط دون أي تفصيل آخر", "65% لمكافآت التعدين، و10% لدعم النظام البيئي، و5% لمجمعات السيولة", "50% للمطورين و30% للتعدين", "40% حرق و40% احتياطي نقدي"], answer: 1 },
+      { q: "كيف تعالج آلية التحقق المجتمعي (KYC) طلبات التوثيق على نطاق واسع؟", options: ["عبر مراجعة يدوية من شخص واحد لكل العالم", "بالجمع بين الفحص الآلي/الذكاء الاصطناعي ومدققين بشريين موثقين", "عبر ربط الحساب بحسابات ألعاب خارجية", "دون أي مطابقة أو فحص للبيانات"], answer: 1 },
+      { q: "ما التحدي الجوهري الذي يحدد قيمة أي عملة أو أصل رقمي على المدى الطويل؟", options: ["لون الشعار وعدد الإشعارات اليومية", "المنفعة الحقيقية والطلب الفعلي والسيولة والثقة المستدامة", "كثرة الشائعات على منصات التواصل", "تغيير الاسم بشكل متكرر"], answer: 1 },
+      { q: "لماذا يمثل تسريب عبارة الـ 24 كلمة خطراً غير قابل للتراجع في المحافظ اللامركزية؟", options: ["لأنها تجمّد الحساب لمدة 24 ساعة فقط", "لأن من يملكها يستطيع التحكم بالمحفظة ونقل الأصول دون وجود جهة تسترجعها", "لأنها تغيّر اسم المستخدم تلقائياً", "لأنها تحذف التطبيق من المتجر"], answer: 1 }
     ],
     expert: [
       {
-        q: "في معادلة التعدين الديناميكية لـ Pi، ما العامل الذي يحدد انخفاض معدل التعدين الأساسي شهرياً؟",
-        options: ["سعر الذهب العالمي", "حدود المعروض المتبقي ونشاط الشبكة لضمان عدم تجاوز سقف الإمداد", "عدد التطبيقات المثبتة في الهاتف", "توقيت غرينتش"],
-        answer: 1
-      },
-      {
-        q: "ما التحدي الأمني الأكبر الذي يواجه مستخدمي المحافظ غير الحاضنة (Non-Custodial) مثل محفظة Pi؟",
-        options: ["نسيان البريد الإلكتروني", "فقدان عبارة الـ 24 كلمة أو تسريبها لمواقع التصيد مما يؤدي لفقدان الأصول نهائياً", "بطء شاشة الهاتف", "امتلاء ذاكرة التخزين"],
-        answer: 1
-      },
-      {
-        q: "ما المقصود بـ (المنفعة الحقيقية - Real Utility) التي تركز عليها رؤية Pi لعام 2030؟",
-        options: ["المضاربة اللحظية فقط", "استخدام العملة في التبادل التجاري الفعلي للسلع والخدمات والتطبيقات اللامركزية", "طباعة عملات ورقية", "إلغاء الإنترنت"],
-        answer: 1
-      },
-      {
-        q: "كيف تساهم آلية (التحقق الجماعي عبر المدققين - Crowd-sourced KYC) في توسع الشبكة؟",
-        options: ["تجمع بين الذكاء الاصطناعي والمدققين البشريين الموثقين لمعالجة ملايين الطلبات بتكلفة منخفضة", "تلغي الحاجة لأي مستندات", "تعتمد على البنوك التقليدية فقط", "تستغرق 10 سنوات لكل مستخدم"],
+        q: "في أنظمة الإجماع القائمة على الاتفاقية الفيدرالية البيزنطية (FBA)، ما الذي يضمن تقارب القرار بين العقد؟",
+        options: [
+          "تقاطع مجموعات الثقة (Quorum Slices) وتداخلها بحيث لا تنقسم الشبكة إلى جزر متعارضة بسهولة",
+          "تصويت عشوائي يختار عقدة واحدة كل دقيقة لإصدار القرار النهائي دون تحقق متبادل",
+          "إلزام جميع العقد على مستوى العالم بالاعتماد على قائمة عقد واحدة ثابتة ومغلقة",
+          "تأجيل تأكيد المعاملات حتى اكتمال دورة تعدين شهرية كاملة"
+        ],
         answer: 0
       },
       {
-        q: "في بنية البلوكتشين، ما الذي يضمن عدم إمكانية تزوير معاملة تم تسجيلها وتأكيدها على Mainnet؟",
-        options: ["التشفير غير المتماثل والتجزئة المتسلسلة (Cryptographic Hashing) عبر العقد الموزعة", "وجود مدير يراجع كل معاملة يدوياً", "كلمة مرور من 4 أرقام", "حفظ البيانات في ملف نصي"],
+        q: "ما الفرق الأدق بين وجود (سعر افتراضي أو تداول غير رسمي) وبين (السيولة العميقة والمنفعة الحقيقية)؟",
+        options: [
+          "لا يوجد فرق؛ فأي رقم يُذكر يعادل سيولة قابلة للتنفيذ الفوري بأحجام كبيرة",
+          "السيولة والمنفعة تعنيان القدرة الفعلية على التبادل والقبول في التطبيقات والأسواق دون انزلاق حاد أو قيود وهمية",
+          "المنفعة تعني التعدين فقط بينما السيولة تعني إغلاق المحفظة لفترة طويلة",
+          "الفرق يقتصر على سرعة تحميل الصفحة داخل المتصفح"
+        ],
+        answer: 1
+      },
+      {
+        q: "في نموذج التعدين المرتبط بسقف إمداد محدد، ما الذي يضبط وتيرة الإصدار مع مرور الوقت؟",
+        options: [
+          "معادلات وضوابط إصدار ديناميكية مرتبطة بحدود المعروض المتبقي ومعايير نشاط الشبكة",
+          "زيادة المكافآت تلقائياً كلما انخفض عدد المستخدمين النشطين",
+          "تثبيت معدل ثابت لا يتغير مهما اقترب الإجمالي من الحد الأقصى المعلن",
+          "ربط معدل الإصدار مباشرة بمؤشرات الأسهم التقليدية"
+        ],
         answer: 0
-      }
-    ]
-  };
-
-  let currentQuestions = [];
-  let currentIndex = 0;
-  let score = 0;
-  let selectedRating = 0;
-
-  // دالة خلط عشوائي
-  function shuffle(array) {
-    return [...array].sort(() => Math.random() - 0.5);
-  }
-
-  // تجهيز 8 أسئلة متدرجة الصعوبة (2 من كل مستوى) بدون تكرار
-  function buildProgressiveQuiz() {
-    const easy = shuffle(questionBank.easy).slice(0, 2).map(q => ({ ...q, level: 'سهل', cls: 'diff-easy', pts: 10 }));
-    const medium = shuffle(questionBank.medium).slice(0, 2).map(q => ({ ...q, level: 'متوسط', cls: 'diff-medium', pts: 20 }));
-    const hard = shuffle(questionBank.hard).slice(0, 2).map(q => ({ ...q, level: 'صعب', cls: 'diff-hard', pts: 30 }));
-    const expert = shuffle(questionBank.expert).slice(0, 2).map(q => ({ ...q, level: 'خبير', cls: 'diff-expert', pts: 40 }));
-    return [...easy, ...medium, ...hard, ...expert];
-  }
-
-  function startQuiz() {
-    currentQuestions = buildProgressiveQuiz();
-    currentIndex = 0;
-    score = 0;
-    selectedRating = 0;
-    document.getElementById('score').textContent = '0';
-    document.getElementById('start-screen').classList.add('hidden');
-    document.getElementById('survey-screen').classList.add('hidden');
-    document.getElementById('quiz-screen').classList.remove('hidden');
-    document.getElementById('community-result').classList.add('hidden');
-    document.getElementById('restart-btn').classList.add('hidden');
-    document.getElementById('submit-survey-btn').classList.remove('hidden');
-    resetStars();
-    renderQuestion();
-  }
-
-  function renderQuestion() {
-    const qObj = currentQuestions[currentIndex];
-    document.getElementById('question-counter').textContent = `السؤال ${currentIndex + 1} من ${currentQuestions.length}`;
-    
-    const badge = document.getElementById('difficulty-badge');
-    badge.textContent = `مستوى: ${qObj.level} (+${qObj.pts})`;
-    badge.className = `difficulty-tag ${qObj.cls}`;
-
-    const progressPercent = ((currentIndex) / currentQuestions.length) * 100;
-    document.getElementById('progress-fill').style.width = `${progressPercent}%`;
-
-    document.getElementById('question-text').textContent = qObj.q;
-    const optionsList = document.getElementById('options-list');
-    optionsList.innerHTML = '';
-
-    qObj.options.forEach((opt, idx) => {
-      const btn = document.createElement('button');
-      btn.className = 'option-btn';
-      btn.textContent = opt;
-      btn.onclick = () => handleAnswer(idx, btn);
-      optionsList.appendChild(btn);
-    });
-  }
-
-  function handleAnswer(selectedIdx, btnElement) {
-    const qObj = currentQuestions[currentIndex];
-    const buttons = document.querySelectorAll('.option-btn');
-    buttons.forEach(b => b.disabled = true);
-
-    if (selectedIdx === qObj.answer) {
-      btnElement.classList.add('correct');
-      score += qObj.pts;
-      document.getElementById('score').textContent = score;
-    } else {
-      btnElement.classList.add('wrong');
-      buttons[qObj.answer].classList.add('correct');
-    }
-
-    setTimeout(() => {
-      currentIndex++;
-      if (currentIndex < currentQuestions.length) {
-        renderQuestion();
-      } else {
-        document.getElementById('progress-fill').style.width = '100%';
-        showSurvey();
-      }
-    }, 950);
-  }
-
-  function showSurvey() {
-    document.getElementById('quiz-screen').classList.add('hidden');
-    document.getElementById('survey-screen').classList.remove('hidden');
-    document.getElementById('final-score').textContent = `${score} / 200`;
-  }
-
-  // تفاعل النجوم
-  const stars = document.querySelectorAll('.star');
-  stars.forEach(star => {
-    star.addEventListener('click', () => {
-      selectedRating = parseInt(star.getAttribute('data-val'));
-      stars.forEach(s => {
-        s.classList.toggle('active', parseInt(s.getAttribute('data-val')) <= selectedRating);
-      });
-    });
-  });
-
-  function resetStars() {
-    stars.forEach(s => s.classList.remove('active'));
-  }
-
-  // حفظ وإرسال التقييم
-  async function submitRating() {
-    if (selectedRating === 0) {
-      alert('يرجى اختيار عدد النجوم لتقييم مستقبل Pi Network أولاً!');
-      return;
-    }
-
-    const feedbackData = {
-      stars: selectedRating,
-      prediction2030: document.getElementById('poll-2030').value,
-      securityOutlook: document.getElementById('poll-security').value,
-      verdict: document.getElementById('poll-verdict').value,
-      quizScore: score,
-      timestamp: new Date().toISOString()
-    };
-
-    // 1. حفظ محلي لحساب المتوسط التراكمي
-    let allRatings = JSON.parse(localStorage.getItem('piquiz_ratings') || '[]');
-    allRatings.push(feedbackData);
-    localStorage.setItem('piquiz_ratings', JSON.stringify(allRatings));
-
-    const avgStars = (allRatings.reduce((acc, item) => acc + item.stars, 0) / allRatings.length).toFixed(1);
-
-    // 2. نقطة الربط لإرسال التقييم إليك (الخادم / قاعدة البيانات / Google Sheets)
-    try {
-      /* يمكنك تفعيل هذا الجزء ووضع رابط السيرفر أو Webhook الخاص بك لتستلم كل تقييم فوراً:
-      await fetch('https://YOUR_BACKEND_API/api/ratings', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(feedbackData)
-      });
-      */
-      console.log('تم تجهيز التقييم للإرسال:', feedbackData);
-    } catch (err) {
-      console.error('خطأ في إرسال التقييم:', err);
-    }
-
-    // عرض النتيجة للمستخدم
-    const resultBox = document.getElementById('community-result');
-    resultBox.innerHTML = `
-      <strong>شكراً لمشاركتك! تم تسجيل تقييمك بنجاح.</strong><br>
-      ⭐ تقييمك المسجل: <b>${selectedRating} من 5 نجوم</b><br>
-      📊 متوسط تقييم اللاعبين: <b>${avgStars} / 5</b> (إجمالي المشاركات: ${allRatings.length})
-    `;
-    resultBox.classList.remove('hidden');
-    document.getElementById('submit-survey-btn').classList.add('hidden');
-    document.getElementById('restart-btn').classList.remove('hidden');
-  }
-</script>
-
-</body>
-</html>
+      },
+      {
+        q: "ما المخاطرة الأمنية الأكثر خفاءً التي يستهدف بها المهاجمون مستخدمي تطبيقات الويب اللامركزية؟",
+        options: [
+          "الواجهات المزيفة أو طلبات التوقيع/المصادقة الخادعة التي توهم المستخدم بأنه يختبر أو يوثق بينما يمنح صلاحية ضارة",
+          "استهلاك مساحة تخزين إضافية على بطاقة الذاكرة الخارجية",
+          "تغير سطوع الشاشة أثناء فتح التطبيق",
+          "انتهاء صلاحية شهادة الخط العربي في المتصفح"
+        ],
+        answer: 0
+      },
+      {
+        q: "عند تقييم مستقبل مشروع بلوكتشين حتى عام 2030، أي عامل يجمع بين الجوانب التقنية والتجارية والتنظيمية؟",
+        options: [
+          "الاعتماد الفعلي في التطبيقات، استقرار البنية والأمان، والامتثال والاندماج ضمن الأطر التنظيمية والأسواق",
+          "الاكتفاء بعدد التنزيلات التاريخية دون قياس الاحتفاظ أو الاستخدام الفعلي",
+          "التركيز على الدعاية المؤقتة وتجاهل جودة التطبيقات والبنية التحتية",
+          "إبقاء الشبكة مغلقة بالكامل
