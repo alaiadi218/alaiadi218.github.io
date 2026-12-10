@@ -118,6 +118,7 @@
     .hero-section {
       text-align: center;
       padding: 6px 4px;
+      animation: smoothReveal 0.4s ease;
     }
 
     .pi-circle-badge {
@@ -131,6 +132,11 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      transition: transform 0.25s ease;
+    }
+
+    .pi-circle-badge:hover {
+      transform: scale(1.04);
     }
 
     .pi-symbol-glyph {
@@ -192,9 +198,14 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 14px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       color: var(--text-sub);
       gap: 10px;
+    }
+
+    .stage-label-chip {
+      font-weight: 700;
+      color: var(--pi-primary);
     }
 
     .stage-dots {
@@ -218,6 +229,39 @@
     .stage-dot.active {
       background: var(--gold-pure);
       transform: scale(1.25);
+    }
+
+    /* حركة انتقال جذابة وسلسة بين الأسئلة */
+    .question-stage-anim {
+      animation: questionSlideIn 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes questionSlideIn {
+      from {
+        opacity: 0;
+        transform: translateX(-18px) translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0) translateY(0);
+      }
+    }
+
+    @keyframes smoothReveal {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes gentleShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(5px); }
+      75% { transform: translateX(-5px); }
     }
 
     .question-text {
@@ -263,6 +307,7 @@
       background-color: var(--pure-red);
       border-color: var(--pure-red);
       color: #ffffff;
+      animation: gentleShake 0.3s ease;
     }
 
     .quick-note {
@@ -274,6 +319,7 @@
       font-size: 0.88rem;
       color: var(--text-sub);
       line-height: 1.65;
+      animation: smoothReveal 0.25s ease;
     }
 
     .primary-btn {
@@ -288,12 +334,18 @@
       font-weight: 800;
       cursor: pointer;
       box-shadow: 0 8px 18px rgba(184, 146, 34, 0.25);
+      transition: transform 0.18s ease;
+    }
+
+    .primary-btn:hover {
+      transform: translateY(-1px);
     }
 
     .hidden { display: none !important; }
 
     .survey-box {
       text-align: center;
+      animation: smoothReveal 0.35s ease;
     }
 
     .survey-title {
@@ -374,6 +426,7 @@
       font-size: 0.94rem;
       line-height: 1.85;
       text-align: center;
+      animation: smoothReveal 0.3s ease;
     }
   </style>
 </head>
@@ -417,6 +470,7 @@
 
     <div class="meta-row">
       <span id="question-counter">1 / 20</span>
+      <span class="stage-label-chip" id="stage-name">المرحلة 1</span>
       <div class="stage-dots" id="stage-dots" aria-hidden="true">
         <span class="stage-dot"></span>
         <span class="stage-dot"></span>
@@ -426,9 +480,11 @@
       </div>
     </div>
 
-    <div class="question-text" id="question-text"></div>
-    <div class="options-list" id="options-list"></div>
-    <div class="quick-note hidden" id="quick-note"></div>
+    <div id="question-animated-wrap" class="question-stage-anim">
+      <div class="question-text" id="question-text"></div>
+      <div class="options-list" id="options-list"></div>
+      <div class="quick-note hidden" id="quick-note"></div>
+    </div>
   </div>
 
   <!-- شاشة التقييم في نهاية الأسئلة بالكامل -->
@@ -536,7 +592,6 @@
     applyTheme();
   }
 
-  // الصوت يعمل فقط عند الإجابة الصحيحة؛ ولا يوجد صوت عند الإجابة الخاطئة
   let soundEnabled = localStorage.getItem("piquiz_sound") !== "off";
   let audioCtx = null;
 
@@ -569,26 +624,35 @@
     }
   }
 
-  async function playCorrectTone() {
+  async function playTonePattern(notes, waveType, noteDur, gapDur, peakGain) {
     const ctx = await ensureAudioReady();
     if (!ctx) return;
-    const freqs = [523.25, 659.25, 783.99, 1046.5];
     const now = ctx.currentTime + 0.01;
-    freqs.forEach((freq, i) => {
-      const start = now + i * 0.075;
-      const end = start + 0.2;
+    notes.forEach((freq, i) => {
+      const start = now + i * (noteDur + gapDur);
+      const end = start + noteDur;
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
-      osc.type = "sine";
+      osc.type = waveType;
       osc.frequency.setValueAtTime(freq, start);
       gain.gain.setValueAtTime(0.0008, start);
-      gain.gain.linearRampToValueAtTime(0.16, start + 0.025);
+      gain.gain.linearRampToValueAtTime(peakGain, start + 0.025);
       gain.gain.exponentialRampToValueAtTime(0.0008, end);
       osc.connect(gain);
       gain.connect(ctx.destination);
       osc.start(start);
       osc.stop(end + 0.02);
     });
+  }
+
+  // نغمة راقية ودافئة للإجابة الصحيحة
+  function playCorrectTone() {
+    playTonePattern([523.25, 659.25, 783.99, 1046.5], "sine", 0.19, 0.045, 0.16);
+  }
+
+  // نغمة واضحة وهادئة للإجابة الخاطئة
+  function playWrongTone() {
+    playTonePattern([293.66, 220.0], "triangle", 0.22, 0.05, 0.15);
   }
 
   const questionBank = {
@@ -713,22 +777,22 @@
   }
 
   function pickNonRepeating(list, count) {
-    const seen = JSON.parse(localStorage.getItem("piquiz_seen_v9") || "[]");
+    const seen = JSON.parse(localStorage.getItem("piquiz_seen_v10") || "[]");
     const unseen = list.filter(item => !seen.includes(item.q));
     const pool = unseen.length >= count ? unseen : [...unseen, ...list.filter(item => seen.includes(item.q))];
     const picked = shuffle(pool).slice(0, count).map(shuffleQuestionOptions);
 
     const updatedSeen = [...seen.filter(q => !picked.some(p => p.q === q)), ...picked.map(p => p.q)].slice(-18);
-    localStorage.setItem("piquiz_seen_v9", JSON.stringify(updatedSeen));
+    localStorage.setItem("piquiz_seen_v10", JSON.stringify(updatedSeen));
     return picked;
   }
 
   function buildFiveTierQuiz() {
-    const t1 = pickNonRepeating(questionBank.tier1, 4).map(q => ({ ...q, stageNum: 1, pts: 2 }));
-    const t2 = pickNonRepeating(questionBank.tier2, 4).map(q => ({ ...q, stageNum: 2, pts: 4 }));
-    const t3 = pickNonRepeating(questionBank.tier3, 4).map(q => ({ ...q, stageNum: 3, pts: 5 }));
-    const t4 = pickNonRepeating(questionBank.tier4, 4).map(q => ({ ...q, stageNum: 4, pts: 6 }));
-    const t5 = pickNonRepeating(questionBank.tier5, 4).map(q => ({ ...q, stageNum: 5, pts: 8 }));
+    const t1 = pickNonRepeating(questionBank.tier1, 4).map(q => ({ ...q, stageNum: 1, stageTitle: "المرحلة 1", pts: 2 }));
+    const t2 = pickNonRepeating(questionBank.tier2, 4).map(q => ({ ...q, stageNum: 2, stageTitle: "المرحلة 2", pts: 4 }));
+    const t3 = pickNonRepeating(questionBank.tier3, 4).map(q => ({ ...q, stageNum: 3, stageTitle: "المرحلة 3", pts: 5 }));
+    const t4 = pickNonRepeating(questionBank.tier4, 4).map(q => ({ ...q, stageNum: 4, stageTitle: "المرحلة 4", pts: 6 }));
+    const t5 = pickNonRepeating(questionBank.tier5, 4).map(q => ({ ...q, stageNum: 5, stageTitle: "المرحلة 5", pts: 8 }));
     return [...t1, ...t2, ...t3, ...t4, ...t5];
   }
 
@@ -749,6 +813,13 @@
     setTimeout(() => {
       card.classList.remove("pulse-correct", "pulse-wrong");
     }, 550);
+  }
+
+  function replayQuestionTransition() {
+    const wrap = document.getElementById("question-animated-wrap");
+    wrap.classList.remove("question-stage-anim");
+    void wrap.offsetWidth;
+    wrap.classList.add("question-stage-anim");
   }
 
   async function startQuiz() {
@@ -775,6 +846,7 @@
   function renderQuestion() {
     const qObj = currentQuestions[currentIndex];
     document.getElementById("question-counter").textContent = `${currentIndex + 1} / ${currentQuestions.length}`;
+    document.getElementById("stage-name").textContent = qObj.stageTitle;
     updateStageDots(qObj.stageNum);
 
     const noteEl = document.getElementById("quick-note");
@@ -793,6 +865,8 @@
       btn.onclick = () => handleAnswer(idx, btn);
       optionsList.appendChild(btn);
     });
+
+    replayQuestionTransition();
   }
 
   function handleAnswer(selectedIdx, btnElement) {
@@ -817,6 +891,7 @@
       btnElement.classList.add("wrong");
       buttons[qObj.answer].classList.add("correct");
       triggerCardPulse("wrong");
+      playWrongTone();
     }
 
     if (qObj.note) {
@@ -890,17 +965,19 @@
       timestamp: new Date().toISOString()
     };
 
-    const allRatings = JSON.parse(localStorage.getItem("piquiz_ratings_v9") || "[]");
+    const allRatings = JSON.parse(localStorage.getItem("piquiz_ratings_v10") || "[]");
     allRatings.push(feedbackData);
-    localStorage.setItem("piquiz_ratings_v9", JSON.stringify(allRatings));
+    localStorage.setItem("piquiz_ratings_v10", JSON.stringify(allRatings));
 
     const avgStars = (allRatings.reduce((acc, item) => acc + item.stars, 0) / allRatings.length).toFixed(1);
 
     const resultBox = document.getElementById("community-result");
     resultBox.innerHTML = `
       <strong>تم تسجيل التقييم</strong><br>
-      ⭐ <b>${selectedRating} / 5</b> | المتوسط: <b>${avgStars} / 5</b> (${allRatings.length})<br>
+      النتيجة: <b>${score} / 100</b> | ⭐ <b>${selectedRating} / 5</b><br>
+      المتوسط العام: <b>${avgStars} / 5</b> (${allRatings.length})<br>
       2030: <b>${feedbackData.prediction2030Label}</b><br>
+      الأمان: <b>${feedbackData.securityOutlookLabel}</b><br>
       الرؤية: <b>${feedbackData.verdictLabel}</b>
     `;
 
