@@ -58,7 +58,6 @@ body{
   font-size:1.22rem;
   padding:6px 16px;
   border-radius:999px;
-  background:linear-gradient(135deg,rgba(255,216,110,.16),rgba(184,120,255,.14));
   border:1px solid rgba(255,216,110,.42);
   background-image:linear-gradient(135deg,#fff6be 0%,#ffd86e 48%,#e4bd4e 100%);
   -webkit-background-clip:text;
@@ -106,6 +105,12 @@ body{
   box-shadow:0 12px 25px rgba(196,145,28,.32);transition:.2s
 }
 .primary-btn:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.secondary-btn{
+  width:100%;border:1px solid rgba(255,216,110,.38);border-radius:16px;padding:13px 16px;
+  color:var(--gold2);background:rgba(255,255,255,.06);font-size:.98rem;font-weight:700;
+  cursor:pointer;transition:.2s;margin-top:10px
+}
+.secondary-btn:hover{background:rgba(255,216,110,.12)}
 .hidden{display:none!important}
 .quiz-wrap{padding-top:5px}
 .progress-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
@@ -151,9 +156,22 @@ body{
 @keyframes exit{to{opacity:0;transform:translateX(24px) scale(.98)}}
 @keyframes shake{20%{transform:translateX(8px)}40%{transform:translateX(-8px)}60%{transform:translateX(6px)}80%{transform:translateX(-6px)}}
 
-.result-screen{text-align:center;padding:8px 2px}
+/* شاشات ما بعد الجولة (كل قائمة مستقلة وتظهر لوحدها) */
+.result-screen{text-align:center;padding:6px 2px}
+.step-badge{
+  display:inline-block;padding:5px 14px;border-radius:999px;font-size:.82rem;font-weight:800;
+  color:var(--gold2);background:rgba(255,216,110,.12);border:1px solid rgba(255,216,110,.35);
+  margin-bottom:14px
+}
+.step-card{
+  padding:20px 16px;border-radius:22px;
+  background:rgba(255,255,255,.055);
+  border:1px solid rgba(255,216,110,.32);
+  box-shadow:0 12px 28px rgba(0,0,0,.22);
+  animation:enter .35s ease
+}
 .result-orb{
-  width:150px;height:150px;border-radius:50%;margin:4px auto 14px;display:grid;place-items:center;
+  width:146px;height:146px;border-radius:50%;margin:4px auto 14px;display:grid;place-items:center;
   background:radial-gradient(circle,#3b2c67,#17142f 70%);border:5px solid var(--gold2);
   box-shadow:0 0 0 8px rgba(228,189,78,.15),0 0 46px rgba(255,216,110,.35)
 }
@@ -163,26 +181,17 @@ body{
   -webkit-background-clip:text;background-clip:text;color:transparent;
   filter:drop-shadow(0 0 12px rgba(255,216,110,.45))
 }
-.result-title{font-size:1.45rem;font-weight:800;margin-bottom:6px}
-.result-sub{color:var(--muted);line-height:1.7;margin-bottom:15px}
+.grade-chip{
+  display:inline-block;margin:6px auto 10px;padding:7px 22px;border-radius:999px;
+  font-size:1.18rem;font-weight:800;
+  background:linear-gradient(135deg,rgba(40,220,124,.22),rgba(255,216,110,.22));
+  border:1px solid rgba(255,216,110,.55);color:#fff5b8
+}
+.result-sub{color:var(--muted);line-height:1.75;margin-bottom:14px;font-size:.95rem}
 
-/* قوائم التقييم المستقلة في الصفحة الأخيرة */
-.separate-lists{display:flex;flex-direction:column;gap:14px;margin:14px 0 18px;text-align:right}
-.list-card{
-  padding:15px 16px;border-radius:18px;
-  background:rgba(255,255,255,.055);
-  border:1px solid rgba(255,216,110,.32);
-  box-shadow:0 8px 22px rgba(0,0,0,.18)
-}
-.list-card-header{
-  font-size:.98rem;font-weight:800;color:var(--gold2);margin-bottom:5px
-}
-.list-card-desc{
-  font-size:.82rem;color:var(--muted);margin-bottom:10px;line-height:1.65
-}
 .stars-container{
   display:flex;justify-content:center;align-items:center;gap:10px;direction:ltr;
-  margin:6px auto;padding:10px 14px;border-radius:16px;
+  margin:10px auto 16px;padding:10px 14px;border-radius:16px;
   background:linear-gradient(135deg,rgba(255,216,110,.14),rgba(212,163,34,.05));
   border:1px solid rgba(255,216,110,.38);
   box-shadow:inset 0 0 18px rgba(255,216,110,.1),0 8px 24px rgba(212,163,34,.14);
@@ -204,25 +213,25 @@ body{
   0%,100%{filter:drop-shadow(0 0 9px rgba(255,216,110,.75))}
   50%{filter:drop-shadow(0 0 18px rgba(255,240,168,1))}
 }
-.survey-stars{justify-content:center;margin:4px auto 0;padding:8px 14px;gap:9px;border-radius:14px}
-.survey-stars .star{opacity:1;transform:scale(1);font-size:2.35rem;cursor:pointer;color:rgba(255,255,255,.22)}
+.survey-stars{justify-content:center;margin:10px auto 16px;padding:10px 16px;gap:10px;border-radius:16px}
+.survey-stars .star{opacity:1;transform:scale(1);font-size:2.65rem;cursor:pointer;color:rgba(255,255,255,.22)}
 .survey-stars .star:hover{transform:scale(1.15)}
 
-.stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:18px}
-.stat{padding:13px 8px;border-radius:15px;background:rgba(255,255,255,.065);border:1px solid rgba(255,255,255,.1)}
-.stat b{display:block;font-family:'Inter',sans-serif;font-weight:800;font-size:1.2rem;color:var(--gold2);margin-bottom:2px}
-.stat span{font-size:.8rem;color:var(--muted)}
+.stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0 16px}
+.stat{padding:14px 10px;border-radius:16px;background:rgba(255,255,255,.065);border:1px solid rgba(255,255,255,.12)}
+.stat b{display:block;font-family:'Inter','Tajawal',sans-serif;font-weight:800;font-size:1.18rem;color:var(--gold2);margin-bottom:3px}
+.stat span{font-size:.82rem;color:var(--muted)}
 
 .poll-select{
-  width:100%;padding:11px;border-radius:12px;background:#211b3d;color:var(--text);
-  border:1px solid rgba(255,255,255,.18);font-size:.86rem;margin-bottom:10px
+  width:100%;padding:12px;border-radius:12px;background:#211b3d;color:var(--text);
+  border:1px solid rgba(255,255,255,.18);font-size:.9rem;margin:10px 0 14px
 }
-.farewell-box{
-  margin-top:12px;padding:16px;border-radius:16px;
-  background:linear-gradient(135deg,rgba(40,220,124,.15),rgba(255,216,110,.14));
+.farewell-message{
+  padding:18px 16px;border-radius:18px;
+  background:linear-gradient(135deg,rgba(40,220,124,.16),rgba(255,216,110,.15));
   border:1px solid rgba(255,216,110,.55);
-  color:#fff7c7;font-size:.92rem;font-weight:700;line-height:1.9;text-align:center;
-  box-shadow:0 10px 24px rgba(0,0,0,.22)
+  color:#fff8cc;font-size:.98rem;font-weight:700;line-height:1.95;text-align:center;
+  margin-bottom:14px
 }
 
 body:not(.night-mode){background:radial-gradient(circle at 18% 8%,rgba(255,216,110,.32) 0,transparent 36%),linear-gradient(155deg,#f8f5ff 0%,#efe9fc 55%,#f7f2e4 100%);color:#1b122b}
@@ -232,12 +241,12 @@ body:not(.night-mode) .plain-icon-btn{color:#6d35d8}
 body:not(.night-mode) .plain-icon-btn:hover{color:#b87f00;background:rgba(212,163,34,.14)}
 body:not(.night-mode) .pi-circle-badge{background:radial-gradient(circle at 35% 25%,#ffffff,#ece3ff 72%);border-color:rgba(109,53,216,.16);box-shadow:0 0 0 5px rgba(212,163,34,.22),0 14px 32px rgba(109,53,216,.16)}
 body:not(.night-mode) .pi-symbol-glyph{color:#b87b00;text-shadow:0 2px 12px rgba(212,163,34,.28)}
-body:not(.night-mode) .hero-subtitle,body:not(.night-mode) .meta-row,body:not(.night-mode) .timer,body:not(.night-mode) .quick-note,body:not(.night-mode) .result-sub,body:not(.night-mode) .stat span,body:not(.night-mode) .list-card-desc{color:#574b6e}
-body:not(.night-mode) .stage-label-chip,body:not(.night-mode) .stat b,body:not(.night-mode) .list-card-header{color:#b47600}
+body:not(.night-mode) .hero-subtitle,body:not(.night-mode) .meta-row,body:not(.night-mode) .timer,body:not(.night-mode) .quick-note,body:not(.night-mode) .result-sub,body:not(.night-mode) .stat span{color:#574b6e}
+body:not(.night-mode) .stage-label-chip,body:not(.night-mode) .stat b,body:not(.night-mode) .step-badge{color:#b47600}
 body:not(.night-mode) .progress-bar-bg{background:rgba(22,163,87,.14);border-color:rgba(22,163,87,.28)}
 body:not(.night-mode) .meter-num{color:#128c49}
 body:not(.night-mode) .stage-dot{background:rgba(27,18,43,.16)}
-body:not(.night-mode) .timer,body:not(.night-mode) .quick-note,body:not(.night-mode) .stat,body:not(.night-mode) .list-card{background:rgba(109,53,216,.045);border-color:rgba(109,53,216,.14)}
+body:not(.night-mode) .timer,body:not(.night-mode) .quick-note,body:not(.night-mode) .stat,body:not(.night-mode) .step-card{background:rgba(109,53,216,.045);border-color:rgba(109,53,216,.14)}
 body:not(.night-mode) .option-btn{color:#1b122b;background:#ffffff;border-color:rgba(109,53,216,.18);box-shadow:0 4px 12px rgba(45,25,85,.05)}
 body:not(.night-mode) .option-btn:hover:not(:disabled){background:#fff9e6;border-color:#d49b00}
 body:not(.night-mode) .option-btn.correct{background:rgba(36,184,106,.16);border-color:#1ea860;color:#0b572e}
@@ -245,7 +254,7 @@ body:not(.night-mode) .option-btn.wrong{background:rgba(235,54,90,.16);border-co
 body:not(.night-mode) .result-orb{background:radial-gradient(circle,#fff9e6,#efe6ff 75%);border-color:#d49b00;box-shadow:0 0 0 8px rgba(212,163,34,.16),0 16px 38px rgba(212,163,34,.24)}
 body:not(.night-mode) .star{color:rgba(27,18,43,.15);text-shadow:none}
 body:not(.night-mode) .poll-select{background:#ffffff;color:#1b122b;border-color:rgba(109,53,216,.22)}
-body:not(.night-mode) .farewell-box{background:linear-gradient(135deg,rgba(36,184,106,.16),rgba(255,216,110,.22));border-color:#b47600;color:#1b122b}
+body:not(.night-mode) .farewell-message{background:linear-gradient(135deg,rgba(36,184,106,.16),rgba(255,216,110,.22));border-color:#b47600;color:#1b122b}
 </style>
 </head>
 <body>
@@ -286,48 +295,61 @@ body:not(.night-mode) .farewell-box{background:linear-gradient(135deg,rgba(36,18
   </div>
 
   <div id="result-screen" class="hidden result-screen">
-    <div class="result-orb"><div class="result-score" id="final-score">0%</div></div>
-    <div class="result-title" id="result-title">نتيجة رائعة</div>
-    <div class="result-sub" id="result-sub">هذا ملخص أدائك في الجولة.</div>
-
-    <div class="separate-lists">
-      <div class="list-card">
-        <div class="list-card-header">قائمة 1: تقييم إجاباتك في اللعبة</div>
-        <div class="list-card-desc">تقييم مستوى إجاباتك ودقتك خلال هذه الجولة:</div>
-        <div class="stars-container" id="performance-stars">
-          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
-        </div>
+    <!-- 1: تقويم إجاباتك (النسبة + ممتاز / جيد / مقبول / ضعيف + نجوم الإجابات) -->
+    <div id="step-answer-eval" class="step-card">
+      <div class="step-badge">1 / 4 — تقويم إجاباتك</div>
+      <div class="result-orb"><div class="result-score" id="final-score">0%</div></div>
+      <div class="grade-chip" id="answer-grade">مقبول</div>
+      <div class="result-sub" id="result-sub">أجبت بشكل صحيح عن 0 من 40 سؤالاً.</div>
+      <div class="stars-container" id="performance-stars">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
       </div>
-
-      <div class="list-card">
-        <div class="list-card-header">قائمة 2: تقييمك للبرنامج</div>
-        <div class="list-card-desc">اختر عدد النجوم لتقييم تجربتك مع Pi Quiz:</div>
-        <div class="stars-container survey-stars" id="survey-stars">
-          <span class="star" data-val="1">★</span><span class="star" data-val="2">★</span><span class="star" data-val="3">★</span><span class="star" data-val="4">★</span><span class="star" data-val="5">★</span>
-        </div>
-      </div>
-
-      <div class="list-card">
-        <div class="list-card-header">قائمة 3: كلمة الوداع والشكر والمدح</div>
-        <div class="list-card-desc">اختر رأيك ثم اضغط إرسال لتصلك كلمة الشكر والمدح والتوديع:</div>
-        <select id="poll-verdict" class="poll-select">
-          <option>منفعة عملية وتطبيقات واسعة</option>
-          <option>حضور متخصص داخل نظامه البيئي</option>
-          <option>النتيجة تعتمد على السيولة والاستخدام الحقيقي</option>
-          <option>يحتاج إلى تطوير أكبر قبل الحكم</option>
-        </select>
-        <button class="primary-btn" id="submit-survey-btn" onclick="submitRating()">إرسال التقييم واستلام كلمة التوديع</button>
-        <div id="community-result" class="farewell-box hidden"></div>
-      </div>
+      <button class="primary-btn" onclick="goToStep(2)">التالي: تقييم البرنامج بالنجوم</button>
     </div>
 
-    <div class="stats-grid">
-      <div class="stat"><b id="correct-stat">0 / 40</b><span>إجابات صحيحة</span></div>
-      <div class="stat"><b id="stage-stat">Expert</b><span>آخر مرحلة</span></div>
-      <div class="stat"><b id="best-stat">0%</b><span>أفضل نتيجة</span></div>
-      <div class="stat"><b id="accuracy-stat">0%</b><span>نسبة النجاح</span></div>
+    <!-- 2: تقييم البرنامج بالنجوم -->
+    <div id="step-app-rating" class="step-card hidden">
+      <div class="step-badge">2 / 4 — تقييم البرنامج بالنجوم</div>
+      <h2 class="result-title">كيف تقيّم برنامج Pi Quiz؟</h2>
+      <p class="result-sub">اختر عدد النجوم لتقييم تجربتك مع البرنامج وتوقعاتك لمستقبل Pi Network:</p>
+      <div class="stars-container survey-stars" id="survey-stars">
+        <span class="star" data-val="1">★</span><span class="star" data-val="2">★</span><span class="star" data-val="3">★</span><span class="star" data-val="4">★</span><span class="star" data-val="5">★</span>
+      </div>
+      <select id="poll-verdict" class="poll-select">
+        <option>منفعة عملية وتطبيقات واسعة</option>
+        <option>حضور متخصص داخل نظامه البيئي</option>
+        <option>النتيجة تعتمد على السيولة والاستخدام الحقيقي</option>
+        <option>يحتاج إلى تطوير أكبر قبل الحكم</option>
+      </select>
+      <button class="primary-btn" onclick="confirmAppRating()">اعتماد التقييم والانتقال للتقويم النهائي</button>
+      <button class="secondary-btn" onclick="goToStep(1)">رجوع إلى تقويم الإجابات</button>
     </div>
-    <button class="primary-btn" onclick="startQuiz()">جولة جديدة</button>
+
+    <!-- 3: القائمة النهائية للتقويم -->
+    <div id="step-final-summary" class="step-card hidden">
+      <div class="step-badge">3 / 4 — القائمة النهائية للتقويم</div>
+      <h2 class="result-title">ملخص التقويم النهائي</h2>
+      <p class="result-sub">هذه حصيلة أدائك وتقييمك النهائي في الجولة:</p>
+      <div class="stats-grid">
+        <div class="stat"><b id="correct-stat">0 / 40</b><span>إجابات صحيحة</span></div>
+        <div class="stat"><b id="grade-stat">مقبول</b><span>تقدير الإجابة</span></div>
+        <div class="stat"><b id="app-stars-stat">0 / 5</b><span>تقييمك للبرنامج</span></div>
+        <div class="stat"><b id="best-stat">0%</b><span>أفضل نتيجة</span></div>
+      </div>
+      <button class="primary-btn" onclick="goToStep(4)">التالي: كلمة الشكر والتوديع</button>
+      <button class="secondary-btn" onclick="startQuiz()">بدء جولة جديدة</button>
+    </div>
+
+    <!-- 4: رسالة الشكر والتوديع والمدح -->
+    <div id="step-farewell" class="step-card hidden">
+      <div class="step-badge">4 / 4 — شكر وتوديع وتقدير</div>
+      <h2 class="result-title">ألف شكر لك يا بطل!</h2>
+      <div class="farewell-message" id="farewell-box">
+        🌟 نشكرك من القلب على فتحك لهذا الرابط وخوضك هذه اللعبة بكل حماس وذكاء. حضورك ومشاركتك الطيبة معنا في هذا التطبيق محل تقدير كبير، ونتمنى لك دوام التوفيق والنجاح!
+      </div>
+      <button class="primary-btn" onclick="startQuiz()">لعب جولة جديدة</button>
+      <button class="secondary-btn" onclick="goToStep(3)">العودة للقائمة النهائية للتقويم</button>
+    </div>
   </div>
 </div>
 
@@ -497,7 +519,6 @@ function softTone(freq,dur,type='sine',delay=0,vol=.08){
   o.start(t);o.stop(t+dur+.03);
 }
 
-/* تصفيق واضح وجميل للإجابة الصحيحة */
 function clapHit(delay=0,vol=.22){
   let c=ctx();if(!c)return;
   let t=c.currentTime+delay,dur=.06,sr=c.sampleRate,len=Math.max(1,Math.floor(sr*dur));
@@ -525,7 +546,6 @@ function playCorrect(){
   softTone(1046.5,.42,'sine',.42,.085);
 }
 
-/* صوت لطيف ومريح عند الإجابة الخاطئة بدون إزعاج */
 function playWrong(){
   softTone(329.63,.22,'sine',0,.085);
   softTone(261.63,.32,'sine',.17,.08);
@@ -569,7 +589,8 @@ function render(){
 function startQuiz(){
   playClick();
   let built=buildQuiz();if(!built)return;
-  currentQuestions=built;currentIndex=0;score=0;correct=0;
+  currentQuestions=built;currentIndex=0;score=0;correct=0;selectedRating=0;
+  surveyStars.forEach(x=>x.classList.remove('active'));
   document.getElementById('meter-value').textContent='0';
   document.getElementById('progress-fill').style.width='0%';
   document.getElementById('start-screen').classList.add('hidden');
@@ -591,43 +612,66 @@ function handleAnswer(i,btn){
   setTimeout(()=>{let w=document.getElementById('question-animated-wrap');w.className='question-stage-exit';setTimeout(()=>{currentIndex++;currentIndex<currentQuestions.length?render():showResult()},330)},900);
 }
 
-function starsFor(p){return p>=95?5:p>=85?4:p>=70?3:p>=50?2:1}
+function gradeLabelFor(p){
+  if(p>=85)return 'ممتاز';
+  if(p>=70)return 'جيد';
+  if(p>=50)return 'مقبول';
+  return 'ضعيف';
+}
+
+function starsFor(p){return p>=90?5:p>=75?4:p>=60?3:p>=40?2:1}
+
+function goToStep(stepNum){
+  playClick();
+  document.getElementById('step-answer-eval').classList.toggle('hidden',stepNum!==1);
+  document.getElementById('step-app-rating').classList.toggle('hidden',stepNum!==2);
+  document.getElementById('step-final-summary').classList.toggle('hidden',stepNum!==3);
+  document.getElementById('step-farewell').classList.toggle('hidden',stepNum!==4);
+}
 
 function showResult(){
   clearInterval(timerId);
   document.getElementById('quiz-screen').classList.add('hidden');
   document.getElementById('result-screen').classList.remove('hidden');
-  let pct=Math.round(correct/currentQuestions.length*100),st=starsFor(pct);
-  document.getElementById('final-score').textContent=pct+'%';
-  document.getElementById('correct-stat').textContent=correct+' / '+currentQuestions.length;
-  document.getElementById('accuracy-stat').textContent=pct+'%';
-  document.getElementById('stage-stat').textContent=currentQuestions[Math.max(0,currentIndex-1)].stage;
+  goToStep(1);
+
+  let pct=Math.round(correct/currentQuestions.length*100);
+  let grade=gradeLabelFor(pct);
+  let st=starsFor(pct);
   let best=Math.max(Number(localStorage.getItem('piquiz_best')||0),pct);
   localStorage.setItem('piquiz_best',best);
+
+  document.getElementById('final-score').textContent=pct+'%';
+  document.getElementById('answer-grade').textContent=grade;
+  document.getElementById('result-sub').textContent=`أجبت بشكل صحيح عن ${correct} من ${currentQuestions.length} سؤالاً — التقدير: ${grade}.`;
+
+  document.getElementById('correct-stat').textContent=correct+' / '+currentQuestions.length;
+  document.getElementById('grade-stat').textContent=grade;
   document.getElementById('best-stat').textContent=best+'%';
-  document.getElementById('result-title').textContent=st>=4?'أداء استثنائي':st===3?'أداء ممتاز':st===2?'بداية جيدة':'واصل التدريب';
-  document.getElementById('result-sub').textContent=`أجبت بشكل صحيح عن ${correct} من ${currentQuestions.length} سؤالاً.`;
-  document.querySelectorAll('#performance-stars .star').forEach((s,i)=>{s.classList.remove('active');setTimeout(()=>{if(i<st)s.classList.add('active')},i*160+120)});
-  if(st>=4){setTimeout(()=>burst('#ffd86e'),700)}
+  document.getElementById('app-stars-stat').textContent=(selectedRating||0)+' / 5';
+
+  document.querySelectorAll('#performance-stars .star').forEach((s,i)=>{
+    s.classList.remove('active');
+    setTimeout(()=>{if(i<st)s.classList.add('active')},i*160+120);
+  });
 }
 
 const surveyStars=document.querySelectorAll('#survey-stars .star');
 surveyStars.forEach(s=>s.onclick=()=>{
   selectedRating=+s.dataset.val;
   surveyStars.forEach(x=>x.classList.toggle('active',+x.dataset.val<=selectedRating));
+  playClick();
 });
 
-function submitRating(){
-  if(!selectedRating){alert('اختر عدد النجوم أولاً');return}
+function confirmAppRating(){
+  if(!selectedRating){alert('اختر عدد النجوم لتقييم البرنامج أولاً');return}
   let a=JSON.parse(localStorage.getItem('piquiz_ratings')||'[]');
   a.push({stars:selectedRating,verdict:document.getElementById('poll-verdict').value,date:new Date().toISOString()});
   localStorage.setItem('piquiz_ratings',JSON.stringify(a));
-  let box=document.getElementById('community-result');
-  box.innerHTML='🌟 <b>أهلاً بك دائماً وألف شكر لك!</b> نشكرك من القلب على فتحك لهذا الرابط وخوضك هذه اللعبة بكل حماس وذكاء. مشاركتك الطيبة وحضورك المميز يضيفان قيمة حقيقية لتطبيقنا، ونتمنى لك التوفيق والتميز دائماً في كل خطوة!';
-  box.classList.remove('hidden');
-  document.getElementById('submit-survey-btn').classList.add('hidden');
+  document.getElementById('app-stars-stat').textContent=selectedRating+' / 5';
   burst('#ffd86e');
   playCorrect();
+  goToStep(3);
 }
 
 localStorage.setItem('piquiz_theme','night');
