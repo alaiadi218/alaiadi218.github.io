@@ -52,6 +52,7 @@ body{
 }
 .top-icon-bar,.hero-section,.quiz-wrap,.result-screen{position:relative;z-index:1}
 .top-icon-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.brand-group{display:flex;flex-direction:column;align-items:center;gap:4px}
 .brand{
   font-family:'Tajawal','Inter',sans-serif;
   font-weight:800;
@@ -65,6 +66,10 @@ body{
   background-clip:text;
   color:transparent;
   box-shadow:0 0 20px rgba(255,216,110,.15)
+}
+.env-pill{
+  font-size:.7rem;font-weight:700;padding:2px 10px;border-radius:999px;
+  color:var(--green2);background:rgba(40,220,124,.12);border:1px solid rgba(40,220,124,.28)
 }
 .plain-icon-btn{
   width:34px;height:34px;border:0;border-radius:10px;background:transparent;
@@ -244,6 +249,7 @@ body{
 body:not(.night-mode){background:radial-gradient(circle at 18% 8%,rgba(255,216,110,.32) 0,transparent 36%),linear-gradient(155deg,#f8f5ff 0%,#efe9fc 55%,#f7f2e4 100%);color:#1b122b}
 body:not(.night-mode) .app-container{background:linear-gradient(155deg,rgba(255,255,255,.94),rgba(246,242,255,.92));border-color:rgba(198,152,28,.45);box-shadow:0 22px 60px rgba(68,42,120,.14)}
 body:not(.night-mode) .brand{background-image:linear-gradient(135deg,#7c4dff 0%,#b87b00 100%);border-color:rgba(184,123,0,.35)}
+body:not(.night-mode) .env-pill{color:#128c49;background:rgba(22,163,87,.12);border-color:rgba(22,163,87,.28)}
 body:not(.night-mode) .plain-icon-btn{color:#6d35d8}
 body:not(.night-mode) .plain-icon-btn:hover{color:#b87f00;background:rgba(212,163,34,.14)}
 body:not(.night-mode) .pi-circle-badge{background:radial-gradient(circle at 35% 25%,#ffffff,#ece3ff 72%);border-color:rgba(109,53,216,.16);box-shadow:0 0 0 5px rgba(212,163,34,.22),0 14px 32px rgba(109,53,216,.16)}
@@ -269,7 +275,10 @@ body:not(.night-mode) .farewell-message{background:linear-gradient(135deg,rgba(3
 <div class="app-container" id="main-card">
   <div class="top-icon-bar">
     <button class="plain-icon-btn" id="theme-toggle-btn" onclick="toggleTheme()" aria-label="Theme"><span id="theme-svg-slot"></span></button>
-    <div class="brand">Pi Quiz</div>
+    <div class="brand-group">
+      <div class="brand">Pi Quiz</div>
+      <span class="env-pill" id="env-badge">وضع المتصفح</span>
+    </div>
     <button class="plain-icon-btn" id="sound-toggle-btn" onclick="toggleSound()" aria-label="Sound"><span id="sound-svg-slot"></span></button>
   </div>
 
@@ -340,7 +349,7 @@ body:not(.night-mode) .farewell-message{background:linear-gradient(135deg,rgba(3
       <p class="result-sub">هذه حصيلة أدائك وتقييمك النهائي في الجولة:</p>
       <div class="stats-grid">
         <div class="stat"><b id="correct-stat">0 / 40</b><span>إجابات صحيحة</span></div>
-        <div class="stat"><b id="grade-stat">مقبول</b><span>تقدير الإجابة</span></div>
+        <div class="stat"><b id="points-stat">0</b><span>إجمالي النقاط</span></div>
         <div class="stat"><b id="app-stars-stat">0 / 5</b><span>تقييمك للبرنامج</span></div>
         <div class="stat"><b id="best-stat">0%</b><span>أفضل نتيجة</span></div>
       </div>
@@ -479,12 +488,20 @@ const stages=[
 let currentQuestions=[],currentIndex=0,score=0,correct=0,selectedRating=0,locked=false,timerId=null,timeLeft=0,piUser=null;
 let soundEnabled=localStorage.getItem('piquiz_sound')!=='off',audioCtx=null;
 
+function updateEnvBadge(){
+  const badge=document.getElementById('env-badge');
+  if(!badge)return;
+  const hasPi=Boolean(window.Pi && typeof window.Pi.init === 'function');
+  badge.textContent=hasPi?'متوافق مع Pi SDK':'وضع المتصفح';
+}
+
 function initPiSdk(){
   if(window.Pi && typeof window.Pi.init === 'function'){
     try{
       window.Pi.init({ version: '2.0', sandbox: true });
     }catch(e){}
   }
+  updateEnvBadge();
 }
 
 async function authenticatePiUser(){
@@ -494,6 +511,10 @@ async function authenticatePiUser(){
   try{
     const auth = await window.Pi.authenticate(['username'], function onIncompletePaymentFound(){});
     piUser = auth && auth.user ? auth.user : null;
+    if(piUser && piUser.username){
+      const badge=document.getElementById('env-badge');
+      if(badge)badge.textContent='Pi: @'+piUser.username;
+    }
     return piUser;
   }catch(e){
     return null;
@@ -614,6 +635,7 @@ function render(){
 }
 
 function startQuiz(){
+  clearInterval(timerId);
   playClick();
   initPiSdk();
   authenticatePiUser();
@@ -686,7 +708,7 @@ function showResult(){
   document.getElementById('farewell-box').innerHTML=farewellMessageFor(pct);
 
   document.getElementById('correct-stat').textContent=correct+' / '+currentQuestions.length;
-  document.getElementById('grade-stat').textContent=grade;
+  document.getElementById('points-stat').textContent=String(score);
   document.getElementById('best-stat').textContent=best+'%';
   document.getElementById('app-stars-stat').textContent=(selectedRating||0)+' / 5';
 
