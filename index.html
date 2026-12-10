@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PiQuiz - تحدي ومستقبل باي نتورك</title>
+  <title>PiQuiz</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-page: linear-gradient(160deg, #f8f6fc 0%, #efeaf7 60%, #e9f0fa 100%);
+      --bg-page: linear-gradient(160deg, #f7f5fc 0%, #ede7f6 58%, #e6effa 100%);
       --bg-card: #ffffff;
       --bg-soft: #f4f0fa;
       --border-soft: rgba(91, 45, 130, 0.16);
       --text-main: #1b1226;
-      --text-sub: #524463;
+      --text-sub: #544666;
       --pi-primary: #5b2d82;
       --gold-pure: #d4af37;
       --gold-deep: #b0891c;
@@ -23,17 +23,17 @@
       --pure-green: #16a34a;
       --pure-green-bg: rgba(22, 163, 74, 0.14);
       --pure-red: #dc2626;
-      --shadow-card: 0 14px 32px rgba(45, 20, 72, 0.09);
+      --shadow-card: 0 14px 34px rgba(45, 20, 72, 0.09);
     }
 
     body.night-mode {
-      --bg-page: linear-gradient(160deg, #28173d 0%, #1f1430 60%, #191d33 100%);
-      --bg-card: #2e1d46;
-      --bg-soft: #392456;
-      --border-soft: rgba(212, 175, 55, 0.25);
+      --bg-page: linear-gradient(160deg, #27163b 0%, #1e132e 60%, #181c30 100%);
+      --bg-card: #2d1c45;
+      --bg-soft: #382354;
+      --border-soft: rgba(212, 175, 55, 0.24);
       --text-main: #f8f5fc;
-      --text-sub: #cfc3e0;
-      --pi-primary: #b182de;
+      --text-sub: #cdc1de;
+      --pi-primary: #b384e0;
       --gold-pure: #d4af37;
       --gold-deep: #b89222;
       --gold-bright: #e6c563;
@@ -67,7 +67,7 @@
       max-width: 520px;
       background: var(--bg-card);
       border: 1px solid var(--border-soft);
-      border-radius: 24px;
+      border-radius: 26px;
       padding: 24px;
       box-shadow: var(--shadow-card);
     }
@@ -76,123 +76,93 @@
       unicode-bidi: isolate;
     }
 
-    .top-utility-bar {
+    /* أزرار رموز فقط بدون أي نص */
+    .top-icon-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
-    .util-btn {
+    .icon-only-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
       background: var(--bg-soft);
-      color: var(--text-main);
-      border: 1px solid var(--border-soft);
-      border-radius: 12px;
-      padding: 8px 14px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      cursor: pointer;
+      color: var(--pi-primary);
+      border: 1.5px solid var(--border-soft);
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .icon-only-btn:hover {
+      border-color: var(--gold-pure);
+      transform: translateY(-1px);
+    }
+
+    .icon-only-btn.muted {
+      opacity: 0.55;
+      color: var(--text-sub);
     }
 
     .hero-section {
       text-align: center;
-      padding: 8px 4px;
+      padding: 6px 4px;
     }
 
-    /* دائرة وسطها أبيض وداخلها رمز باي ذهبي خالص */
     .pi-circle-badge {
-      width: 106px;
-      height: 106px;
+      width: 108px;
+      height: 108px;
       margin: 0 auto 20px;
       border-radius: 50%;
       background: #ffffff;
       border: 3.5px solid var(--gold-pure);
-      box-shadow: 0 0 0 6px var(--gold-soft), 0 10px 22px rgba(27, 18, 38, 0.14);
+      box-shadow: 0 0 0 6px var(--gold-soft), 0 10px 24px rgba(27, 18, 38, 0.14);
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
     .pi-symbol-glyph {
-      font-size: 3.2rem;
+      font-size: 3.25rem;
       font-weight: 800;
       color: var(--gold-pure);
       line-height: 1;
     }
 
     .hero-title {
-      font-size: 1.6rem;
+      font-size: 1.58rem;
       font-weight: 800;
       color: var(--text-main);
-      line-height: 1.45;
+      line-height: 1.5;
       margin-bottom: 12px;
     }
 
     .hero-subtitle {
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       color: var(--text-sub);
       line-height: 1.85;
       margin-bottom: 24px;
     }
 
-    .info-summary-box {
-      background: var(--bg-soft);
-      border: 1px solid var(--border-soft);
-      border-radius: 16px;
-      padding: 16px;
-      text-align: right;
-      margin-bottom: 24px;
-      font-size: 0.92rem;
-      line-height: 1.85;
-      color: var(--text-sub);
-    }
-
-    .info-summary-box p + p {
-      margin-top: 8px;
-    }
-
-    .info-summary-box strong {
-      color: var(--text-main);
-    }
-
-    .header {
+    /* صف المؤشر والرقم فقط من 0 إلى 100 بدون كلمة النقاط */
+    .meter-header {
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      gap: 12px;
       margin-bottom: 14px;
     }
 
-    .logo {
-      font-size: 1.3rem;
-      font-weight: 800;
-      color: var(--pi-primary);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .score-badge {
-      background: var(--gold-soft);
-      border: 1px solid var(--gold-pure);
-      color: var(--text-main);
-      padding: 5px 14px;
-      border-radius: 20px;
-      font-weight: 700;
-      font-size: 0.92rem;
-    }
-
     .progress-bar-bg {
-      width: 100%;
-      height: 10px;
+      flex: 1;
+      height: 11px;
       background: var(--bg-soft);
       border: 1px solid var(--border-soft);
-      border-radius: 10px;
+      border-radius: 12px;
       overflow: hidden;
-      margin-bottom: 16px;
     }
 
     .progress-bar-fill {
@@ -200,6 +170,19 @@
       width: 0%;
       background-color: var(--pure-green);
       transition: width 0.35s ease, background-color 0.25s ease;
+    }
+
+    .meter-number {
+      min-width: 44px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--text-main);
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-pure);
+      border-radius: 10px;
+      padding: 3px 8px;
+      direction: ltr;
     }
 
     .meta-row {
@@ -210,7 +193,6 @@
       font-size: 0.88rem;
       color: var(--text-sub);
       gap: 10px;
-      flex-wrap: wrap;
     }
 
     .difficulty-tag {
@@ -234,7 +216,7 @@
     .options-list {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 11px;
     }
 
     .option-btn {
@@ -281,12 +263,12 @@
     .primary-btn {
       width: 100%;
       margin-top: 12px;
-      padding: 14px 18px;
+      padding: 15px 18px;
       border: none;
       border-radius: 14px;
       background: linear-gradient(135deg, var(--gold-bright), var(--gold-pure) 55%, var(--gold-deep));
       color: #1e1404;
-      font-size: 1.05rem;
+      font-size: 1.06rem;
       font-weight: 800;
       cursor: pointer;
       box-shadow: 0 8px 18px rgba(184, 146, 34, 0.25);
@@ -300,7 +282,7 @@
 
     .survey-title {
       color: var(--pi-primary);
-      font-size: 1.3rem;
+      font-size: 1.28rem;
       font-weight: 800;
       margin-bottom: 8px;
       line-height: 1.5;
@@ -336,7 +318,7 @@
 
     .poll-group {
       text-align: right;
-      margin-bottom: 16px;
+      margin-bottom: 15px;
       background: var(--bg-soft);
       border: 1px solid var(--border-soft);
       padding: 14px;
@@ -382,53 +364,44 @@
 <body>
 
 <div class="app-container">
-  <div class="top-utility-bar">
-    <button type="button" class="util-btn" id="theme-toggle-btn" onclick="toggleTheme()">
-      <span id="theme-icon">☀️</span>
-      <span id="theme-label">وضع النهار</span>
+  <!-- شريط الأيقونات العلوية فقط (شمس/قمر + صوت) بدون أي نص -->
+  <div class="top-icon-bar">
+    <button type="button" class="icon-only-btn" id="theme-toggle-btn" onclick="toggleTheme()" aria-label="Theme">
+      <span id="theme-svg-slot"></span>
     </button>
-    <button type="button" class="util-btn" id="sound-toggle-btn" onclick="toggleSound()">
-      <span id="sound-icon">🔊</span>
-      <span id="sound-label">الصوت مفعل</span>
+    <button type="button" class="icon-only-btn" id="sound-toggle-btn" onclick="toggleSound()" aria-label="Sound">
+      <span id="sound-svg-slot"></span>
     </button>
   </div>
 
+  <!-- شاشة البداية المباشرة والسلسة -->
   <div id="start-screen" class="hero-section">
-    <div class="pi-circle-badge" aria-label="شعار باي نتورك الذهبي داخل دائرة بيضاء">
+    <div class="pi-circle-badge">
       <span class="pi-symbol-glyph">π</span>
     </div>
 
     <h1 class="hero-title">
-      منصة <span class="bdi-inline">PiQuiz</span> للتحدي واستشراف المستقبل
+      <span class="bdi-inline">PiQuiz</span>
     </h1>
     <p class="hero-subtitle">
-      اختبار تفاعلي متدرج عبر 5 مراحل (من الأسهل إلى الأصعب) حول الأمن، الأمن السيبراني، العملات الرقمية، ومستقبل <span class="bdi-inline">Pi Network</span>.
+      تحدٍ متصاعد في 5 مراحل حول الأمن الرقمي والسيبراني، العملات الرقمية، ومستقبل <span class="bdi-inline">Pi Network</span>، يختتم بتقييم مباشر في الأسفل.
     </p>
 
-    <div class="info-summary-box">
-      <p><strong>• التدرج في الصعوبة:</strong> 5 مراحل تبدأ بالأساسيات وتصل إلى أسئلة معمقة وخيارات متقاربة.</p>
-      <p><strong>• تجنب التكرار:</strong> تختار اللعبة أسئلة جديدة وتتجنب الأسئلة الأخيرة في الجولات التالية.</p>
-      <p><strong>• التقييم في النهاية:</strong> استطلاع لرأيك حول مستقبل <span class="bdi-inline">Pi Network</span> مع عرض النتيجة في الأسفل.</p>
-    </div>
-
-    <button class="primary-btn" onclick="startQuiz()">ابدأ التحدي الآن</button>
+    <button type="button" class="primary-btn" onclick="startQuiz()">ابدأ التحدي الآن</button>
   </div>
 
+  <!-- شاشة الأسئلة -->
   <div id="quiz-screen" class="hidden">
-    <div class="header">
-      <div class="logo">
-        <span class="bdi-inline">PiQuiz</span>
+    <div class="meter-header">
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progress-fill"></div>
       </div>
-      <div class="score-badge">النقاط: <span id="score">0</span></div>
-    </div>
-
-    <div class="progress-bar-bg">
-      <div class="progress-bar-fill" id="progress-fill"></div>
+      <div class="meter-number" id="meter-value">0</div>
     </div>
 
     <div class="meta-row">
-      <span id="question-counter">السؤال 1 من 20</span>
-      <span id="difficulty-badge" class="difficulty-tag">المرحلة 1: تمهيدي</span>
+      <span id="question-counter">1 / 20</span>
+      <span id="difficulty-badge" class="difficulty-tag">1</span>
     </div>
 
     <div class="question-text" id="question-text"></div>
@@ -436,12 +409,13 @@
     <div class="quick-note hidden" id="quick-note"></div>
   </div>
 
+  <!-- شاشة التقييم في نهاية الأسئلة بالكامل -->
   <div id="survey-screen" class="hidden survey-box">
     <div class="survey-title">
-      اكتملت الأسئلة! نتيجتك: <span id="final-score" class="bdi-inline">0</span>
+      <span id="final-score" class="bdi-inline">0 / 100</span>
     </div>
     <p class="survey-sub">
-      شاركنا تقييمك لمستقبل <span class="bdi-inline">Pi Network</span>؛ ستظهر نتيجة التقييم في الأسفل مباشرة.
+      تقييمك لمستقبل <span class="bdi-inline">Pi Network</span> يظهر ملخصه في الأسفل مباشرة بعد الإرسال.
     </p>
 
     <div class="poll-group">
@@ -484,16 +458,40 @@
     </div>
 
     <div class="bottom-result-area" id="bottom-result-area">
-      <button class="primary-btn" id="submit-survey-btn" onclick="submitRating()">إرسال التقييم وعرض النتيجة بالأسفل</button>
+      <button type="button" class="primary-btn" id="submit-survey-btn" onclick="submitRating()">إرسال التقييم</button>
       <div id="community-result" class="stats-summary hidden"></div>
-      <button id="restart-btn" class="primary-btn hidden" onclick="startQuiz()">
-        بدء جولة جديدة بأسئلة مختلفة
-      </button>
+      <button type="button" id="restart-btn" class="primary-btn hidden" onclick="startQuiz()">جولة جديدة</button>
     </div>
   </div>
 </div>
 
 <script>
+  // أيقونات حديثة نقية (شمس، قمر، صوت) بدون أي نص
+  const SUN_SVG = `
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="4"></circle>
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+    </svg>`;
+
+  const MOON_SVG = `
+    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+    </svg>`;
+
+  const SOUND_ON_SVG = `
+    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+      <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+      <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+    </svg>`;
+
+  const SOUND_OFF_SVG = `
+    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+      <line x1="23" y1="9" x2="17" y2="15"></line>
+      <line x1="17" y1="9" x2="23" y2="15"></line>
+    </svg>`;
+
   let manualThemeOverride = localStorage.getItem("piquiz_theme_mode") || "auto";
 
   function applyTheme() {
@@ -507,8 +505,7 @@
       useNight = hour >= 18 || hour < 6;
     }
     document.body.classList.toggle("night-mode", useNight);
-    document.getElementById("theme-icon").textContent = useNight ? "🌙" : "☀️";
-    document.getElementById("theme-label").textContent = useNight ? "وضع الليل" : "وضع النهار";
+    document.getElementById("theme-svg-slot").innerHTML = useNight ? MOON_SVG : SUN_SVG;
   }
 
   function toggleTheme() {
@@ -518,13 +515,13 @@
     applyTheme();
   }
 
-  // نظام الصوت المضمون مع انتظار تفعيل AudioContext عند التفاعل
+  // نظام صوت راقٍ وناعم وغير مزعج
   let soundEnabled = localStorage.getItem("piquiz_sound") !== "off";
   let audioCtx = null;
 
-  function updateSoundButton() {
-    document.getElementById("sound-icon").textContent = soundEnabled ? "🔊" : "🔇";
-    document.getElementById("sound-label").textContent = soundEnabled ? "الصوت مفعل" : "الصوت مكتوم";
+  function updateSoundIcon() {
+    document.getElementById("sound-svg-slot").innerHTML = soundEnabled ? SOUND_ON_SVG : SOUND_OFF_SVG;
+    document.getElementById("sound-toggle-btn").classList.toggle("muted", !soundEnabled);
   }
 
   async function ensureAudioReady() {
@@ -545,140 +542,134 @@
   async function toggleSound() {
     soundEnabled = !soundEnabled;
     localStorage.setItem("piquiz_sound", soundEnabled ? "on" : "off");
-    updateSoundButton();
+    updateSoundIcon();
     if (soundEnabled) {
       const ctx = await ensureAudioReady();
       if (ctx) {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(587.33, ctx.currentTime);
-        gain.gain.setValueAtTime(0.12, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.14);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + 0.15);
+        playSoftChime([523.25, 659.25], 0.14, 0.05, 0.11);
       }
     }
   }
 
-  async function playToneSequence(freqs, durationSec, gapSec, waveType, peakGain) {
+  async function playSoftChime(freqs, noteDur, gapDur, peakVolume) {
     const ctx = await ensureAudioReady();
     if (!ctx) return;
-    const baseTime = ctx.currentTime + 0.01;
-    freqs.forEach((freq, idx) => {
-      const start = baseTime + idx * (durationSec + gapSec);
-      const stop = start + durationSec;
+    const now = ctx.currentTime + 0.01;
+    freqs.forEach((freq, i) => {
+      const start = now + i * (noteDur + gapDur);
+      const end = start + noteDur;
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
-      osc.type = waveType;
+      osc.type = "sine";
       osc.frequency.setValueAtTime(freq, start);
-      gain.gain.setValueAtTime(0.001, start);
-      gain.gain.linearRampToValueAtTime(peakGain, start + 0.02);
-      gain.gain.exponentialRampToValueAtTime(0.001, stop);
+      gain.gain.setValueAtTime(0.0008, start);
+      gain.gain.linearRampToValueAtTime(peakVolume, start + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.0008, end);
       osc.connect(gain);
       gain.connect(ctx.destination);
       osc.start(start);
-      osc.stop(stop + 0.02);
+      osc.stop(end + 0.03);
     });
   }
 
+  // نغمة راقية ودافئة للإجابة الصحيحة
   function playCorrectTone() {
-    playToneSequence([523.25, 659.25, 783.99], 0.14, 0.04, "sine", 0.25);
+    playSoftChime([523.25, 659.25, 783.99, 987.77], 0.15, 0.05, 0.14);
   }
 
+  // نغمة هابطة خفيفة ومريحة للإجابة الخاطئة
   function playWrongTone() {
-    playToneSequence([240, 175], 0.18, 0.05, "triangle", 0.28);
+    playSoftChime([329.63, 246.94], 0.2, 0.06, 0.12);
   }
 
+  // بنك أسئلة موسّع ومتصاعد الصعوبة عبر 5 مراحل (20 سؤالاً في كل جولة)
   const questionBank = {
     tier1: [
-      { q: "في أي عام انطلق مشروع Pi Network لأول مرة؟", options: ["2017", "2019", "2021", "2023"], answer: 1, note: "انطلق مشروع Pi Network في عام 2019." },
-      { q: "ما اسم المتصفح المخصص لتشغيل تطبيقات النظام البيئي لـ Pi؟", options: ["Pi Browser", "Pi Shield", "Pi Wallet Pro", "Pi Node Web"], answer: 0, note: "يُستخدم Pi Browser للوصول إلى تطبيقات النظام البيئي." },
-      { q: "ما المقصود بعملية (KYC) داخل التطبيقات والمنصات الرقمية؟", options: ["التحقق من الهوية الحقيقية للمستخدم", "تغيير لون الشاشة", "زيادة سعة البطارية", "حذف سجل التصفح"], answer: 0, note: "KYC تعني التحقق من هوية المستخدم للحد من الحسابات الوهمية." },
-      { q: "أي من التالي يُعد من أشهر العملات الرقمية الأولى في العالم؟", options: ["Bitcoin (BTC)", "HTML", "MP4", "PDF"], answer: 0, note: "بيتكوين (BTC) هي أشهر العملات الرقمية الأولى." },
-      { q: "ما الهدف الأساسي من وضع كلمة مرور قوية لحسابك الرقمي؟", options: ["صعوبة تخمينها أو كسرها من قِبل الآخرين", "تسريع تحميل الصور", "توفير باقة الإنترنت", "تكبير حجم الخط"], answer: 0, note: "كلمة المرور القوية تحمي الحساب من الوصول غير المصرح به." },
-      { q: "ما الاسم الشائع للشبكة التجريبية التي يختبر عليها المطورون قبل الإطلاق العام؟", options: ["Testnet", "Printnet", "Zoomnet", "Textnet"], answer: 0, note: "Testnet بيئة اختبار لتجربة الميزات دون أصول فعلية." }
+      { q: "في أي عام بدأ مشروع Pi Network نشاطه الأولي؟", options: ["2019", "2016", "2022", "2024"], answer: 0, note: "انطلق مشروع Pi Network في عام 2019." },
+      { q: "ما المتصفح المخصص لتشغيل تطبيقات النظام البيئي لـ Pi؟", options: ["Pi Browser", "Pi Vault", "Pi Radar", "Pi Cloud"], answer: 0, note: "يُستخدم Pi Browser للوصول إلى تطبيقات الشبكة." },
+      { q: "ما الهدف الأساسي من التحقق من الهوية (KYC) في المنصات الرقمية؟", options: ["إثبات أن الحساب يعود لشخص حقيقي ومنع التكرار الوهمي", "تسريع شحن بطارية الهاتف", "تغيير لغة المتصفح تلقائياً", "حذف ملفات التخزين المؤقت"], answer: 0, note: "تساعد KYC على التحقق من الهوية والحد من الحسابات الوهمية." },
+      { q: "أي من الخيارات التالية يمثل عملة رقمية مشهورة؟", options: ["Ethereum (ETH)", "HTTPS", "JPEG", "ZIP"], answer: 0, note: "إيثيريوم (ETH) من أبرز العملات الرقمية." },
+      { q: "ما الفائدة الأساسية من استخدام عبارة مرور قوية وفريدة؟", options: ["رفع صعوبة اختراق أو تخمين الوصول إلى الحساب", "زيادة سعة الذاكرة الداخلية", "تقليل استهلاك بيانات الشبكة", "تحسين دقة العرض على الشاشة"], answer: 0, note: "العبارة القوية تزيد من صعوبة الوصول غير المصرح به." },
+      { q: "ما الاسم الشائع لبيئة الاختبار التي يجرّب فيها المطورون تطبيقاتهم؟", options: ["Testnet", "Printnet", "ScanNet", "MailNet"], answer: 0, note: "تُستخدم Testnet لاختبار التطبيقات قبل الإطلاق الرئيسي." }
     ],
     tier2: [
-      { q: "كم عدد الكلمات السرية القياسية في عبارة استرداد محفظة Pi (Passphrase)؟", options: ["12 كلمة", "18 كلمة", "24 كلمة", "36 كلمة"], answer: 2, note: "تتكون عبارة استرداد محفظة Pi القياسية من 24 كلمة." },
-      { q: "ما هو أسلوب (التصيّد الإلكتروني - Phishing) في الأمن السيبراني؟", options: ["خداع المستخدم عبر روابط أو صفحات مزيفة لسرقة بياناته أو مفاتيحه", "تنظيف غبار مروحة الحاسوب", "ضغط ملفات الفيديو", "تحديث تعريف الطابعة"], answer: 0, note: "التصيّد يعتمد على الخداع لانتزاع البيانات السرية." },
-      { q: "ما الفكرة الأساسية وراء تقنية البلوكتشين (Blockchain)؟", options: ["سجل بيانات موزّع يصعب التلاعب به بأثر رجعي", "برنامج لتحرير النصوص فقط", "بطاقة ذاكرة خارجية", "متصفح إنترنت تقليدي"], answer: 0, note: "تعتمد البلوكتشين على سجل موزّع محمي بالتشفير." },
-      { q: "ما الدور الأساسي لـ (دائرة الأمان - Security Circle) في شبكة Pi؟", options: ["بناء شبكة ثقة تساعد في تأمين المعاملات", "تعدين عملات أخرى خارج الشبكة", "إدارة الإعلانات التجارية", "تخزين الملفات الصوتية"], answer: 0, note: "دوائر الأمان تبني شبكة ثقة بين الأعضاء الموثوقين." },
-      { q: "لماذا يُنصح بتفعيل المصادقة الثنائية (2FA) في الحسابات الداعمة لها؟", options: ["لإضافة طبقة تحقق ثانية بجانب كلمة المرور", "لإلغاء الحاجة لكلمة المرور نهائياً", "لتسريع سرعة المعالج", "لتقليل استهلاك الشاشة"], answer: 0, note: "المصادقة الثنائية تضيف خطوة تحقق إضافية تحمي الحساب." },
-      { q: "ما الذي يميز المحفظة غير الحاضنة (Non-Custodial) في العملات الرقمية؟", options: ["المستخدم وحده يملك مفاتيح الوصول دون وسيط مركزي", "تستعيد البنك أو المنصة أموالك بكلمة سر عادية", "تعمل دون أي مفاتيح تشفير", "ترتبط بجهاز واحد لا يتغير"], answer: 0, note: "في المحفظة غير الحاضنة، مسؤولية حفظ المفاتيح تقع على المستخدم." }
+      { q: "كم عدد الكلمات السرية القياسية في عبارة استرداد محفظة Pi؟", options: ["24 كلمة", "10 كلمات", "16 كلمة", "32 كلمة"], answer: 0, note: "تتكون عبارة استرداد محفظة Pi القياسية من 24 كلمة." },
+      { q: "ما السمة الأساسية لهجمات التصيّد الإلكتروني (Phishing)؟", options: ["انتحال صفة أو واجهة خادعة لانتزاع البيانات أو المفاتيح السرية", "رفع حرارة المعالج أثناء التشغيل", "تحديث تعريفات بطاقة الصوت", "ضغط حجم الملفات النصية"], answer: 0, note: "يعتمد التصيّد على الخداع لسرقة بيانات الدخول أو المفاتيح." },
+      { q: "ما المبدأ الأساسي الذي تقوم عليه تقنية البلوكتشين؟", options: ["سجل بيانات موزّع ومتسلسل يصعب التلاعب به بأثر رجعي", "قاعدة بيانات مركزية يديرها شخص واحد", "أداة لتعديل الصور والرسوم", "متصفح ويب يعمل دون شبكة"], answer: 0, note: "تعتمد البلوكتشين على سجل موزّع محمي بالتشفير." },
+      { q: "ما وظيفة (دائرة الأمان - Security Circle) في شبكة Pi؟", options: ["بناء شبكة ثقة بين الأعضاء الموثوقين لدعم أمان الشبكة", "تعدين عملات خارجية في الخلفية", "إدارة الحملات الإعلانية", "تخزين الملفات الصوتية والمرئية"], answer: 0, note: "تساعد دوائر الأمان في بناء شبكة ثقة داخل المجتمع." },
+      { q: "لماذا تعزز المصادقة الثنائية (2FA) أمان الحسابات؟", options: ["لأنها تضيف عامل تحقق إضافياً بجانب كلمة المرور", "لأنها تلغي الحاجة إلى أي كلمة مرور", "لأنها تزيد من سرعة معالج الجهاز", "لأنها تمنع إشعارات النظام"], answer: 0, note: "تضيف المصادقة الثنائية طبقة تحقق ثانية مهمة." },
+      { q: "ما الذي يميّز المحفظة غير الحاضنة (Non-Custodial)؟", options: ["احتفاظ المستخدم وحده بمفاتيح الوصول دون وسيط مركزي", "إدارة الرصيد واستعادته عبر خدمة عملاء بنكية", "عدم الحاجة إلى أي مفاتيح تشفير", "ربط الحساب برقم شريحة الهاتف فقط"], answer: 0, note: "في المحفظة غير الحاضنة يملك المستخدم مفاتيحه مباشرة." }
     ],
     tier3: [
-      { q: "أي بروتوكول توافق تعتمد عليه شبكة Pi لتأكيد المعاملات دون استهلاك طاقة التعدين التقليدية؟", options: ["بروتوكول توافق ستيلار (SCP)", "إثبات العمل الثقيل (PoW)", "إثبات الحرق (Proof of Burn)", "بروتوكول FTP"], answer: 0, note: "تعتمد شبكة Pi على نموذج مستوحى من بروتوكول توافق ستيلار (SCP)." },
-      { q: "ما المقصود بهجوم (رجل في المنتصف - Man-in-the-Middle) في الشبكات؟", options: ["اعتراض أو تعديل الاتصال بين طرفين دون علمهما", "تعطيل لوحة المفاتيح مادياً", "حذف نظام التشغيل بالكامل", "رفع دقة شاشة العرض"], answer: 0, note: "هجوم الوسيط يستهدف اعتراض أو التلاعب بالاتصال بين طرفين." },
-      { q: "ما الذي يحدد فائدة أي عملة رقمية في المستقبل على المدى الطويل؟", options: ["المنفعة الحقيقية والطلب الفعلي والأمان والسيولة", "كثرة الشائعات على منصات التواصل", "تغيير الشعار سنوياً", "عدد الإشعارات اليومية"], answer: 0, note: "الاستخدام الفعلي والثقة والسيولة هي الركائز الأساسية لأي أصل رقمي." },
-      { q: "ما الغرض من تشغيل عقدة (Pi Node) على جهاز حاسوب؟", options: ["المشاركة في التحقق من المعاملات ودعم استقرار الشبكة", "تصميم الصور المتحركة فقط", "زيادة سعة الذاكرة العشوائية", "تجاوز خطوات التحقق"], answer: 0, note: "تساعد العُقد في التحقق من المعاملات وصحة حالة الشبكة." },
-      { q: "كيف يختلف التشفير غير المتماثل (Asymmetric Encryption) عن التشفير المتماثل؟", options: ["يستخدم زوجاً من المفاتيح (عام وخاص) بدلاً من مفتاح واحد مشترك", "لا يستخدم أي خوارزميات رياضية", "يعمل فقط على الهواتف الذكية", "يُستخدم لضغط الصور فقط"], answer: 0, note: "التشفير غير المتماثل يعتمد على مفتاح عام ومفتاح خاص." },
-      { q: "ما الذي تهدف إليه ميزة القفل (Lockup) في محفظة Pi؟", options: ["تجميد جزء من الرصيد لفترة محددة لتعزيز معدل المكافآت ودعم استقرار المعروض", "تحويل العملات إلى نقد ورقي فوراً", "إلغاء ملكية المحفظة", "حذف سجل العمليات"], answer: 0, note: "القفل يقيّد حركة الرصيد لفترة محددة وفق قواعد الشبكة." }
+      { q: "أي آلية توافق تعتمد عليها شبكة Pi لتأكيد المعاملات دون حرق طاقة التعدين التقليدي؟", options: ["بروتوكول توافق ستيلار (SCP)", "إثبات العمل الكثيف للطاقة (PoW)", "بروتوكول نقل الملفات (FTP)", "تشفير قيصر الكلاسيكي"], answer: 0, note: "تعتمد بنية التوافق في Pi على نموذج مستوحى من SCP." },
+      { q: "ما طبيعة هجوم (رجل في المنتصف - Man-in-the-Middle)؟", options: ["اعتراض أو تعديل الاتصال بين طرفين دون علمهما", "تعطيل منفذ الشحن في الهاتف", "حذف نظام التشغيل بالكامل", "تغيير حجم الخط في المتصفح"], answer: 0, note: "يستهدف هجوم الوسيط اعتراض أو تعديل البيانات أثناء النقل." },
+      { q: "ما الركيزة الأهم لاستمرار قيمة أي عملة رقمية على المدى الطويل؟", options: ["المنفعة الحقيقية والطلب الفعلي والأمان والسيولة", "كثرة الشائعات والمنشورات الترويجية", "تغيير الشعار والاسم بشكل دوري", "ارتفاع عدد الإشعارات اليومية"], answer: 0, note: "المنفعة الحقيقية والسيولة والثقة أساس القيمة المستدامة." },
+      { q: "ما دور عقدة (Pi Node) التي تعمل على أجهزة الحاسوب؟", options: ["المساهمة في التحقق من المعاملات وصحة حالة الشبكة", "تصميم القوالب الرسومية للتطبيقات", "توسيع سعة القرص الصلب تلقائياً", "تجاوز إجراءات التحقق الأمني"], answer: 0, note: "تساعد العُقد في التحقق من المعاملات وحالة السجل." },
+      { q: "ما الفارق الجوهري بين التشفير المتماثل والتشفير غير المتماثل؟", options: ["غير المتماثل يستخدم مفتاحين (عام وخاص) بينما المتماثل يعتمد على مفتاح مشترك", "التشفير غير المتماثل لا يستخدم أي مفاتيح أو خوارزميات", "التشفير المتماثل يعمل فقط على الهواتف الذكية", "الفرق يقتصر على ضغط الصور فقط"], answer: 0, note: "التشفير غير المتماثل يفصل بين المفتاح العام والخاص." },
+      { q: "ما الذي تحققه ميزة القفل (Lockup) في محفظة Pi؟", options: ["تقييد حركة الرصيد لفترة محددة وفق قواعد الشبكة مقابل تعزيز المكافآت", "تحويل الرصيد تلقائياً إلى نقد ورقي", "إلغاء ملكية المستخدم للمحفظة", "حذف سجل المعاملات السابقة"], answer: 0, note: "القفل يجمّد الرصيد لفترة مختارة وفق ضوابط النظام." }
     ],
     tier4: [
-      { q: "ما الحد الأقصى المعلن لإجمالي معروض عملة Pi في التصميم الاقتصادي للشبكة؟", options: ["100 مليار عملة", "21 مليون عملة", "10 مليارات عملة", "تريليون عملة"], answer: 0, note: "الحد الأقصى المعلن لإجمالي معروض Pi هو 100 مليار عملة." },
-      { q: "في الأمن السيبراني، ما الخطر الأساسي لهجمات تزوير النطاقات (Domain Spoofing) على محافظ الويب؟", options: ["إقناع المستخدم بتوقيع أو إدخال بياناته في واجهة شبيهة لكنها غير أصلية", "إتلاف البطارية بسبب ارتفاع الحرارة", "حذف ملفات النظام من القرص الصلب", "إبطاء سرعة كابل الشبكة المحلي"], answer: 0, note: "تزييف النطاقات يستهدف خداع المستخدم للتفاعل مع موقع غير موثوق." },
-      { q: "عند مقارنة مستقبل Pi بالعملات الرقمية الكبرى، ما العامل الحاسم لنجاحها كوسيلة دفع أو خدمة؟", options: ["بناء تطبيقات وتجارة حقيقية قابلة للاستخدام اليومي بسلاسة وأمان", "الاكتفاء بعدد الحسابات دون نشاط أو تطبيقات", "رفع الأسعار نظرياً دون سيولة", "الاعتماد على الدعاية المؤقتة فقط"], answer: 0, note: "التطبيقات الحقيقية وسهولة الاستخدام عامل حاسم لأي نظام عملات رقمية." },
-      { q: "لماذا تُعد إدارة المفاتيح الخاصة (Private Key Management) أخطر نقطة في التطبيقات اللامركزية؟", options: ["لأن فقدان المفتاح أو تسريبه قد يعني فقداناً نهائياً للأصول دون مرجع استعادة مركزي", "لأنها تستهلك رصيد الرسائل القصيرة", "لأنها تمنع تحديث التطبيق", "لأنها تغيّر لغة الجهاز"], answer: 0, note: "اللامركزية تعني أن الوصول للأصول مرتبط بالمفاتيح دون وسيط مركزي يستعيدها." },
-      { q: "كيف تساهم آلية التحقق الجماعي (KYC) في معالجة ملايين الحسابات؟", options: ["بدمج الفحص الآلي والذكاء الاصطناعي مع مراجعة مدققين بشريين موثقين", "عبر مراجعة يدوية من شخص واحد فقط", "بربط الحساب بألعاب خارجية دون تحقق", "بإلغاء مطابقة البيانات نهائياً"], answer: 0, note: "الجمع بين الأتمتة والمراجعين الموثقين يرفع كفاءة التحقق على نطاق واسع." },
-      { q: "ما المقصود بـ (تجزئة البيانات - Hashing) في أمن المعلومات والبلوكتشين؟", options: ["تحويل بيانات بأي حجم إلى بصمة رقمية ثابتة الطول يصعب عكسها", "إرسال نسخة من البيانات إلى البريد الإلكتروني", "تغيير لون الخط داخل المستند", "تخزين كلمة المرور كنص عادي"], answer: 0, note: "دالة التجزئة تنتج بصمة رقمية فريدة تقريباً لأي مدخلات." }
+      { q: "ما الحد الأقصى المعلن لإجمالي معروض عملة Pi في التصميم الاقتصادي للشبكة؟", options: ["100 مليار عملة", "21 مليون عملة", "10 مليارات عملة", "500 مليار عملة"], answer: 0, note: "الحد الأقصى المعلن لمعروض Pi هو 100 مليار عملة." },
+      { q: "ما المخاطرة الرئيسية لهجمات تزوير النطاقات (Domain Spoofing) في محافظ الويب؟", options: ["خداع المستخدم للتفاعل مع موقع أو واجهة شبيهة غير أصلية وتسريب بياناته", "إتلاف البطارية بسبب ارتفاع جهد الشحن", "مسح ملفات النظام من القرص الصلب", "إبطاء سرعة كابل الشبكة المحلي"], answer: 0, note: "تزييف النطاقات يستهدف خداع المستخدم بمواقع مزيفة." },
+      { q: "ما العامل الحاسم لنجاح Pi كمُعاملات أو خدمة ضمن العملات الرقمية؟", options: ["تطبيقات وتجارة حقيقية قابلة للاستخدام اليومي بسلاسة وأمان", "الاعتماد على عدد الحسابات دون منتجات أو استخدام", "رفع الأسعار نظرياً دون سيولة فعلية", "الدعاية المؤقتة دون بنية تشغيلية"], answer: 0, note: "الاستخدام العملي والتطبيقات الفعالة حاسمان لأي شبكة." },
+      { q: "لماذا تُعد إدارة المفاتيح الخاصة أخطر نقطة في الأنظمة اللامركزية؟", options: ["لأن فقدان المفتاح أو تسريبه قد يؤدي لفقدان دائم للأصول دون مرجع استعادة مركزي", "لأنها تستهلك رصيد الرسائل النصية", "لأنها تمنع تثبيت التحديثات الأمنية", "لأنها تغيّر إعدادات اللغة تلقائياً"], answer: 0, note: "في الأنظمة غير الحاضنة لا يوجد وسيط مركزي يستعيد المفتاح المفقود." },
+      { q: "كيف تعمل آلية التحقق الجماعي (KYC) على توسيع نطاق التحقق؟", options: ["بدمج الفحص الآلي والذكاء الاصطناعي مع مدققين بشريين موثقين", "عبر مراجعة يدوية يقوم بها شخص واحد فقط", "بربط الحساب بألعاب خارجية دون تحقق", "بإلغاء مطابقة البيانات والهوية"], answer: 0, note: "الجمع بين الأتمتة والمدققين الموثقين يرفع سرعة المعالجة." },
+      { q: "ما المقصود بدالة التجزئة (Hashing) في أمن المعلومات والبلوكتشين؟", options: ["تحويل أي بيانات إلى بصمة رقمية ثابتة الطول يصعب عكسها", "إرسال نسخة احتياطية إلى البريد الإلكتروني", "تغيير لون الخط داخل المستندات", "حفظ كلمات المرور كنص صريح"], answer: 0, note: "تنتج دالة التجزئة بصمة رقمية مميزة للبيانات." }
     ],
     tier5: [
       {
         q: "في أنظمة الإجماع المعتمدة على الاتفاقية الفيدرالية البيزنطية (FBA)، ما الذي يمنع انقسام الشبكة إلى جزر متعارضة؟",
         options: [
-          "تداخل وتقاطع مجموعات الثقة (Quorum Slices) بين العُقد بحيث تبقى القرارات متقاربة وموحدة",
           "اختيار عقدة واحدة عشوائياً كل دقيقة لاعتماد الكتل دون تحقق متبادل بين بقية العُقد",
+          "تداخل وتقاطع مجموعات الثقة (Quorum Slices) بين العُقد بحيث تبقى القرارات متقاربة وموحدة",
           "إلزام جميع العُقد بالاعتماد على عقدة مركزية وحيدة تملك حق النقض على كل معاملة",
           "تأجيل حسم المعاملات حتى نهاية كل دورة تعدين شهرية كاملة"
         ],
-        answer: 0,
+        answer: 1,
         note: "تداخل مجموعات الثقة يحافظ على تماسك الإجماع ويمنع الانقسام الحاد."
       },
       {
         q: "ما الفارق الأدق بين وجود (تسعير غير رسمي أو محدود) وبين (السيولة العميقة والمنفعة المستدامة)؟",
         options: [
-          "السيولة والمنفعة تعنيان قدرة فعلية على التنفيذ والقبول في الخدمات والأسواق دون قيود شكلية، بينما التسعير غير الرسمي لا يضمن سيولة حقيقية",
           "لا يوجد أي فرق عملي؛ فكل رقم يظهر في أي مكان يعادل سيولة قابلة للصرف الفوري بأي حجم",
           "المنفعة تعني التعدين اليومي فقط بينما السيولة تعني تجميد الأصول لسنوات طويلة",
+          "السيولة والمنفعة تعنيان قدرة فعلية على التنفيذ والقبول في الخدمات والأسواق دون قيود شكلية، بينما التسعير غير الرسمي لا يضمن سيولة حقيقية",
           "الفرق يقتصر على سرعة استجابة المتصفح أثناء فتح الصفحة"
         ],
-        answer: 0,
+        answer: 2,
         note: "القيمة الاقتصادية المستدامة ترتبط بالسيولة الحقيقية والمنفعة الفعلية."
       },
       {
         q: "في هجمات (التوقيع الضار أو الصلاحيات الخادعة) على تطبيقات الويب اللامركزية، أين تكمن الخطورة الأكثر دقة؟",
         options: [
-          "في إخفاء نية المعاملة أو الصلاحية داخل طلب يبدو مألوفاً للمستخدم فيمنح صلاحية تتجاوز غرضه الظاهري",
           "في استهلاك مساحة تخزين إضافية من ذاكرة الهاتف أثناء عرض الصفحة",
+          "في إخفاء نية المعاملة أو الصلاحية داخل طلب يبدو مألوفاً للمستخدم فيمنح صلاحية تتجاوز غرضه الظاهري",
           "في تغير السطوع أو النمط اللوني للواجهة أثناء التنقل بين الشاشات",
           "في تأخر تحميل الخط العربي عند ضعف الاتصال بالشبكة"
         ],
-        answer: 0,
+        answer: 1,
         note: "تظليل الصلاحيات وطلبات التوقيع من أخطر ثغرات التفاعل في تطبيقات الويب اللامركزية."
       },
       {
         q: "عند استشراف مستقبل Pi Network ضمن منظومة العملات الرقمية حتى عام 2030، أي مسار يوازن بين الواقعية والطموح؟",
         options: [
-          "تحويل القاعدة المجتمعية إلى تطبيقات فعالة، وتطوير البنية والأمان، والتكيف مع الأطر التنظيمية والأسواق",
           "الاعتماد على حجم المجتمع وحده دون بناء منتجات أو خدمات عملية مستمرة",
           "إغلاق النظام البيئي أمام المطورين والتطبيقات والاكتفاء بالانتظار",
-          "تجاهل مخاطر الأمن السيبراني والاحتيال والتركيز على الوعود فقط"
+          "تجاهل مخاطر الأمن السيبراني والاحتيال والتركيز على الوعود فقط",
+          "تحويل القاعدة المجتمعية إلى تطبيقات فعالة، وتطوير البنية والأمان، والتكيف مع الأطر التنظيمية والأسواق"
         ],
-        answer: 0,
+        answer: 3,
         note: "النجاح المستدام يتطلب منفعة عملية، أماناً متيناً، وتوافقاً واقعياً مع السوق."
       },
       {
         q: "في نماذج الإصدار المرتبطة بسقف معروض محدد، لماذا يُعد ضبط وتيرة الإصدار مهماً لاقتصاديات الشبكة؟",
         options: [
-          "للموازنة بين تحفيز المشاركين وتجنب استنزاف المعروض مبكراً أو حدوث تضخم مفرط في الإمداد",
           "لزيادة عدد العملات بلا حدود كلما انخفض عدد المستخدمين النشطين",
+          "للموازنة بين تحفيز المشاركين وتجنب استنزاف المعروض مبكراً أو حدوث تضخم مفرط في الإمداد",
           "لجعل قيمة العملة ثابتة رياضياً دون أي تأثير للعرض والطلب والمنفعة",
           "لتعطيل المحافظ غير النشطة وسحب أرصدتها تلقائياً"
         ],
-        answer: 0,
+        answer: 1,
         note: "ضبط وتيرة الإصدار يحافظ على استدامة المعروض وحوافز الشبكة على المدى الطويل."
       }
     ]
@@ -687,7 +678,6 @@
   let currentQuestions = [];
   let currentIndex = 0;
   let score = 0;
-  let maxScore = 0;
   let progressPercent = 0;
   let selectedRating = 0;
 
@@ -700,27 +690,40 @@
     return copy;
   }
 
+  // خلط خيارات كل سؤال وتحديث فهرس الإجابة الصحيحة عشوائياً
+  function shuffleQuestionOptions(qObj) {
+    const indexedOptions = qObj.options.map((text, originalIdx) => ({
+      text,
+      isCorrect: originalIdx === qObj.answer
+    }));
+    const shuffledOptions = shuffle(indexedOptions);
+    const newAnswerIdx = shuffledOptions.findIndex(item => item.isCorrect);
+    return {
+      ...qObj,
+      options: shuffledOptions.map(item => item.text),
+      answer: newAnswerIdx
+    };
+  }
+
   function pickNonRepeating(list, count) {
-    const seen = JSON.parse(localStorage.getItem("piquiz_seen_questions") || "[]");
+    const seen = JSON.parse(localStorage.getItem("piquiz_seen_v8") || "[]");
     const unseen = list.filter(item => !seen.includes(item.q));
     const pool = unseen.length >= count ? unseen : [...unseen, ...list.filter(item => seen.includes(item.q))];
-    const picked = shuffle(pool).slice(0, count);
+    const picked = shuffle(pool).slice(0, count).map(shuffleQuestionOptions);
 
     const updatedSeen = [...seen.filter(q => !picked.some(p => p.q === q)), ...picked.map(p => p.q)].slice(-18);
-    localStorage.setItem("piquiz_seen_questions", JSON.stringify(updatedSeen));
+    localStorage.setItem("piquiz_seen_v8", JSON.stringify(updatedSeen));
     return picked;
   }
 
+  // 20 سؤالاً في 5 مراحل متدرجة ومجموع نقاط موزون ليصعد المؤشر حتى 100 عند الإجابات الصحيحة
   function buildFiveTierQuiz() {
-    const t1 = pickNonRepeating(questionBank.tier1, 4).map(q => ({ ...q, stageLabel: "المرحلة 1: تمهيدي (أسهل)", pts: 5 }));
-    const t2 = pickNonRepeating(questionBank.tier2, 4).map(q => ({ ...q, stageLabel: "المرحلة 2: سهل", pts: 10 }));
-    const t3 = pickNonRepeating(questionBank.tier3, 4).map(q => ({ ...q, stageLabel: "المرحلة 3: متوسط", pts: 15 }));
-    const t4 = pickNonRepeating(questionBank.tier4, 4).map(q => ({ ...q, stageLabel: "المرحلة 4: صعب", pts: 20 }));
-    const t5 = pickNonRepeating(questionBank.tier5, 4).map(q => ({ ...q, stageLabel: "المرحلة 5: خبير (الأصعب)", pts: 25 }));
-
-    const combined = [...t1, ...t2, ...t3, ...t4, ...t5];
-    maxScore = combined.reduce((sum, item) => sum + item.pts, 0);
-    return combined;
+    const t1 = pickNonRepeating(questionBank.tier1, 4).map(q => ({ ...q, stageLabel: "1", pts: 2 }));
+    const t2 = pickNonRepeating(questionBank.tier2, 4).map(q => ({ ...q, stageLabel: "2", pts: 4 }));
+    const t3 = pickNonRepeating(questionBank.tier3, 4).map(q => ({ ...q, stageLabel: "3", pts: 5 }));
+    const t4 = pickNonRepeating(questionBank.tier4, 4).map(q => ({ ...q, stageLabel: "4", pts: 6 }));
+    const t5 = pickNonRepeating(questionBank.tier5, 4).map(q => ({ ...q, stageLabel: "5", pts: 8 }));
+    return [...t1, ...t2, ...t3, ...t4, ...t5];
   }
 
   async function startQuiz() {
@@ -731,7 +734,7 @@
     progressPercent = 0;
     selectedRating = 0;
 
-    document.getElementById("score").textContent = "0";
+    document.getElementById("meter-value").textContent = "0";
     document.getElementById("progress-fill").style.width = "0%";
     document.getElementById("start-screen").classList.add("hidden");
     document.getElementById("survey-screen").classList.add("hidden");
@@ -746,10 +749,8 @@
 
   function renderQuestion() {
     const qObj = currentQuestions[currentIndex];
-    document.getElementById("question-counter").textContent = `السؤال ${currentIndex + 1} من ${currentQuestions.length}`;
-
-    const badge = document.getElementById("difficulty-badge");
-    badge.textContent = `${qObj.stageLabel} (+${qObj.pts})`;
+    document.getElementById("question-counter").textContent = `${currentIndex + 1} / ${currentQuestions.length}`;
+    document.getElementById("difficulty-badge").textContent = `${qObj.stageLabel} / 5`;
 
     const noteEl = document.getElementById("quick-note");
     noteEl.classList.add("hidden");
@@ -776,8 +777,8 @@
 
     if (selectedIdx === qObj.answer) {
       btnElement.classList.add("correct");
-      score += qObj.pts;
-      document.getElementById("score").textContent = score;
+      score = Math.min(100, score + qObj.pts);
+      document.getElementById("meter-value").textContent = `${score}`;
 
       const step = 100 / currentQuestions.length;
       progressPercent = Math.min(100, +(progressPercent + step).toFixed(2));
@@ -811,7 +812,7 @@
   function showSurvey() {
     document.getElementById("quiz-screen").classList.add("hidden");
     document.getElementById("survey-screen").classList.remove("hidden");
-    document.getElementById("final-score").textContent = `${score} / ${maxScore}`;
+    document.getElementById("final-score").textContent = `${score} / 100`;
   }
 
   const stars = document.querySelectorAll(".star");
@@ -847,23 +848,21 @@
       verdict: pVerdEl.value,
       verdictLabel: pVerdEl.options[pVerdEl.selectedIndex].text,
       quizScore: score,
-      maxScore: maxScore,
       timestamp: new Date().toISOString()
     };
 
-    const allRatings = JSON.parse(localStorage.getItem("piquiz_ratings_v7") || "[]");
+    const allRatings = JSON.parse(localStorage.getItem("piquiz_ratings_v8") || "[]");
     allRatings.push(feedbackData);
-    localStorage.setItem("piquiz_ratings_v7", JSON.stringify(allRatings));
+    localStorage.setItem("piquiz_ratings_v8", JSON.stringify(allRatings));
 
     const avgStars = (allRatings.reduce((acc, item) => acc + item.stars, 0) / allRatings.length).toFixed(1);
 
     const resultBox = document.getElementById("community-result");
     resultBox.innerHTML = `
-      <strong>تم تسجيل تقييمك بنجاح</strong><br>
-      تقييمك: <b>${selectedRating} من 5 نجوم</b><br>
-      متوسط تقييم المشاركين: <b>${avgStars} / 5</b> (عدد المشاركات: ${allRatings.length})<br>
-      رؤيتك لـ 2030: <b>${feedbackData.prediction2030Label}</b><br>
-      نظرتك للمشروع: <b>${feedbackData.verdictLabel}</b>
+      <strong>تم تسجيل التقييم</strong><br>
+      ⭐ <b>${selectedRating} / 5</b> | المتوسط: <b>${avgStars} / 5</b> (${allRatings.length})<br>
+      2030: <b>${feedbackData.prediction2030Label}</b><br>
+      الرؤية: <b>${feedbackData.verdictLabel}</b>
     `;
 
     resultBox.classList.remove("hidden");
@@ -872,7 +871,7 @@
   }
 
   applyTheme();
-  updateSoundButton();
+  updateSoundIcon();
 </script>
 
 </body>
