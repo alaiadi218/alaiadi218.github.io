@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Pi Quiz</title>
+<script src="https://sdk.minepi.com/pi-sdk.js"></script>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@500;700;800&family=Inter:wght@500;600;700;800&display=swap');
 :root{
@@ -96,7 +97,7 @@ body{
   margin-bottom:12px
 }
 .hero-subtitle{
-  font-size:1.02rem;line-height:1.9;color:var(--muted);max-width:430px;margin:0 auto 25px
+  font-size:1.02rem;line-height:1.9;color:var(--muted);max-width:440px;margin:0 auto 25px
 }
 .primary-btn{
   width:100%;border:0;border-radius:17px;padding:15px 18px;color:#211504;
@@ -133,13 +134,14 @@ body{
 }
 .meter-label{font-size:.75rem;font-weight:700;color:var(--muted)}
 .meter-num{font-family:'Inter',sans-serif;font-weight:800;font-size:.98rem;min-width:24px;text-align:center;color:var(--green2)}
-.meta-row{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:.86rem;margin-bottom:18px}
+.meta-row{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:.86rem;margin-bottom:18px;gap:6px}
+.counter-pill{direction:ltr;unicode-bidi:isolate;font-family:'Inter',sans-serif;font-weight:700}
 .stage-label-chip{color:var(--gold2);font-weight:800}
 .stage-dots{display:flex;gap:6px;direction:ltr}
 .stage-dot{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.16)}
 .stage-dot.done{background:var(--green)}
 .stage-dot.active{background:var(--gold2);box-shadow:0 0 12px var(--gold)}
-.timer{border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:5px 9px;color:var(--muted);direction:ltr}
+.timer{border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:5px 9px;color:var(--muted);direction:ltr;unicode-bidi:isolate}
 .question-card{padding:18px 0}
 .question-text{font-size:1.22rem;font-weight:800;line-height:1.8;margin-bottom:18px}
 .options-list{display:flex;flex-direction:column;gap:11px}
@@ -274,7 +276,7 @@ body:not(.night-mode) .farewell-message{background:linear-gradient(135deg,rgba(3
   <div id="start-screen" class="hero-section">
     <div class="pi-circle-badge"><span class="pi-symbol-glyph">π</span></div>
     <h1 class="hero-title">Pi Quiz</h1>
-    <p class="hero-subtitle">A progressive four-stage challenge about digital security, cyber safety, digital currencies, and the future of Pi Network.</p>
+    <p class="hero-subtitle">تحدٍّ تدريجي من أربع مراحل حول الأمان الرقمي، السلامة السيبرانية، العملات الرقمية، ومستقبل شبكة Pi.</p>
     <button class="primary-btn" onclick="startQuiz()">ابدأ التحدي الآن</button>
   </div>
 
@@ -287,8 +289,8 @@ body:not(.night-mode) .farewell-message{background:linear-gradient(135deg,rgba(3
       </div>
     </div>
     <div class="meta-row">
-      <span id="question-counter">1 / 40</span>
-      <span class="stage-label-chip" id="stage-name">Easy</span>
+      <span class="counter-pill" id="question-counter">1 / 40</span>
+      <span class="stage-label-chip" id="stage-name">سهل</span>
       <span class="timer" id="timer">20s</span>
       <div class="stage-dots" id="stage-dots">
         <span class="stage-dot"></span><span class="stage-dot"></span><span class="stage-dot"></span><span class="stage-dot"></span>
@@ -353,7 +355,6 @@ body:not(.night-mode) .farewell-message{background:linear-gradient(135deg,rgba(3
         🌟 نشكرك من القلب على فتحك لهذا الرابط وخوضك هذه اللعبة بكل حماس. حضورك ومشاركتك الطيبة معنا في هذا التطبيق محل تقدير كبير، ونتمنى لك دوام التوفيق والنجاح!
       </div>
       <button class="primary-btn" onclick="startQuiz()">لعب جولة جديدة</button>
-      <button class="secondary-btn" onclick="goToStep(3)">العودة للقائمة النهائية للتقويم</button>
     </div>
   </div>
 </div>
@@ -469,14 +470,35 @@ const questionBank = {
 };
 
 const stages=[
-  {key:'tier1',name:'Easy',count:8,time:20,pts:2},
-  {key:'tier2',name:'Medium',count:10,time:18,pts:3},
-  {key:'tier3',name:'Hard',count:12,time:15,pts:4},
-  {key:'expert',name:'Expert',count:10,time:12,pts:5}
+  {key:'tier1',name:'سهل',count:8,time:20,pts:2},
+  {key:'tier2',name:'متوسط',count:10,time:18,pts:3},
+  {key:'tier3',name:'صعب',count:12,time:15,pts:4},
+  {key:'expert',name:'خبير',count:10,time:12,pts:5}
 ];
 
-let currentQuestions=[],currentIndex=0,score=0,correct=0,selectedRating=0,locked=false,timerId=null,timeLeft=0;
+let currentQuestions=[],currentIndex=0,score=0,correct=0,selectedRating=0,locked=false,timerId=null,timeLeft=0,piUser=null;
 let soundEnabled=localStorage.getItem('piquiz_sound')!=='off',audioCtx=null;
+
+function initPiSdk(){
+  if(window.Pi && typeof window.Pi.init === 'function'){
+    try{
+      window.Pi.init({ version: '2.0', sandbox: true });
+    }catch(e){}
+  }
+}
+
+async function authenticatePiUser(){
+  if(!window.Pi || typeof window.Pi.authenticate !== 'function'){
+    return null;
+  }
+  try{
+    const auth = await window.Pi.authenticate(['username'], function onIncompletePaymentFound(){});
+    piUser = auth && auth.user ? auth.user : null;
+    return piUser;
+  }catch(e){
+    return null;
+  }
+}
 
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function uniquePick(list,n,seen){let pool=list.filter(q=>!seen.has(q.q));return shuffle(pool).slice(0,n)}
@@ -593,6 +615,8 @@ function render(){
 
 function startQuiz(){
   playClick();
+  initPiSdk();
+  authenticatePiUser();
   let built=buildQuiz();if(!built)return;
   currentQuestions=built;currentIndex=0;score=0;correct=0;selectedRating=0;
   surveyStars.forEach(x=>x.classList.remove('active'));
@@ -691,6 +715,7 @@ function confirmAppRating(){
 }
 
 localStorage.setItem('piquiz_theme','night');
+initPiSdk();
 applyTheme();
 updateSound();
 </script>
