@@ -9,10 +9,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-page: linear-gradient(160deg, #f7f5fc 0%, #ede7f6 58%, #e6effa 100%);
+      --bg-page: linear-gradient(160deg, #f8f6fc 0%, #ede7f6 58%, #e6effa 100%);
       --bg-card: #ffffff;
       --bg-soft: #f4f0fa;
-      --border-soft: rgba(91, 45, 130, 0.16);
+      --border-soft: rgba(91, 45, 130, 0.15);
       --text-main: #1b1226;
       --text-sub: #544666;
       --pi-primary: #5b2d82;
@@ -70,13 +70,22 @@
       border-radius: 26px;
       padding: 24px;
       box-shadow: var(--shadow-card);
+      transition: box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .app-container.pulse-correct {
+      box-shadow: 0 0 0 2px var(--pure-green), var(--shadow-card);
+    }
+
+    .app-container.pulse-wrong {
+      box-shadow: 0 0 0 2px var(--pure-red), var(--shadow-card);
     }
 
     .bdi-inline {
       unicode-bidi: isolate;
     }
 
-    /* أزرار رموز فقط بدون أي نص */
+    /* أيقونات نقية بدون دوائر أو حدود */
     .top-icon-bar {
       display: flex;
       justify-content: space-between;
@@ -84,27 +93,25 @@
       margin-bottom: 20px;
     }
 
-    .icon-only-btn {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: var(--bg-soft);
+    .plain-icon-btn {
+      background: transparent;
+      border: none;
+      padding: 4px;
       color: var(--pi-primary);
-      border: 1.5px solid var(--border-soft);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: transform 0.18s ease, border-color 0.2s ease, background-color 0.2s ease;
+      transition: transform 0.18s ease, opacity 0.2s ease, color 0.2s ease;
     }
 
-    .icon-only-btn:hover {
-      border-color: var(--gold-pure);
-      transform: translateY(-1px);
+    .plain-icon-btn:hover {
+      transform: scale(1.08);
+      color: var(--gold-deep);
     }
 
-    .icon-only-btn.muted {
-      opacity: 0.55;
+    .plain-icon-btn.muted {
+      opacity: 0.45;
       color: var(--text-sub);
     }
 
@@ -134,11 +141,11 @@
     }
 
     .hero-title {
-      font-size: 1.58rem;
+      font-size: 1.62rem;
       font-weight: 800;
       color: var(--text-main);
       line-height: 1.5;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .hero-subtitle {
@@ -148,7 +155,7 @@
       margin-bottom: 24px;
     }
 
-    /* صف المؤشر والرقم فقط من 0 إلى 100 بدون كلمة النقاط */
+    /* المؤشر الأخضر ورقم 0 إلى 100 بدون دائرة أو صندوق */
     .meter-header {
       display: flex;
       align-items: center;
@@ -158,9 +165,8 @@
 
     .progress-bar-bg {
       flex: 1;
-      height: 11px;
+      height: 10px;
       background: var(--bg-soft);
-      border: 1px solid var(--border-soft);
       border-radius: 12px;
       overflow: hidden;
     }
@@ -172,17 +178,13 @@
       transition: width 0.35s ease, background-color 0.25s ease;
     }
 
-    .meter-number {
-      min-width: 44px;
-      text-align: center;
+    .plain-meter-num {
       font-weight: 800;
-      font-size: 1rem;
+      font-size: 1.05rem;
       color: var(--text-main);
-      background: var(--gold-soft);
-      border: 1px solid var(--gold-pure);
-      border-radius: 10px;
-      padding: 3px 8px;
       direction: ltr;
+      line-height: 1;
+      padding: 0 2px;
     }
 
     .meta-row {
@@ -195,14 +197,27 @@
       gap: 10px;
     }
 
-    .difficulty-tag {
-      padding: 4px 12px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 0.84rem;
-      background: var(--bg-soft);
-      border: 1px solid var(--border-soft);
-      color: var(--pi-primary);
+    .stage-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .stage-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--border-soft);
+      transition: background-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .stage-dot.done {
+      background: var(--pure-green);
+    }
+
+    .stage-dot.active {
+      background: var(--gold-pure);
+      transform: scale(1.25);
     }
 
     .question-text {
@@ -230,11 +245,12 @@
       font-weight: 600;
       line-height: 1.6;
       cursor: pointer;
-      transition: border-color 0.2s ease, background-color 0.2s ease;
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
     }
 
     .option-btn:hover:not(:disabled) {
       border-color: var(--gold-pure);
+      transform: translateY(-1px);
     }
 
     .option-btn.correct {
@@ -282,7 +298,7 @@
 
     .survey-title {
       color: var(--pi-primary);
-      font-size: 1.28rem;
+      font-size: 1.32rem;
       font-weight: 800;
       margin-bottom: 8px;
       line-height: 1.5;
@@ -363,18 +379,18 @@
 </head>
 <body>
 
-<div class="app-container">
-  <!-- شريط الأيقونات العلوية فقط (شمس/قمر + صوت) بدون أي نص -->
+<div class="app-container" id="main-card">
+  <!-- أيقونات فقط بدون أي دوائر أو نصوص -->
   <div class="top-icon-bar">
-    <button type="button" class="icon-only-btn" id="theme-toggle-btn" onclick="toggleTheme()" aria-label="Theme">
+    <button type="button" class="plain-icon-btn" id="theme-toggle-btn" onclick="toggleTheme()" aria-label="Theme">
       <span id="theme-svg-slot"></span>
     </button>
-    <button type="button" class="icon-only-btn" id="sound-toggle-btn" onclick="toggleSound()" aria-label="Sound">
+    <button type="button" class="plain-icon-btn" id="sound-toggle-btn" onclick="toggleSound()" aria-label="Sound">
       <span id="sound-svg-slot"></span>
     </button>
   </div>
 
-  <!-- شاشة البداية المباشرة والسلسة -->
+  <!-- شاشة البداية -->
   <div id="start-screen" class="hero-section">
     <div class="pi-circle-badge">
       <span class="pi-symbol-glyph">π</span>
@@ -396,12 +412,18 @@
       <div class="progress-bar-bg">
         <div class="progress-bar-fill" id="progress-fill"></div>
       </div>
-      <div class="meter-number" id="meter-value">0</div>
+      <div class="plain-meter-num" id="meter-value">0</div>
     </div>
 
     <div class="meta-row">
       <span id="question-counter">1 / 20</span>
-      <span id="difficulty-badge" class="difficulty-tag">1</span>
+      <div class="stage-dots" id="stage-dots" aria-hidden="true">
+        <span class="stage-dot"></span>
+        <span class="stage-dot"></span>
+        <span class="stage-dot"></span>
+        <span class="stage-dot"></span>
+        <span class="stage-dot"></span>
+      </div>
     </div>
 
     <div class="question-text" id="question-text"></div>
@@ -466,27 +488,26 @@
 </div>
 
 <script>
-  // أيقونات حديثة نقية (شمس، قمر، صوت) بدون أي نص
   const SUN_SVG = `
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-      <circle cx="12" cy="12" r="4"></circle>
-      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="4.2"></circle>
+      <path d="M12 2v2.2M12 19.8V22M4.93 4.93l1.55 1.55M17.52 17.52l1.55 1.55M2 12h2.2M19.8 12H22M4.93 19.07l1.55-1.55M17.52 6.48l1.55-1.55"></path>
     </svg>`;
 
   const MOON_SVG = `
-    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
     </svg>`;
 
   const SOUND_ON_SVG = `
-    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
       <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
       <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
       <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
     </svg>`;
 
   const SOUND_OFF_SVG = `
-    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
       <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
       <line x1="23" y1="9" x2="17" y2="15"></line>
       <line x1="17" y1="9" x2="23" y2="15"></line>
@@ -515,7 +536,7 @@
     applyTheme();
   }
 
-  // نظام صوت راقٍ وناعم وغير مزعج
+  // الصوت يعمل فقط عند الإجابة الصحيحة؛ ولا يوجد صوت عند الإجابة الخاطئة
   let soundEnabled = localStorage.getItem("piquiz_sound") !== "off";
   let audioCtx = null;
 
@@ -544,45 +565,32 @@
     localStorage.setItem("piquiz_sound", soundEnabled ? "on" : "off");
     updateSoundIcon();
     if (soundEnabled) {
-      const ctx = await ensureAudioReady();
-      if (ctx) {
-        playSoftChime([523.25, 659.25], 0.14, 0.05, 0.11);
-      }
+      await playCorrectTone();
     }
   }
 
-  async function playSoftChime(freqs, noteDur, gapDur, peakVolume) {
+  async function playCorrectTone() {
     const ctx = await ensureAudioReady();
     if (!ctx) return;
+    const freqs = [523.25, 659.25, 783.99, 1046.5];
     const now = ctx.currentTime + 0.01;
     freqs.forEach((freq, i) => {
-      const start = now + i * (noteDur + gapDur);
-      const end = start + noteDur;
+      const start = now + i * 0.075;
+      const end = start + 0.2;
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
       osc.type = "sine";
       osc.frequency.setValueAtTime(freq, start);
       gain.gain.setValueAtTime(0.0008, start);
-      gain.gain.linearRampToValueAtTime(peakVolume, start + 0.03);
+      gain.gain.linearRampToValueAtTime(0.16, start + 0.025);
       gain.gain.exponentialRampToValueAtTime(0.0008, end);
       osc.connect(gain);
       gain.connect(ctx.destination);
       osc.start(start);
-      osc.stop(end + 0.03);
+      osc.stop(end + 0.02);
     });
   }
 
-  // نغمة راقية ودافئة للإجابة الصحيحة
-  function playCorrectTone() {
-    playSoftChime([523.25, 659.25, 783.99, 987.77], 0.15, 0.05, 0.14);
-  }
-
-  // نغمة هابطة خفيفة ومريحة للإجابة الخاطئة
-  function playWrongTone() {
-    playSoftChime([329.63, 246.94], 0.2, 0.06, 0.12);
-  }
-
-  // بنك أسئلة موسّع ومتصاعد الصعوبة عبر 5 مراحل (20 سؤالاً في كل جولة)
   const questionBank = {
     tier1: [
       { q: "في أي عام بدأ مشروع Pi Network نشاطه الأولي؟", options: ["2019", "2016", "2022", "2024"], answer: 0, note: "انطلق مشروع Pi Network في عام 2019." },
@@ -690,7 +698,6 @@
     return copy;
   }
 
-  // خلط خيارات كل سؤال وتحديث فهرس الإجابة الصحيحة عشوائياً
   function shuffleQuestionOptions(qObj) {
     const indexedOptions = qObj.options.map((text, originalIdx) => ({
       text,
@@ -706,24 +713,42 @@
   }
 
   function pickNonRepeating(list, count) {
-    const seen = JSON.parse(localStorage.getItem("piquiz_seen_v8") || "[]");
+    const seen = JSON.parse(localStorage.getItem("piquiz_seen_v9") || "[]");
     const unseen = list.filter(item => !seen.includes(item.q));
     const pool = unseen.length >= count ? unseen : [...unseen, ...list.filter(item => seen.includes(item.q))];
     const picked = shuffle(pool).slice(0, count).map(shuffleQuestionOptions);
 
     const updatedSeen = [...seen.filter(q => !picked.some(p => p.q === q)), ...picked.map(p => p.q)].slice(-18);
-    localStorage.setItem("piquiz_seen_v8", JSON.stringify(updatedSeen));
+    localStorage.setItem("piquiz_seen_v9", JSON.stringify(updatedSeen));
     return picked;
   }
 
-  // 20 سؤالاً في 5 مراحل متدرجة ومجموع نقاط موزون ليصعد المؤشر حتى 100 عند الإجابات الصحيحة
   function buildFiveTierQuiz() {
-    const t1 = pickNonRepeating(questionBank.tier1, 4).map(q => ({ ...q, stageLabel: "1", pts: 2 }));
-    const t2 = pickNonRepeating(questionBank.tier2, 4).map(q => ({ ...q, stageLabel: "2", pts: 4 }));
-    const t3 = pickNonRepeating(questionBank.tier3, 4).map(q => ({ ...q, stageLabel: "3", pts: 5 }));
-    const t4 = pickNonRepeating(questionBank.tier4, 4).map(q => ({ ...q, stageLabel: "4", pts: 6 }));
-    const t5 = pickNonRepeating(questionBank.tier5, 4).map(q => ({ ...q, stageLabel: "5", pts: 8 }));
+    const t1 = pickNonRepeating(questionBank.tier1, 4).map(q => ({ ...q, stageNum: 1, pts: 2 }));
+    const t2 = pickNonRepeating(questionBank.tier2, 4).map(q => ({ ...q, stageNum: 2, pts: 4 }));
+    const t3 = pickNonRepeating(questionBank.tier3, 4).map(q => ({ ...q, stageNum: 3, pts: 5 }));
+    const t4 = pickNonRepeating(questionBank.tier4, 4).map(q => ({ ...q, stageNum: 4, pts: 6 }));
+    const t5 = pickNonRepeating(questionBank.tier5, 4).map(q => ({ ...q, stageNum: 5, pts: 8 }));
     return [...t1, ...t2, ...t3, ...t4, ...t5];
+  }
+
+  function updateStageDots(currentStage) {
+    const dots = document.querySelectorAll("#stage-dots .stage-dot");
+    dots.forEach((dot, idx) => {
+      const stageIndex = idx + 1;
+      dot.classList.toggle("done", stageIndex < currentStage);
+      dot.classList.toggle("active", stageIndex === currentStage);
+    });
+  }
+
+  function triggerCardPulse(type) {
+    const card = document.getElementById("main-card");
+    card.classList.remove("pulse-correct", "pulse-wrong");
+    void card.offsetWidth;
+    card.classList.add(type === "correct" ? "pulse-correct" : "pulse-wrong");
+    setTimeout(() => {
+      card.classList.remove("pulse-correct", "pulse-wrong");
+    }, 550);
   }
 
   async function startQuiz() {
@@ -750,7 +775,7 @@
   function renderQuestion() {
     const qObj = currentQuestions[currentIndex];
     document.getElementById("question-counter").textContent = `${currentIndex + 1} / ${currentQuestions.length}`;
-    document.getElementById("difficulty-badge").textContent = `${qObj.stageLabel} / 5`;
+    updateStageDots(qObj.stageNum);
 
     const noteEl = document.getElementById("quick-note");
     noteEl.classList.add("hidden");
@@ -786,11 +811,12 @@
       fillEl.style.backgroundColor = getComputedStyle(document.body).getPropertyValue("--pure-green").trim() || "#22c55e";
       fillEl.style.width = `${progressPercent}%`;
 
+      triggerCardPulse("correct");
       playCorrectTone();
     } else {
       btnElement.classList.add("wrong");
       buttons[qObj.answer].classList.add("correct");
-      playWrongTone();
+      triggerCardPulse("wrong");
     }
 
     if (qObj.note) {
@@ -808,6 +834,19 @@
       }
     }, 1150);
   }
+
+  document.addEventListener("keydown", e => {
+    const quizVisible = !document.getElementById("quiz-screen").classList.contains("hidden");
+    if (!quizVisible) return;
+    const keyNum = parseInt(e.key, 10);
+    if (keyNum >= 1 && keyNum <= 4) {
+      const buttons = document.querySelectorAll(".option-btn");
+      const targetBtn = buttons[keyNum - 1];
+      if (targetBtn && !targetBtn.disabled) {
+        targetBtn.click();
+      }
+    }
+  });
 
   function showSurvey() {
     document.getElementById("quiz-screen").classList.add("hidden");
@@ -851,9 +890,9 @@
       timestamp: new Date().toISOString()
     };
 
-    const allRatings = JSON.parse(localStorage.getItem("piquiz_ratings_v8") || "[]");
+    const allRatings = JSON.parse(localStorage.getItem("piquiz_ratings_v9") || "[]");
     allRatings.push(feedbackData);
-    localStorage.setItem("piquiz_ratings_v8", JSON.stringify(allRatings));
+    localStorage.setItem("piquiz_ratings_v9", JSON.stringify(allRatings));
 
     const avgStars = (allRatings.reduce((acc, item) => acc + item.stars, 0) / allRatings.length).toFixed(1);
 
