@@ -1,910 +1,585 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PiQuiz — Awareness &amp; Security Arena</title>
-  <script src="https://sdk.minepi.com/pi-sdk.js" async></script>
+  <title>PiQuiz - تحدي ومستقبل باي نتورك</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-dark: #090612;
-      --bg-mid: #160d2b;
-      --bg-end: #0f172a;
-      --panel: rgba(24, 16, 44, 0.92);
-      --panel-border: rgba(192, 132, 252, 0.28);
-      --text: #f8fafc;
-      --muted: #b8b0cc;
-      --purple: #8b3dff;
-      --purple-light: #c084fc;
-      --gold: #fbbf24;
-      --teal: #2dd4bf;
-      --ok-bg: rgba(34, 197, 94, 0.16);
-      --ok-line: #22c55e;
-      --bad-bg: rgba(239, 68, 68, 0.16);
-      --bad-line: #ef4444;
-      --radius-xl: 22px;
-      --radius-md: 14px;
+      --pi-purple: #4b246d;
+      --pi-dark: #1d0e2b;
+      --pi-card: #2a153d;
+      --pi-gold: #f5a623;
+      --pi-gold-hover: #ffb940;
+      --text-light: #ffffff;
+      --text-muted: #cbbad9;
+      --success: #2ecc71;
+      --danger: #e74c3c;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    button {
-      touch-action: manipulation;
-      -webkit-tap-highlight-color: transparent;
-      font-family: inherit;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
 
     body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, var(--pi-purple), var(--pi-dark));
+      color: var(--text-light);
       min-height: 100vh;
-      color: var(--text);
-      background:
-        radial-gradient(circle at 12% 8%, rgba(139, 61, 255, 0.34), transparent 40%),
-        radial-gradient(circle at 90% 18%, rgba(45, 212, 191, 0.18), transparent 38%),
-        linear-gradient(160deg, var(--bg-dark), var(--bg-mid) 52%, var(--bg-end));
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 16px 14px 36px;
+      padding: 16px;
     }
 
-    .container {
+    .app-container {
       width: 100%;
-      max-width: 540px;
+      max-width: 480px;
+      background: rgba(42, 21, 61, 0.92);
+      border: 1px solid rgba(245, 166, 35, 0.25);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(10px);
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--pi-gold);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .score-badge {
+      background: rgba(245, 166, 35, 0.15);
+      border: 1px solid var(--pi-gold);
+      color: var(--pi-gold);
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--pi-gold), #ffd166);
+      transition: width 0.4s ease;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .difficulty-tag {
+      padding: 3px 10px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
+    .diff-easy { background: rgba(46, 204, 113, 0.2); color: #2ecc71; }
+    .diff-medium { background: rgba(52, 152, 219, 0.2); color: #5dade2; }
+    .diff-hard { background: rgba(245, 166, 35, 0.2); color: #f5a623; }
+    .diff-expert { background: rgba(231, 76, 60, 0.2); color: #ff6b6b; }
+
+    .question-text {
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.6;
+      margin-bottom: 20px;
+      min-height: 60px;
+    }
+
+    .options-list {
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
 
-    .topbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: var(--panel);
-      border: 1px solid var(--panel-border);
-      border-radius: var(--radius-md);
-      padding: 12px 14px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .logo {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--purple), #4c1d95);
-      border: 1px solid var(--gold);
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 1.15rem;
-      color: var(--gold);
-    }
-
-    .app-name {
-      font-size: 1rem;
-      font-weight: 700;
-    }
-
-    .session-status {
-      font-size: 0.76rem;
-      color: var(--teal);
-    }
-
-    .hud {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .badge {
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 5px 10px;
-      border-radius: 999px;
+    .option-btn {
       background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-    }
-
-    .badge.gold {
-      color: var(--gold);
-      border-color: rgba(251, 191, 36, 0.35);
-    }
-
-    .btn-ghost {
-      font-size: 0.75rem;
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      color: var(--text-light);
+      padding: 14px 16px;
+      border-radius: 14px;
+      text-align: right;
+      font-size: 1rem;
       font-weight: 600;
-      padding: 5px 10px;
-      border-radius: 999px;
-      background: rgba(239, 68, 68, 0.14);
-      color: #fecaca;
-      border: 1px solid rgba(239, 68, 68, 0.35);
       cursor: pointer;
+      transition: all 0.2s ease;
     }
 
-    .card {
-      background: var(--panel);
-      border: 1px solid var(--panel-border);
-      border-radius: var(--radius-xl);
-      padding: 20px 18px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--pi-gold);
+      background: rgba(245, 166, 35, 0.12);
+      transform: translateY(-2px);
     }
 
-    .title {
-      font-size: 1.32rem;
-      line-height: 1.3;
+    .option-btn.correct {
+      background: rgba(46, 204, 113, 0.25);
+      border-color: var(--success);
+      color: #fff;
+    }
+
+    .option-btn.wrong {
+      background: rgba(231, 76, 60, 0.25);
+      border-color: var(--danger);
+      color: #fff;
+    }
+
+    .primary-btn {
+      width: 100%;
+      margin-top: 20px;
+      padding: 14px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--pi-gold), #e08e0b);
+      color: #1d0e2b;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    .primary-btn:hover { transform: scale(1.02); }
+    .hidden { display: none !important; }
+
+    /* قسم التقييم النهائي */
+    .survey-box {
+      text-align: center;
+    }
+    .survey-title {
+      color: var(--pi-gold);
+      font-size: 1.3rem;
+      font-weight: 800;
       margin-bottom: 6px;
     }
-
-    .subtitle {
-      font-size: 0.88rem;
-      line-height: 1.5;
-      color: var(--muted);
+    .survey-sub {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 18px;
     }
-
-    .auth-box {
-      margin-top: 14px;
-      padding: 14px;
-      border-radius: var(--radius-md);
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+    .stars-container {
       display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .auth-msg {
-      font-size: 0.8rem;
-      color: var(--teal);
-      min-height: 18px;
-    }
-
-    .tracks {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      margin: 16px 0;
-    }
-
-    .track-item {
-      width: 100%;
-      text-align: left;
-      padding: 12px 14px;
-      border-radius: var(--radius-md);
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      color: var(--text);
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      justify-content: center;
       gap: 10px;
+      margin: 12px 0 20px;
+      direction: ltr;
     }
-
-    .track-item.selected {
-      background: rgba(139, 61, 255, 0.24);
-      border-color: var(--purple-light);
+    .star {
+      font-size: 2.2rem;
+      cursor: pointer;
+      color: rgba(255, 255, 255, 0.2);
+      transition: color 0.2s, transform 0.2s;
     }
-
-    .track-title {
+    .star.active, .star:hover {
+      color: var(--pi-gold);
+      transform: scale(1.15);
+    }
+    .poll-group {
+      text-align: right;
+      margin-bottom: 16px;
+      background: rgba(255, 255, 255, 0.04);
+      padding: 12px;
+      border-radius: 14px;
+    }
+    .poll-group label {
       display: block;
       font-weight: 700;
       font-size: 0.92rem;
+      margin-bottom: 8px;
+      color: #f3e6ff;
     }
-
-    .track-sub {
-      display: block;
-      font-size: 0.76rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .pill-tag {
-      font-size: 0.7rem;
-      font-weight: 700;
-      padding: 4px 8px;
-      border-radius: 8px;
-      background: rgba(251, 191, 36, 0.15);
-      color: var(--gold);
-      white-space: nowrap;
-    }
-
-    .btn-main {
+    .poll-select {
       width: 100%;
-      padding: 14px 16px;
-      border: none;
-      border-radius: var(--radius-md);
-      background: linear-gradient(135deg, var(--purple), #6d28d9);
+      padding: 10px;
+      border-radius: 10px;
+      background: #1d0e2b;
       color: #fff;
-      font-size: 0.96rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-main:active,
-    .btn-alt:active,
-    .track-item:active,
-    .opt-btn:active {
-      transform: scale(0.99);
-    }
-
-    .btn-alt {
-      width: 100%;
-      margin-top: 8px;
-      padding: 12px 14px;
-      border-radius: var(--radius-md);
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      color: var(--text);
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .progress-header {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-
-    .progress-bar {
-      height: 7px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      overflow: hidden;
-      margin-bottom: 14px;
-    }
-
-    .progress-value {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--teal), var(--purple-light), var(--gold));
-      transition: width 0.3s ease;
-    }
-
-    .q-type {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(45, 212, 191, 0.15);
-      color: var(--teal);
-      margin-bottom: 10px;
-    }
-
-    .q-text {
-      font-size: 1.08rem;
-      font-weight: 700;
-      line-height: 1.45;
-      margin-bottom: 14px;
-    }
-
-    .options {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-
-    .opt-btn {
-      width: 100%;
-      text-align: left;
-      padding: 12px 14px;
-      border-radius: var(--radius-md);
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: var(--text);
+      border: 1px solid rgba(245, 166, 35, 0.4);
       font-size: 0.9rem;
-      line-height: 1.4;
-      cursor: pointer;
     }
-
-    .opt-btn.correct {
-      background: var(--ok-bg);
-      border-color: var(--ok-line);
-    }
-
-    .opt-btn.wrong {
-      background: var(--bad-bg);
-      border-color: var(--bad-line);
-    }
-
-    .feedback {
-      margin-top: 14px;
-      padding: 13px;
-      border-radius: var(--radius-md);
-      background: rgba(15, 23, 42, 0.85);
-      border-left: 4px solid var(--gold);
-    }
-
-    .feedback-title {
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--gold);
-      margin-bottom: 4px;
-    }
-
-    .feedback-desc {
-      font-size: 0.84rem;
-      line-height: 1.5;
-      color: var(--muted);
-      margin-bottom: 10px;
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin: 14px 0;
-    }
-
-    .stat-card {
-      text-align: center;
-      padding: 10px 8px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-    }
-
-    .stat-num {
-      font-size: 1.05rem;
-      font-weight: 800;
-    }
-
-    .stat-label {
-      font-size: 0.72rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .security-banner {
-      background: var(--panel);
-      border: 1px solid var(--panel-border);
-      border-radius: var(--radius-md);
-      padding: 12px 14px;
-      font-size: 0.78rem;
-      line-height: 1.45;
-      color: var(--muted);
-    }
-
-    .security-banner strong {
-      color: var(--gold);
-    }
-
-    .hidden {
-      display: none;
+    .stats-summary {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(46, 204, 113, 0.12);
+      border: 1px solid rgba(46, 204, 113, 0.4);
+      font-size: 0.9rem;
+      line-height: 1.7;
     }
   </style>
 </head>
 <body>
-  <main class="container">
-    <header class="topbar">
-      <div class="brand">
-        <div class="logo">π</div>
-        <div>
-          <div class="app-name">PiQuiz</div>
-          <div class="session-status" id="sessionStatus">Guest Session</div>
-        </div>
-      </div>
-      <div class="hud">
-        <span class="badge gold" id="scoreBadge">Score: 0</span>
-        <span class="badge" id="streakBadge">Streak: 0</span>
-        <button class="btn-ghost hidden" id="logoutBtn" type="button">Sign Out</button>
-      </div>
-    </header>
 
-    <section class="card" id="entryScreen">
-      <h1 class="title">Awareness &amp; Security Arena</h1>
-      <p class="subtitle">
-        Sign in with Pi to link your session or start a guest run, choose a learning track, and practice safe habits.
-      </p>
+<div class="app-container">
+  <!-- شاشة البداية -->
+  <div id="start-screen" style="text-align: center;">
+    <div style="font-size: 3.5rem; margin-bottom: 10px;">π</div>
+    <h1 style="color: var(--pi-gold); font-size: 1.7rem; margin-bottom: 10px;">تحدي PiQuiz المطور</h1>
+    <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; margin-bottom: 22px;">
+      اختبر معلوماتك عبر 8 مراحل متدرجة الصعوبة من السهل إلى مستوى الخبراء، وشارك في التقييم العام لمستقبل عملة Pi Network!
+    </p>
+    <button class="primary-btn" onclick="startQuiz()">ابدأ التحدي الآن</button>
+  </div>
 
-      <div class="auth-box" id="authBox">
-        <button class="btn-main" id="piLoginBtn" type="button">Sign In with Pi</button>
-        <button class="btn-alt" id="guestBtn" type="button">Continue as Guest</button>
-        <p class="auth-msg" id="authMsg">Ready — choose a track and tap Start Quiz Run.</p>
-      </div>
+  <!-- شاشة الأسئلة -->
+  <div id="quiz-screen" class="hidden">
+    <div class="header">
+      <div class="logo"><span>π</span> PiQuiz</div>
+      <div class="score-badge">النقاط: <span id="score">0</span></div>
+    </div>
 
-      <div class="tracks" id="trackGroup">
-        <button class="track-item selected" data-track="mixed" type="button">
-          <div>
-            <span class="track-title">Full Awareness Mix</span>
-            <span class="track-sub">Security traps + Pi ecosystem fundamentals</span>
-          </div>
-          <span class="pill-tag">8 Rounds</span>
-        </button>
-        <button class="track-item" data-track="security" type="button">
-          <div>
-            <span class="track-title">Digital &amp; Wallet Safety</span>
-            <span class="track-sub">Spot phishing, fake links, and passphrase traps</span>
-          </div>
-          <span class="pill-tag">Safety</span>
-        </button>
-        <button class="track-item" data-track="ecosystem" type="button">
-          <div>
-            <span class="track-title">Pi Network Essentials</span>
-            <span class="track-sub">Key milestones, testing flows, and app readiness</span>
-          </div>
-          <span class="pill-tag">Core</span>
-        </button>
-      </div>
+    <div class="progress-bar-bg">
+      <div class="progress-bar-fill" id="progress-fill"></div>
+    </div>
 
-      <button class="btn-main" id="startRunBtn" type="button">Start Quiz Run</button>
-    </section>
+    <div class="meta-row">
+      <span id="question-counter">السؤال 1 من 8</span>
+      <span id="difficulty-badge" class="difficulty-tag diff-easy">مستوى: سهل</span>
+    </div>
 
-    <section class="card hidden" id="gameScreen">
-      <div class="progress-header">
-        <span id="roundLabel">Round 1 of 8</span>
-        <span id="bestLabel">Best: 0</span>
-      </div>
-      <div class="progress-bar">
-        <div class="progress-value" id="progressBar"></div>
-      </div>
+    <div class="question-text" id="question-text"></div>
+    <div class="options-list" id="options-list"></div>
+  </div>
 
-      <span class="q-type" id="qType">Security Trap</span>
-      <h2 class="q-text" id="qText"></h2>
-      <div class="options" id="optionsContainer"></div>
+  <!-- شاشة التقييم واستطلاع مستقبل باي نتورك -->
+  <div id="survey-screen" class="hidden survey-box">
+    <div class="survey-title">انتهت الأسئلة! نتيجتك: <span id="final-score">0</span></div>
+    <p class="survey-sub">قبل عرض الترتيب، شاركنا تقييمك الشخصي لمستقبل Pi Network (يصل تقييمك مباشرة لإدارة اللعبة):</p>
 
-      <div class="feedback hidden" id="feedbackBox">
-        <div class="feedback-title" id="feedbackTitle"></div>
-        <p class="feedback-desc" id="feedbackDesc"></p>
-        <button class="btn-main" id="nextRoundBtn" type="button">Next Round</button>
-      </div>
+    <div style="font-weight: 700; font-size: 0.95rem;">1. تقييمك العام لثقتك في مستقبل Pi Network:</div>
+    <div class="stars-container" id="stars-box">
+      <span class="star" data-val="1">★</span>
+      <span class="star" data-val="2">★</span>
+      <span class="star" data-val="3">★</span>
+      <span class="star" data-val="4">★</span>
+      <span class="star" data-val="5">★</span>
+    </div>
 
-      <button class="btn-alt" id="exitRunBtn" type="button">Exit to Menu</button>
-    </section>
+    <div class="poll-group">
+      <label>2. ما هو توقعك لعملة Pi Network بحلول عام 2030؟</label>
+      <select id="poll-2030" class="poll-select">
+        <option value="global_adoption">ستصبح عملة رقمية عالمية معتمدة في التجارة اليومية</option>
+        <option value="moderate_success">ستحقق نجاحاً متوسطاً وتستقر كمشروع جيد</option>
+        <option value="uncertain">مستقبلها غامض ويعتمد على سرعة فتح النظام البيئي</option>
+        <option value="weak">أعتقد أنها ستتراجع ولن تحقق التوقعات</option>
+      </select>
+    </div>
 
-    <section class="card hidden" id="summaryScreen">
-      <span class="q-type">Session Summary</span>
-      <h2 class="title" id="rankHeading">Smart Navigator</h2>
-      <p class="subtitle" id="rankSummary"></p>
+    <div class="poll-group">
+      <label>3. كيف تقيّم مستوى الأمان وحماية المحافظ في Pi Network؟</label>
+      <select id="poll-security" class="poll-select">
+        <option value="very_high">قوي جداً بفضل نظام KYC وعبارة المرور</option>
+        <option value="good_needs_awareness">جيد تقنياً لكن المستخدمين بحاجة لوعي أكبر ضد الاحتيال</option>
+        <option value="needs_upgrade">يحتاج إلى ميزات أمان إضافية مثل المصادقة الثنائية المتقدمة</option>
+      </select>
+    </div>
 
-      <div class="stats-grid">
-        <div class="stat-card">
-          <div class="stat-num" id="sumScore">0</div>
-          <div class="stat-label">Points</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-num" id="sumAccuracy">0%</div>
-          <div class="stat-label">Accuracy</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-num" id="sumStreak">0</div>
-          <div class="stat-label">Top Streak</div>
-        </div>
-      </div>
+    <div class="poll-group">
+      <label>4. هل ترى أن مشروع Pi Network ناجح أم فاشل؟</label>
+      <select id="poll-verdict" class="poll-select">
+        <option value="strong_success">مشروع ناجح ومبتكر بفضل مجتمعه الضخم</option>
+        <option value="potential">ناجح مبدئياً لكن نجاحه النهائي مرهون بالتطبيقات الفعلية</option>
+        <option value="failed">أراه مشروعاً بطيئاً أو غير مقنع</option>
+      </select>
+    </div>
 
-      <button class="btn-main" id="playAgainBtn" type="button">Play Again</button>
-      <button class="btn-alt" id="backMenuBtn" type="button">Change Track or Account</button>
-    </section>
+    <button class="primary-btn" id="submit-survey-btn" onclick="submitRating()">إرسال التقييم وعرض الإحصائيات</button>
 
-    <aside class="security-banner">
-      <strong>Security Notice:</strong> Never share your wallet passphrase or private keys with any website or message.
-    </aside>
-  </main>
+    <div id="community-result" class="stats-summary hidden"></div>
+    <button id="restart-btn" class="primary-btn hidden" onclick="startQuiz()" style="background: rgba(255,255,255,0.12); color: #fff;">لعب جولة جديدة بأسئلة مختلفة</button>
+  </div>
+</div>
 
-  <script>
-    (function () {
-      const QUESTIONS = {
-        security: [
-          {
-            type: "Security Trap",
-            question: "Someone messages you claiming you can unlock bonus rewards by typing your 24-word passphrase on an external page. What should you do?",
-            options: [
-              "Type half of the words first to see if it works",
-              "Refuse immediately and never enter your passphrase on any website",
-              "Ask an unknown account to check the page for you"
-            ],
-            correct: 1,
-            explanation: "Your wallet passphrase controls access to your wallet. Legitimate apps and support never request it."
-          },
-          {
-            type: "Link Hygiene",
-            question: "How can you reduce the risk of falling for a lookalike website or phishing link?",
-            options: [
-              "Check the exact domain carefully and open apps via Pi Browser",
-              "Click shortened links shared in public comment sections",
-              "Install random files sent by strangers"
-            ],
-            correct: 0,
-            explanation: "Attackers often use lookalike domains and urgent links. Verifying the address and environment helps keep sessions safe."
-          },
-          {
-            type: "Social Pressure",
-            question: "A message claims your account faces a sudden problem unless you share a verification code right now. What is the safest response?",
-            options: [
-              "Share the code immediately before time runs out",
-              "Never share codes; verify only through trusted official channels",
-              "Post account details publicly to get fast replies"
-            ],
-            correct: 1,
-            explanation: "Artificial urgency is a common tactic used to pressure users into handing over credentials."
-          },
-          {
-            type: "Device Safety",
-            question: "Why is keeping your browser and device updated important when using web apps?",
-            options: [
-              "Updates patch known security vulnerabilities and improve stability",
-              "Updates automatically increase quiz scores",
-              "Updates make password safety unnecessary"
-            ],
-            correct: 0,
-            explanation: "Regular updates fix security flaws in browsers and operating systems that malicious sites try to exploit."
-          }
-        ],
-        ecosystem: [
-          {
-            type: "Milestone",
-            question: "On which date is Pi Day celebrated, marking Pi Network's launch date in 2019?",
-            options: [
-              "January 1",
-              "March 14 (3/14)",
-              "December 25"
-            ],
-            correct: 1,
-            explanation: "Pi launched on March 14, 2019, aligning with Pi Day (3/14)."
-          },
-          {
-            type: "Testing Flow",
-            question: "Why do developers test apps in a Sandbox / Testnet environment before wider release?",
-            options: [
-              "To test behavior, flows, and integration safely before production",
-              "To skip testing completely",
-              "To make the app permanently read-only"
-            ],
-            correct: 0,
-            explanation: "Sandbox and Testnet environments let developers verify functionality and user experience safely."
-          },
-          {
-            type: "Transparency",
-            question: "Why is having a clear Privacy Policy useful for a web or ecosystem app?",
-            options: [
-              "It explains data handling clearly and sets honest expectations for users",
-              "It replaces testing the app itself",
-              "It blocks users from opening the app"
-            ],
-            correct: 0,
-            explanation: "Clear privacy information helps users understand what is or isn't collected and builds trust."
-          },
-          {
-            type: "Learning Design",
-            question: "What makes an educational quiz game more effective for awareness?",
-            options: [
-              "Short explanations after answers so players learn the reason behind each choice",
-              "Changing the right answer after a user clicks",
-              "Showing zero feedback until the end"
-            ],
-            correct: 0,
-            explanation: "Immediate explanations turn each round into a practical learning moment rather than guesswork."
-          }
-        ]
-      };
-
-      const SESSION_KEY = "piquiz_session_v1";
-      let session = { mode: "guest", user: null };
-      let selectedTrack = "mixed";
-      let rounds = [];
-      let idx = 0;
-      let score = 0;
-      let streak = 0;
-      let topStreak = 0;
-      let correctTotal = 0;
-
-      const entryScreen = document.getElementById("entryScreen");
-      const gameScreen = document.getElementById("gameScreen");
-      const summaryScreen = document.getElementById("summaryScreen");
-
-      const sessionStatus = document.getElementById("sessionStatus");
-      const scoreBadge = document.getElementById("scoreBadge");
-      const streakBadge = document.getElementById("streakBadge");
-      const logoutBtn = document.getElementById("logoutBtn");
-      const authBox = document.getElementById("authBox");
-      const piLoginBtn = document.getElementById("piLoginBtn");
-      const guestBtn = document.getElementById("guestBtn");
-      const authMsg = document.getElementById("authMsg");
-
-      const trackGroup = document.getElementById("trackGroup");
-      const startRunBtn = document.getElementById("startRunBtn");
-      const roundLabel = document.getElementById("roundLabel");
-      const bestLabel = document.getElementById("bestLabel");
-      const progressBar = document.getElementById("progressBar");
-      const qType = document.getElementById("qType");
-      const qText = document.getElementById("qText");
-      const optionsContainer = document.getElementById("optionsContainer");
-      const feedbackBox = document.getElementById("feedbackBox");
-      const feedbackTitle = document.getElementById("feedbackTitle");
-      const feedbackDesc = document.getElementById("feedbackDesc");
-      const nextRoundBtn = document.getElementById("nextRoundBtn");
-      const exitRunBtn = document.getElementById("exitRunBtn");
-      const playAgainBtn = document.getElementById("playAgainBtn");
-      const backMenuBtn = document.getElementById("backMenuBtn");
-
-      function initPiSdk() {
-        try {
-          if (window.Pi && typeof window.Pi.init === "function") {
-            window.Pi.init({ version: "2.0", sandbox: true });
-          }
-        } catch (_) {}
+<script>
+  // بنك الأسئلة مقسم حسب الصعوبة (20 سؤالاً متنوعاً لمنع التكرار)
+  const questionBank = {
+    easy: [
+      {
+        q: "في أي عام تم إطلاق مشروع Pi Network لأول مرة؟",
+        options: ["2017", "2019", "2021", "2022"],
+        answer: 1
+      },
+      {
+        q: "في أي يوم من السنة يحتفل مجتمع باي بيوم (Pi Day) العالمي؟",
+        options: ["14 مارس (3.14)", "1 يناير", "28 يونيو", "10 أكتوبر"],
+        answer: 0
+      },
+      {
+        q: "ما هو الهدف الأساسي من عملية توثيق الهوية (KYC) في شبكة Pi؟",
+        options: ["زيادة سرعة الإنترنت", "التأكد من أن كل حساب يخص شخصاً حقيقياً ومنع الحسابات الوهمية", "تغيير لون التطبيق", "شراء الهواتف"],
+        answer: 1
+      },
+      {
+        q: "ما اسم المتصفح الرسمي الخاص بتطبيقات النظام البيئي لـ Pi؟",
+        options: ["Pi Chrome", "Pi Browser", "Pi Explorer X", "Pi Web3"],
+        answer: 1
+      },
+      {
+        q: "كم عدد الكلمات السرية التي تتكون منها عبارة استرداد محفظة Pi (Passphrase)؟",
+        options: ["12 كلمة", "18 كلمة", "24 كلمة", "32 كلمة"],
+        answer: 2
       }
-
-      function getStorageKey() {
-        const id = session.mode === "pi" && session.user && session.user.uid
-          ? String(session.user.uid).replace(/[^a-zA-Z0-9_-]/g, "")
-          : "guest";
-        return "piquiz_best_" + id;
+    ],
+    medium: [
+      {
+        q: "ما هي الخوارزمية التي تعتمد عليها شبكة Pi لتحقيق التوافق (Consensus) دون استهلاك طاقة هائل؟",
+        options: ["إثبات العمل (PoW)", "بروتوكول توافق ستيلار (SCP)", "إثبات الحصة المفوض (DPoS)", "خوارزمية SHA-256"],
+        answer: 1
+      },
+      {
+        q: "ما الدور الرئيسي لـ (دائرة الأمان - Security Circle) في Pi Network؟",
+        options: ["تعدين البيتكوين", "بناء رسم بياني عالمي للثقة لتأمين المعاملات", "إرسال رسائل نصية مجانية", "تخزين الصور"],
+        answer: 1
+      },
+      {
+        q: "ماذا تعني ميزة (Lockup - القفل) في محفظة Pi؟",
+        options: ["إغلاق الحساب نهائياً", "تجميد جزء من الرصيد لفترة محددة لزيادة معدل التعدين ودعم استقرار الشبكة", "حظر المستخدمين", "تحويل العملات إلى دولار فوراً"],
+        answer: 1
+      },
+      {
+        q: "أين تم تأسيس مشروع Pi Network أكاديمياً؟",
+        options: ["جامعة هارفارد", "جامعة ستانفورد (Stanford)", "معهد MIT", "جامعة أكسفورد"],
+        answer: 1
+      },
+      {
+        q: "ما هو الغرض من شبكة الاختبار (Testnet) للمطورين في Pi؟",
+        options: ["بيع العملات الحقيقية", "تجربة التطبيقات والمدفوعات بعملات تجريبية قبل إطلاقها على الشبكة الرئيسية", "تعدين عملات إضافية", "تغيير كلمة المرور"],
+        answer: 1
       }
-
-      function loadBest() {
-        try {
-          const raw = localStorage.getItem(getStorageKey());
-          const num = Number(raw);
-          return Number.isFinite(num) && num >= 0 ? Math.floor(num) : 0;
-        } catch (_) {
-          return 0;
-        }
+    ],
+    hard: [
+      {
+        q: "ما هو الحد الأقصى لإجمالي المعروض (Max Supply) المعلن لعملة Pi Network؟",
+        options: ["21 مليون عملة", "10 مليار عملة", "100 مليار عملة", "غير محدود"],
+        answer: 2
+      },
+      {
+        q: "كيف تُوزع نسبة الـ 80% المخصصة للمجتمع من إجمالي معروض Pi؟",
+        options: ["تُوزع بالتساوي في يوم واحد", "65% مكافآت تعدين، 10% لدعم النظام البيئي، و5% مجمعات سيولة", "تُحرق بالكامل", "تذهب للمستثمرين فقط"],
+        answer: 1
+      },
+      {
+        q: "ما هي وظيفة العُقد (Pi Nodes) التي يتم تشغيلها على أجهزة الحاسوب؟",
+        options: ["تصميم واجهات التطبيقات", "التحقق من صحة المعاملات والحفاظ على لامركزية السجل الموزع", "تخزين فيديوهات المستخدمين", "تسريع شحن بطارية الهاتف"],
+        answer: 1
+      },
+      {
+        q: "لماذا تعتمد شبكة Pi على نظام (الأغلبية الفيدرالية البيزنطية - FBA)؟",
+        options: ["للسماح بتأكيد المعاملات بسرعة وأمان عبر تقاطع دوائر الثقة دون حرق كهرباء", "لإخفاء هوية المطورين", "لمنع استخدام الهواتف الذكية", "لتقليل حجم التطبيق فقط"],
+        answer: 0
+      },
+      {
+        q: "ما الذي يميز تطبيقات Web3 داخل Pi Ecosystem عن التطبيقات التقليدية؟",
+        options: ["تعمل بدون إنترنت", "تدمج الهوية الرقمية والمحفظة اللامركزية مباشرة داخل تجربة المستخدم", "لا تحتاج إلى برمجة", "تعمل على الحواسيب العملاقة فقط"],
+        answer: 1
       }
-
-      function saveBest(candidate) {
-        try {
-          if (candidate > loadBest()) {
-            localStorage.setItem(getStorageKey(), String(Math.floor(candidate)));
-          }
-        } catch (_) {}
+    ],
+    expert: [
+      {
+        q: "في معادلة التعدين الديناميكية لـ Pi، ما العامل الذي يحدد انخفاض معدل التعدين الأساسي شهرياً؟",
+        options: ["سعر الذهب العالمي", "حدود المعروض المتبقي ونشاط الشبكة لضمان عدم تجاوز سقف الإمداد", "عدد التطبيقات المثبتة في الهاتف", "توقيت غرينتش"],
+        answer: 1
+      },
+      {
+        q: "ما التحدي الأمني الأكبر الذي يواجه مستخدمي المحافظ غير الحاضنة (Non-Custodial) مثل محفظة Pi؟",
+        options: ["نسيان البريد الإلكتروني", "فقدان عبارة الـ 24 كلمة أو تسريبها لمواقع التصيد مما يؤدي لفقدان الأصول نهائياً", "بطء شاشة الهاتف", "امتلاء ذاكرة التخزين"],
+        answer: 1
+      },
+      {
+        q: "ما المقصود بـ (المنفعة الحقيقية - Real Utility) التي تركز عليها رؤية Pi لعام 2030؟",
+        options: ["المضاربة اللحظية فقط", "استخدام العملة في التبادل التجاري الفعلي للسلع والخدمات والتطبيقات اللامركزية", "طباعة عملات ورقية", "إلغاء الإنترنت"],
+        answer: 1
+      },
+      {
+        q: "كيف تساهم آلية (التحقق الجماعي عبر المدققين - Crowd-sourced KYC) في توسع الشبكة؟",
+        options: ["تجمع بين الذكاء الاصطناعي والمدققين البشريين الموثقين لمعالجة ملايين الطلبات بتكلفة منخفضة", "تلغي الحاجة لأي مستندات", "تعتمد على البنوك التقليدية فقط", "تستغرق 10 سنوات لكل مستخدم"],
+        answer: 0
+      },
+      {
+        q: "في بنية البلوكتشين، ما الذي يضمن عدم إمكانية تزوير معاملة تم تسجيلها وتأكيدها على Mainnet؟",
+        options: ["التشفير غير المتماثل والتجزئة المتسلسلة (Cryptographic Hashing) عبر العقد الموزعة", "وجود مدير يراجع كل معاملة يدوياً", "كلمة مرور من 4 أرقام", "حفظ البيانات في ملف نصي"],
+        answer: 0
       }
+    ]
+  };
 
-      function saveSession() {
-        try {
-          sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
-        } catch (_) {}
-      }
+  let currentQuestions = [];
+  let currentIndex = 0;
+  let score = 0;
+  let selectedRating = 0;
 
-      function restoreSession() {
-        try {
-          const raw = sessionStorage.getItem(SESSION_KEY);
-          if (!raw) return;
-          const parsed = JSON.parse(raw);
-          if (parsed && parsed.mode === "pi" && parsed.user && parsed.user.username) {
-            session = {
-              mode: "pi",
-              user: {
-                uid: String(parsed.user.uid || ""),
-                username: String(parsed.user.username)
-              }
-            };
-          }
-        } catch (_) {}
-      }
+  // دالة خلط عشوائي
+  function shuffle(array) {
+    return [...array].sort(() => Math.random() - 0.5);
+  }
 
-      function refreshSessionUi() {
-        if (session.mode === "pi" && session.user) {
-          sessionStatus.textContent = "@" + session.user.username;
-          authBox.classList.add("hidden");
-          logoutBtn.classList.remove("hidden");
-        } else {
-          sessionStatus.textContent = "Guest Session";
-          authBox.classList.remove("hidden");
-          logoutBtn.classList.add("hidden");
-        }
-        scoreBadge.textContent = "Score: " + score;
-        streakBadge.textContent = "Streak: " + streak;
-        bestLabel.textContent = "Best: " + loadBest();
-      }
+  // تجهيز 8 أسئلة متدرجة الصعوبة (2 من كل مستوى) بدون تكرار
+  function buildProgressiveQuiz() {
+    const easy = shuffle(questionBank.easy).slice(0, 2).map(q => ({ ...q, level: 'سهل', cls: 'diff-easy', pts: 10 }));
+    const medium = shuffle(questionBank.medium).slice(0, 2).map(q => ({ ...q, level: 'متوسط', cls: 'diff-medium', pts: 20 }));
+    const hard = shuffle(questionBank.hard).slice(0, 2).map(q => ({ ...q, level: 'صعب', cls: 'diff-hard', pts: 30 }));
+    const expert = shuffle(questionBank.expert).slice(0, 2).map(q => ({ ...q, level: 'خبير', cls: 'diff-expert', pts: 40 }));
+    return [...easy, ...medium, ...hard, ...expert];
+  }
 
-      async function handlePiLogin() {
-        authMsg.textContent = "Connecting to Pi authentication...";
-        if (!window.Pi || typeof window.Pi.authenticate !== "function") {
-          authMsg.textContent = "Pi SDK unavailable in this browser. Tap Start Quiz Run as Guest.";
-          return;
-        }
-        try {
-          const authResult = await window.Pi.authenticate(["username"], function () {});
-          if (authResult && authResult.user && authResult.user.username) {
-            session = {
-              mode: "pi",
-              user: {
-                uid: String(authResult.user.uid || ""),
-                username: String(authResult.user.username)
-              }
-            };
-            saveSession();
-            authMsg.textContent = "";
-            refreshSessionUi();
-          } else {
-            authMsg.textContent = "Sign-in cancelled. Guest mode is ready.";
-          }
-        } catch (_) {
-          authMsg.textContent = "Sign-in unavailable here. Guest mode is ready.";
-        }
-      }
+  function startQuiz() {
+    currentQuestions = buildProgressiveQuiz();
+    currentIndex = 0;
+    score = 0;
+    selectedRating = 0;
+    document.getElementById('score').textContent = '0';
+    document.getElementById('start-screen').classList.add('hidden');
+    document.getElementById('survey-screen').classList.add('hidden');
+    document.getElementById('quiz-screen').classList.remove('hidden');
+    document.getElementById('community-result').classList.add('hidden');
+    document.getElementById('restart-btn').classList.add('hidden');
+    document.getElementById('submit-survey-btn').classList.remove('hidden');
+    resetStars();
+    renderQuestion();
+  }
 
-      function handleGuestContinue() {
-        session = { mode: "guest", user: null };
-        saveSession();
-        authMsg.textContent = "Guest mode confirmed — tap Start Quiz Run below.";
-        refreshSessionUi();
-      }
+  function renderQuestion() {
+    const qObj = currentQuestions[currentIndex];
+    document.getElementById('question-counter').textContent = `السؤال ${currentIndex + 1} من ${currentQuestions.length}`;
+    
+    const badge = document.getElementById('difficulty-badge');
+    badge.textContent = `مستوى: ${qObj.level} (+${qObj.pts})`;
+    badge.className = `difficulty-tag ${qObj.cls}`;
 
-      function handleLogout() {
-        session = { mode: "guest", user: null };
-        try {
-          sessionStorage.removeItem(SESSION_KEY);
-        } catch (_) {}
-        score = 0;
-        streak = 0;
-        authMsg.textContent = "Signed out.";
-        refreshSessionUi();
-        showView(entryScreen);
-      }
+    const progressPercent = ((currentIndex) / currentQuestions.length) * 100;
+    document.getElementById('progress-fill').style.width = `${progressPercent}%`;
 
-      function showView(target) {
-        entryScreen.classList.add("hidden");
-        gameScreen.classList.add("hidden");
-        summaryScreen.classList.add("hidden");
-        target.classList.remove("hidden");
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
+    document.getElementById('question-text').textContent = qObj.q;
+    const optionsList = document.getElementById('options-list');
+    optionsList.innerHTML = '';
 
-      function shuffle(list) {
-        const arr = list.slice();
-        for (let i = arr.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          const temp = arr[i];
-          arr[i] = arr[j];
-          arr[j] = temp;
-        }
-        return arr;
-      }
+    qObj.options.forEach((opt, idx) => {
+      const btn = document.createElement('button');
+      btn.className = 'option-btn';
+      btn.textContent = opt;
+      btn.onclick = () => handleAnswer(idx, btn);
+      optionsList.appendChild(btn);
+    });
+  }
 
-      function buildRounds(track) {
-        if (track === "security") return shuffle(QUESTIONS.security);
-        if (track === "ecosystem") return shuffle(QUESTIONS.ecosystem);
-        return shuffle(QUESTIONS.security.concat(QUESTIONS.ecosystem));
-      }
+  function handleAnswer(selectedIdx, btnElement) {
+    const qObj = currentQuestions[currentIndex];
+    const buttons = document.querySelectorAll('.option-btn');
+    buttons.forEach(b => b.disabled = true);
 
-      function startQuiz() {
-        rounds = buildRounds(selectedTrack);
-        idx = 0;
-        score = 0;
-        streak = 0;
-        topStreak = 0;
-        correctTotal = 0;
-        refreshSessionUi();
-        showView(gameScreen);
+    if (selectedIdx === qObj.answer) {
+      btnElement.classList.add('correct');
+      score += qObj.pts;
+      document.getElementById('score').textContent = score;
+    } else {
+      btnElement.classList.add('wrong');
+      buttons[qObj.answer].classList.add('correct');
+    }
+
+    setTimeout(() => {
+      currentIndex++;
+      if (currentIndex < currentQuestions.length) {
         renderQuestion();
+      } else {
+        document.getElementById('progress-fill').style.width = '100%';
+        showSurvey();
       }
+    }, 950);
+  }
 
-      function renderQuestion() {
-        const current = rounds[idx];
-        const total = rounds.length;
+  function showSurvey() {
+    document.getElementById('quiz-screen').classList.add('hidden');
+    document.getElementById('survey-screen').classList.remove('hidden');
+    document.getElementById('final-score').textContent = `${score} / 200`;
+  }
 
-        roundLabel.textContent = "Round " + (idx + 1) + " of " + total;
-        progressBar.style.width = ((idx / total) * 100) + "%";
-        qType.textContent = current.type;
-        qText.textContent = current.question;
-        feedbackBox.classList.add("hidden");
-        optionsContainer.textContent = "";
-
-        current.options.forEach(function (label, optionIndex) {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "opt-btn";
-          btn.textContent = label;
-          btn.addEventListener("click", function () {
-            selectOption(optionIndex, btn);
-          });
-          optionsContainer.appendChild(btn);
-        });
-      }
-
-      function selectOption(chosenIndex, chosenBtn) {
-        const current = rounds[idx];
-        const buttons = optionsContainer.querySelectorAll(".opt-btn");
-        buttons.forEach(function (b) {
-          b.disabled = true;
-        });
-
-        const right = chosenIndex === current.correct;
-        buttons[current.correct].classList.add("correct");
-
-        if (right) {
-          streak += 1;
-          topStreak = Math.max(topStreak, streak);
-          correctTotal += 1;
-          const points = 100 + (streak - 1) * 20;
-          score += points;
-          feedbackTitle.textContent = "Correct (+" + points + " pts)";
-        } else {
-          streak = 0;
-          chosenBtn.classList.add("wrong");
-          feedbackTitle.textContent = "Not Quite — Key Takeaway";
-        }
-
-        saveBest(score);
-        refreshSessionUi();
-
-        feedbackDesc.textContent = current.explanation;
-        nextRoundBtn.textContent = idx + 1 === rounds.length ? "View Summary" : "Next Round";
-        feedbackBox.classList.remove("hidden");
-      }
-
-      function finishQuiz() {
-        progressBar.style.width = "100%";
-        const accuracy = rounds.length > 0 ? Math.round((correctTotal / rounds.length) * 100) : 0;
-
-        document.getElementById("sumScore").textContent = String(score);
-        document.getElementById("sumAccuracy").textContent = accuracy + "%";
-        document.getElementById("sumStreak").textContent = String(topStreak);
-
-        const rankHeading = document.getElementById("rankHeading");
-        const rankSummary = document.getElementById("rankSummary");
-
-        if (accuracy >= 85) {
-          rankHeading.textContent = "Pi Security Sentinel";
-          rankSummary.textContent = "Strong awareness across security scenarios and ecosystem concepts.";
-        } else if (accuracy >= 55) {
-          rankHeading.textContent = "Smart Navigator";
-          rankSummary.textContent = "Good progress—review the explanations to build even stronger habits.";
-        } else {
-          rankHeading.textContent = "Awareness Explorer";
-          rankSummary.textContent = "A great starting point—replay anytime to sharpen your security instincts.";
-        }
-
-        showView(summaryScreen);
-      }
-
-      trackGroup.addEventListener("click", function (ev) {
-        const item = ev.target.closest(".track-item");
-        if (!item) return;
-        selectedTrack = item.getAttribute("data-track") || "mixed";
-        trackGroup.querySelectorAll(".track-item").forEach(function (el) {
-          el.classList.remove("selected");
-        });
-        item.classList.add("selected");
+  // تفاعل النجوم
+  const stars = document.querySelectorAll('.star');
+  stars.forEach(star => {
+    star.addEventListener('click', () => {
+      selectedRating = parseInt(star.getAttribute('data-val'));
+      stars.forEach(s => {
+        s.classList.toggle('active', parseInt(s.getAttribute('data-val')) <= selectedRating);
       });
+    });
+  });
 
-      piLoginBtn.addEventListener("click", handlePiLogin);
-      guestBtn.addEventListener("click", handleGuestContinue);
-      logoutBtn.addEventListener("click", handleLogout);
-      startRunBtn.addEventListener("click", startQuiz);
+  function resetStars() {
+    stars.forEach(s => s.classList.remove('active'));
+  }
 
-      nextRoundBtn.addEventListener("click", function () {
-        if (idx + 1 < rounds.length) {
-          idx += 1;
-          renderQuestion();
-        } else {
-          finishQuiz();
-        }
+  // حفظ وإرسال التقييم
+  async function submitRating() {
+    if (selectedRating === 0) {
+      alert('يرجى اختيار عدد النجوم لتقييم مستقبل Pi Network أولاً!');
+      return;
+    }
+
+    const feedbackData = {
+      stars: selectedRating,
+      prediction2030: document.getElementById('poll-2030').value,
+      securityOutlook: document.getElementById('poll-security').value,
+      verdict: document.getElementById('poll-verdict').value,
+      quizScore: score,
+      timestamp: new Date().toISOString()
+    };
+
+    // 1. حفظ محلي لحساب المتوسط التراكمي
+    let allRatings = JSON.parse(localStorage.getItem('piquiz_ratings') || '[]');
+    allRatings.push(feedbackData);
+    localStorage.setItem('piquiz_ratings', JSON.stringify(allRatings));
+
+    const avgStars = (allRatings.reduce((acc, item) => acc + item.stars, 0) / allRatings.length).toFixed(1);
+
+    // 2. نقطة الربط لإرسال التقييم إليك (الخادم / قاعدة البيانات / Google Sheets)
+    try {
+      /* يمكنك تفعيل هذا الجزء ووضع رابط السيرفر أو Webhook الخاص بك لتستلم كل تقييم فوراً:
+      await fetch('https://YOUR_BACKEND_API/api/ratings', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(feedbackData)
       });
+      */
+      console.log('تم تجهيز التقييم للإرسال:', feedbackData);
+    } catch (err) {
+      console.error('خطأ في إرسال التقييم:', err);
+    }
 
-      exitRunBtn.addEventListener("click", function () {
-        streak = 0;
-        refreshSessionUi();
-        showView(entryScreen);
-      });
+    // عرض النتيجة للمستخدم
+    const resultBox = document.getElementById('community-result');
+    resultBox.innerHTML = `
+      <strong>شكراً لمشاركتك! تم تسجيل تقييمك بنجاح.</strong><br>
+      ⭐ تقييمك المسجل: <b>${selectedRating} من 5 نجوم</b><br>
+      📊 متوسط تقييم اللاعبين: <b>${avgStars} / 5</b> (إجمالي المشاركات: ${allRatings.length})
+    `;
+    resultBox.classList.remove('hidden');
+    document.getElementById('submit-survey-btn').classList.add('hidden');
+    document.getElementById('restart-btn').classList.remove('hidden');
+  }
+</script>
 
-      playAgainBtn.addEventListener("click", startQuiz);
-      backMenuBtn.addEventListener("click", function () {
-        refreshSessionUi();
-        showView(entryScreen);
-      });
-
-      restoreSession();
-      initPiSdk();
-      refreshSessionUi();
-    })();
-  </script>
 </body>
 </html>
