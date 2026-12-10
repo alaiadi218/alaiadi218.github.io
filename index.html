@@ -158,6 +158,7 @@ body{
 .counter-pill{direction:ltr;unicode-bidi:isolate;font-family:'Inter',sans-serif;font-weight:700}
 .stage-label-chip{color:var(--gold2);font-weight:800}
 .timer{border:none;border-radius:0;padding:2px 4px;color:var(--muted);font-weight:700;direction:ltr;unicode-bidi:isolate}
+.timer.timeout-alert{color:var(--red);font-weight:800}
 .question-card{padding:18px 0}
 .question-text{font-size:1.22rem;font-weight:800;line-height:1.8;margin-bottom:18px}
 .options-list{display:flex;flex-direction:column;gap:11px}
@@ -169,10 +170,16 @@ body{
 .option-btn:hover:not(:disabled){transform:translateX(-3px);border-color:var(--gold);background:rgba(228,189,78,.1)}
 .option-btn.correct{background:rgba(40,220,124,.22);border-color:var(--green);color:#c8ffdf;box-shadow:0 0 20px rgba(40,220,124,.18)}
 .option-btn.wrong{background:rgba(255,84,114,.24);border-color:var(--red);color:#ffd2db;animation:shake .32s}
+.option-btn.missed-time{border-color:rgba(255,84,114,.45);opacity:.78}
 .quick-note{
   margin-top:14px;padding:12px 14px;border-radius:14px;
   background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);
   color:var(--muted);font-size:.88rem;line-height:1.7
+}
+.quick-note.timeout-note{
+  border-color:rgba(255,84,114,.45);
+  background:rgba(255,84,114,.1);
+  color:#ffd8df
 }
 .question-stage-enter{animation:enter .38s cubic-bezier(.2,.8,.2,1)}
 .question-stage-exit{animation:exit .32s ease forwards}
@@ -388,7 +395,7 @@ body:not(.night-mode) .ui-toast{background:#ffffff;color:#1b122b;border-color:#b
 
   <div class="footer-meta">
     <div class="footer-user-row">
-      <span class="pi-user-status" id="pi-user-status">وضع الضيف</span>
+      <span class="pi-user-status" id="pi-user-status">وضع المعاينة</span>
       <button type="button" class="pi-login-btn" id="pi-auth-btn" onclick="authenticatePiUser(true)">ربط حساب Pi</button>
     </div>
     <div class="footer-links-row">
@@ -406,6 +413,13 @@ const MOON=`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="
 const ON=`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M11 5 6 9H2v6h4l5 4V5zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>`;
 const OFF=`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M11 5 6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6"/></svg>`;
 
+function safeGetItem(key,fallback=''){
+  try{const v=localStorage.getItem(key);return v!==null?v:fallback;}catch(e){return fallback;}
+}
+function safeSetItem(key,value){
+  try{localStorage.setItem(key,value);}catch(e){}
+}
+
 const questionBank = {
   tier1: [
     { q: "في أي عام بدأ مشروع Pi Network نشاطه الأولي؟", options: ["2019", "2016", "2022", "2024"], answer: 0, note: "انطلق مشروع Pi Network في عام 2019." },
@@ -415,7 +429,9 @@ const questionBank = {
     { q: "ما الفائدة الأساسية من استخدام عبارة مرور قوية وفريدة؟", options: ["رفع صعوبة اختراق أو تخمين الوصول إلى الحساب", "زيادة سعة الذاكرة الداخلية", "تقليل استهلاك بيانات الشبكة", "تحسين دقة العرض على الشاشة"], answer: 0, note: "العبارة القوية تزيد من صعوبة الوصول غير المصرح به." },
     { q: "ما الاسم الشائع لبيئة الاختبار التي يجرّب فيها المطورون تطبيقاتهم؟", options: ["Testnet", "Printnet", "ScanNet", "MailNet"], answer: 0, note: "تُستخدم Testnet لاختبار التطبيقات قبل الإطلاق الرئيسي." },
     { q: "ما الذي يحمي حسابك عند تسجيل الدخول من جهاز جديد؟", options: ["رمز تحقق إضافي", "رفع سطوع الشاشة", "تغيير خلفية الهاتف", "حذف سجل المتصفح"], answer: 0, note: "رمز التحقق الإضافي يقلل خطر الدخول غير المصرح به." },
-    { q: "ما المقصود بالنسخ الاحتياطي الآمن؟", options: ["حفظ نسخة مشفرة في مكان موثوق", "إرسال كلمة المرور إلى الجميع", "تصوير المفتاح ونشره", "إلغاء قفل الهاتف"], answer: 0, note: "النسخة الاحتياطية يجب أن تكون محمية ولا تكشف الأسرار." }
+    { q: "ما المقصود بالنسخ الاحتياطي الآمن؟", options: ["حفظ نسخة مشفرة في مكان موثوق", "إرسال كلمة المرور إلى الجميع", "تصوير المفتاح ونشره", "إلغاء قفل الهاتف"], answer: 0, note: "النسخة الاحتياطية يجب أن تكون محمية ولا تكشف الأسرار." },
+    { q: "لماذا يُنصح بتجنب فتح الروابط المجهولة في الرسائل؟", options: ["لتفادي مواقع الاحتيال وسرقة البيانات", "لتوفير مساحة البطارية", "لزيادة حجم الخط", "لتغيير لغة الجهاز"], answer: 0, note: "الروابط المشبوهة قد تقود إلى صفحات تصيّد مزيفة." },
+    { q: "ما أول خطوة عند الشك في اختراق حسابك؟", options: ["تغيير كلمة المرور ومراجعة الجلسات النشطة", "إطفاء الشاشة فقط", "حذف التطبيق دون تأمين الحساب", "نشر المشكلة مع بيانات الحساب"], answer: 0, note: "تأمين كلمة المرور ومراجعة الدخول خطوة أساسية وسريعة." }
   ],
   tier2: [
     { q: "كم عدد الكلمات السرية القياسية في عبارة استرداد محفظة Pi؟", options: ["24 كلمة", "10 كلمات", "16 كلمة", "32 كلمة"], answer: 0, note: "تتكون عبارة استرداد محفظة Pi القياسية من 24 كلمة." },
@@ -427,7 +443,9 @@ const questionBank = {
     { q: "لماذا يجب التحقق من عنوان الموقع قبل إدخال عبارة الاسترداد؟", options: ["لمنع الوقوع في موقع مزيف يسرق العبارة", "لتسريع الإنترنت", "لتغيير نوع العملة", "لزيادة حجم الشاشة"], answer: 0, note: "الموقع المزيف قد يبدو مطابقاً للموقع الأصلي." },
     { q: "ما أفضل تصرف عند وصول رسالة تطلب مفتاح محفظتك؟", options: ["تجاهلها والإبلاغ عنها وعدم مشاركة المفتاح", "إرسال المفتاح بسرعة", "إعادة توجيهها للأصدقاء", "فتح كل الروابط فيها"], answer: 0, note: "لا يطلب الدعم الحقيقي مفتاحك الخاص أو عبارة الاسترداد." },
     { q: "ما فائدة تشفير الاتصال عبر HTTPS؟", options: ["حماية البيانات أثناء انتقالها بين المتصفح والخادم", "ضمان أن كل موقع صادق", "إلغاء الحاجة لكلمة المرور", "زيادة عدد العملات"], answer: 0, note: "HTTPS يحمي النقل لكنه لا يثبت وحده أن الموقع أصلي." },
-    { q: "أي ممارسة تقلل خطر سرقة الحساب؟", options: ["استخدام كلمة مرور فريدة لكل خدمة", "استخدام كلمة واحدة لكل الحسابات", "كتابة كلمة المرور في تعليق عام", "تعطيل التحديثات"], answer: 0, note: "كلمة فريدة تحد من أثر تسريب خدمة واحدة." }
+    { q: "أي ممارسة تقلل خطر سرقة الحساب؟", options: ["استخدام كلمة مرور فريدة لكل خدمة", "استخدام كلمة واحدة لكل الحسابات", "كتابة كلمة المرور في تعليق عام", "تعطيل التحديثات"], answer: 0, note: "كلمة فريدة تحد من أثر تسريب خدمة واحدة." },
+    { q: "ما خطر حفظ عبارة الاسترداد في صورة غير مشفرة على السحابة؟", options: ["قد تتعرض للتسريب إذا اخترق الحساب السحابي", "تزيد من سعة الذاكرة", "تمنع تسجيل الدخول", "تغير عملة المحفظة"], answer: 0, note: "حفظ الأسرار دون تشفير أو في أماكن مكشوفة يزيد المخاطر." },
+    { q: "لماذا يُعد تحديث المتصفح والتطبيقات مهماً؟", options: ["لإصلاح الثغرات الأمنية المعروفة وتحسين الاستقرار", "لإلغاء الحاجة للتحقق", "لزيادة سرعة المعالج مادياً", "لتغيير اسم المستخدم"], answer: 0, note: "التحديثات تغلق الثغرات التي قد يستغلها المهاجمون." }
   ],
   tier3: [
     { q: "أي آلية توافق تعتمد عليها شبكة Pi لتأكيد المعاملات دون حرق طاقة التعدين التقليدي؟", options: ["بروتوكول توافق ستيلار (SCP)", "إثبات العمل الكثيف للطاقة (PoW)", "بروتوكول نقل الملفات (FTP)", "تشفير قيصر الكلاسيكي"], answer: 0, note: "تعتمد بنية التوافق في Pi على نموذج مستوحى من SCP." },
@@ -441,7 +459,8 @@ const questionBank = {
     { q: "كيف تميز بين سعر معلن وسيولة حقيقية؟", options: ["بقدرة السوق على تنفيذ أوامر فعلية دون انزلاق كبير", "بعدد المنشورات في الشبكات الاجتماعية", "بلون شعار المشروع", "بعدد التنبيهات اليومية"], answer: 0, note: "السيولة تقاس بإمكانية التداول والتنفيذ الفعلي." },
     { q: "ما الخطر من منح تطبيق صلاحية غير محدودة؟", options: ["قد يستطيع استخدام الأصول أو الصلاحيات أكثر من المطلوب", "يزيد عمر البطارية", "يمنع تحديث التطبيق", "يحول الحساب إلى حساب بنكي"], answer: 0, note: "الصلاحية المحدودة تقلل أثر التطبيق الخبيث أو المخترق." },
     { q: "ما الدور الأمني لتحديثات البرمجيات؟", options: ["إغلاق ثغرات معروفة وتحسين آليات الحماية", "إلغاء كل مخاطر المستخدم", "إنشاء مفاتيح عامة تلقائياً", "تغيير قيمة العملة"], answer: 0, note: "التحديثات مهمة لكنها لا تغني عن وعي المستخدم." },
-    { q: "لماذا تعد الهندسة الاجتماعية خطرة حتى مع تشفير قوي؟", options: ["لأنها تستهدف قرار الإنسان بدلاً من كسر التشفير", "لأنها تزيد سرعة الشبكة", "لأنها تمنع إنشاء كلمات المرور", "لأنها تغير بروتوكول الإجماع"], answer: 0, note: "قد يخدع المهاجم المستخدم ليكشف السر بنفسه." }
+    { q: "لماذا تعد الهندسة الاجتماعية خطرة حتى مع تشفير قوي؟", options: ["لأنها تستهدف قرار الإنسان بدلاً من كسر التشفير", "لأنها تزيد سرعة الشبكة", "لأنها تمنع إنشاء كلمات المرور", "لأنها تغير بروتوكول الإجماع"], answer: 0, note: "قد يخدع المهاجم المستخدم ليكشف السر بنفسه." },
+    { q: "ما فائدة فصل بيئة الاختبار عن بيئة الإنتاج في التطبيقات؟", options: ["لتجربة الميزات دون تعريض البيانات أو الأصول الفعلية للخطر", "لتقليل عدد الأزرار في الصفحة", "لإلغاء الحاجة إلى اختبار الكود", "لتغيير لغة الواجهة"], answer: 0, note: "عزل الاختبار يحمي بيئة التشغيل الحقيقية من الأخطاء." }
   ],
   tier4: [
     { q: "ما الحد الأقصى المعلن لإجمالي معروض عملة Pi في التصميم الاقتصادي للشبكة؟", options: ["100 مليار عملة", "21 مليون عملة", "10 مليارات عملة", "500 مليار عملة"], answer: 0, note: "الحد الأقصى المعلن لمعروض Pi هو 100 مليار عملة." },
@@ -519,7 +538,7 @@ const stages=[
 
 let currentQuestions=[],currentIndex=0,score=0,correct=0,selectedRating=0,locked=false,timerId=null,timeLeft=0;
 let piInitialized=false,piUser=null,toastTimer=null;
-let soundEnabled=localStorage.getItem('piquiz_sound')!=='off',audioCtx=null;
+let soundEnabled=safeGetItem('piquiz_sound','on')!=='off',audioCtx=null;
 
 function showToast(msg){
   const el=document.getElementById('ui-toast');
@@ -553,7 +572,7 @@ function updatePiStatusUI(){
   }
 
   if(statusEl){
-    statusEl.textContent=hasPi?'حساب Pi غير مربوط':'وضع الضيف';
+    statusEl.textContent=hasPi?'حساب Pi غير مربوط':'وضع المعاينة';
   }
   if(authBtn)authBtn.textContent='ربط حساب Pi';
 }
@@ -569,9 +588,7 @@ function initPiSdk(){
 }
 
 function onIncompletePaymentFound(payment){
-  try{
-    localStorage.setItem('piquiz_incomplete_payment',JSON.stringify(payment||{}));
-  }catch(e){}
+  safeSetItem('piquiz_incomplete_payment',JSON.stringify(payment||{}));
 }
 
 async function authenticatePiUser(interactive=false){
@@ -594,7 +611,7 @@ async function authenticatePiUser(interactive=false){
   }catch(e){
     updatePiStatusUI();
     if(interactive){
-      showToast('لم يكتمل ربط حساب Pi؛ يمكنك المتابعة في وضع الضيف.');
+      showToast('لم يكتمل ربط حساب Pi؛ يمكنك المتابعة في وضع المعاينة.');
     }
     return null;
   }
@@ -602,7 +619,7 @@ async function authenticatePiUser(interactive=false){
 
 function recordSessionHistory(pct,grade){
   try{
-    const history=JSON.parse(localStorage.getItem('piquiz_history')||'[]');
+    const history=JSON.parse(safeGetItem('piquiz_history','[]'));
     history.unshift({
       user:piUser && piUser.username ? piUser.username : 'guest',
       score,
@@ -612,33 +629,50 @@ function recordSessionHistory(pct,grade){
       grade,
       date:new Date().toISOString()
     });
-    localStorage.setItem('piquiz_history',JSON.stringify(history.slice(0,20)));
+    safeSetItem('piquiz_history',JSON.stringify(history.slice(0,20)));
   }catch(e){}
 }
 
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function uniquePick(list,n,seen){let pool=list.filter(q=>!seen.has(q.q));return shuffle(pool).slice(0,n)}
+
+function pickFromSource(source,n,seen,usedInRun){
+  let fresh=shuffle(source.filter(q=>!seen.has(q.q) && !usedInRun.has(q.q)));
+  let picked=fresh.slice(0,n);
+  if(picked.length<n){
+    let fallback=shuffle(source.filter(q=>!usedInRun.has(q.q) && !picked.some(p=>p.q===q.q)));
+    picked=[...picked,...fallback.slice(0,n-picked.length)];
+  }
+  if(picked.length<n){
+    let anyLeft=shuffle(source.filter(q=>!picked.some(p=>p.q===q.q)));
+    picked=[...picked,...anyLeft.slice(0,n-picked.length)];
+  }
+  return picked;
+}
 
 function buildQuiz(){
-  let seen=new Set(JSON.parse(localStorage.getItem('piquiz_seen_forever')||'[]'));
+  let seen=new Set();
+  try{seen=new Set(JSON.parse(safeGetItem('piquiz_seen_forever','[]')));}catch(e){}
+  let usedInRun=new Set();
   let expert=[...questionBank.tier4,...questionBank.tier5];
   let out=[];
   for(const s of stages){
     let source=s.key==='expert'?expert:questionBank[s.key];
-    let picked=uniquePick(source,s.count,seen);
-    if(picked.length<s.count){
-      source.forEach(q=>seen.delete(q.q));
-      let extra=uniquePick(source,s.count-picked.length,seen);
-      picked=[...picked,...extra];
-    }
-    picked.forEach(q=>{seen.add(q.q);out.push({...q,stage:s.name,stageIndex:stages.indexOf(s),pts:s.pts,time:s.time})});
+    let picked=pickFromSource(source,s.count,seen,usedInRun);
+    picked.forEach(q=>{
+      seen.add(q.q);
+      usedInRun.add(q.q);
+      out.push({...q,stage:s.name,stageIndex:stages.indexOf(s),pts:s.pts,time:s.time});
+    });
   }
-  localStorage.setItem('piquiz_seen_forever',JSON.stringify([...seen]));
-  return out.map(q=>{let o=shuffle(q.options.map((text,i)=>({text,ok:i===q.answer})));return {...q,options:o.map(x=>x.text),answer:o.findIndex(x=>x.ok)}});
+  safeSetItem('piquiz_seen_forever',JSON.stringify([...seen]));
+  return out.map(q=>{
+    let o=shuffle(q.options.map((text,i)=>({text,ok:i===q.answer})));
+    return {...q,options:o.map(x=>x.text),answer:o.findIndex(x=>x.ok)};
+  });
 }
 
-function applyTheme(){let night=localStorage.getItem('piquiz_theme')!=='day';document.body.classList.toggle('night-mode',night);document.getElementById('theme-svg-slot').innerHTML=night?MOON:SUN}
-function toggleTheme(){localStorage.setItem('piquiz_theme',document.body.classList.contains('night-mode')?'day':'night');applyTheme()}
+function applyTheme(){let night=safeGetItem('piquiz_theme','night')!=='day';document.body.classList.toggle('night-mode',night);document.getElementById('theme-svg-slot').innerHTML=night?MOON:SUN}
+function toggleTheme(){safeSetItem('piquiz_theme',document.body.classList.contains('night-mode')?'day':'night');applyTheme()}
 function updateSound(){document.getElementById('sound-svg-slot').innerHTML=soundEnabled?ON:OFF;document.getElementById('sound-toggle-btn').classList.toggle('muted',!soundEnabled)}
 
 function ctx(){
@@ -696,7 +730,7 @@ function playWrong(){
 }
 
 function playClick(){tone(620,.06,'sine',0,.04)}
-function toggleSound(){soundEnabled=!soundEnabled;localStorage.setItem('piquiz_sound',soundEnabled?'on':'off');updateSound();if(soundEnabled)playClick()}
+function toggleSound(){soundEnabled=!soundEnabled;safeSetItem('piquiz_sound',soundEnabled?'on':'off');updateSound();if(soundEnabled)playClick()}
 
 function burst(color='#28dc7c'){
   let c=document.createElement('canvas');c.style='position:fixed;inset:0;pointer-events:none;z-index:20';
@@ -714,7 +748,22 @@ function burst(color='#28dc7c'){
   f();
 }
 
-function startTimer(){clearInterval(timerId);timeLeft=currentQuestions[currentIndex].time;document.getElementById('timer').textContent=timeLeft+'s';timerId=setInterval(()=>{timeLeft--;document.getElementById('timer').textContent=timeLeft+'s';if(timeLeft<=0){clearInterval(timerId);autoWrong()}},1000)}
+function startTimer(){
+  clearInterval(timerId);
+  const timerEl=document.getElementById('timer');
+  timerEl.classList.remove('timeout-alert');
+  timeLeft=currentQuestions[currentIndex].time;
+  timerEl.textContent=timeLeft+'s';
+  timerId=setInterval(()=>{
+    timeLeft--;
+    timerEl.textContent=Math.max(0,timeLeft)+'s';
+    if(timeLeft<=0){
+      clearInterval(timerId);
+      timerEl.classList.add('timeout-alert');
+      autoWrong();
+    }
+  },1000);
+}
 function autoWrong(){handleAnswer(-1,null)}
 
 function render(){
@@ -724,7 +773,10 @@ function render(){
   document.getElementById('question-text').textContent=q.q;
   let list=document.getElementById('options-list');list.innerHTML='';
   q.options.forEach((t,i)=>{let b=document.createElement('button');b.className='option-btn';b.textContent=t;b.onclick=()=>handleAnswer(i,b);list.appendChild(b)});
-  document.getElementById('quick-note').classList.add('hidden');
+  const noteEl=document.getElementById('quick-note');
+  noteEl.textContent='';
+  noteEl.classList.add('hidden');
+  noteEl.classList.remove('timeout-note');
   wrap.className='question-stage-enter';locked=false;startTimer();
 }
 
@@ -732,7 +784,7 @@ function startQuiz(){
   clearInterval(timerId);
   playClick();
   initPiSdk();
-  let built=buildQuiz();if(!built)return;
+  let built=buildQuiz();if(!built || !built.length)return;
   currentQuestions=built;currentIndex=0;score=0;correct=0;selectedRating=0;
   surveyStars.forEach(x=>x.classList.remove('active'));
   document.getElementById('meter-value').textContent='0';
@@ -746,20 +798,28 @@ function startQuiz(){
 function handleAnswer(i,btn){
   if(locked)return;locked=true;clearInterval(timerId);
   let q=currentQuestions[currentIndex],buttons=document.querySelectorAll('.option-btn');
-  buttons.forEach(b=>b.disabled=true);
-  let ok=i>=0 && i===q.answer;
+  let isTimeout=i<0;
+  buttons.forEach(b=>{
+    b.disabled=true;
+    if(isTimeout)b.classList.add('missed-time');
+  });
+  let ok=!isTimeout && i===q.answer;
   if(ok){
     if(btn)btn.classList.add('correct');
     correct++;score+=q.pts;playCorrect();burst('#28dc7c');
   }else{
-    if(i>=0 && btn)btn.classList.add('wrong');
-    if(buttons[q.answer])buttons[q.answer].classList.add('correct');
+    if(!isTimeout && btn)btn.classList.add('wrong');
+    if(buttons[q.answer]){
+      buttons[q.answer].classList.remove('missed-time');
+      buttons[q.answer].classList.add('correct');
+    }
     playWrong();burst('#ff5472');
   }
   document.getElementById('meter-value').textContent=score;
   document.getElementById('progress-fill').style.width=((currentIndex+1)/currentQuestions.length*100)+'%';
   let note=document.getElementById('quick-note');
-  let prefix=i<0?'انتهى الوقت — ':'';
+  note.classList.toggle('timeout-note',isTimeout);
+  let prefix=isTimeout?'انتهى الوقت — ':'';
   note.textContent=prefix+(q.note||'');
   note.classList.remove('hidden');
   setTimeout(()=>{let w=document.getElementById('question-animated-wrap');w.className='question-stage-exit';setTimeout(()=>{currentIndex++;currentIndex<currentQuestions.length?render():showResult()},330)},950);
@@ -802,8 +862,8 @@ function showResult(){
   let pct=Math.round(correct/currentQuestions.length*100);
   let grade=gradeLabelFor(pct);
   let st=starsFor(pct);
-  let best=Math.max(Number(localStorage.getItem('piquiz_best')||0),pct);
-  localStorage.setItem('piquiz_best',best);
+  let best=Math.max(Number(safeGetItem('piquiz_best','0')||0),pct);
+  safeSetItem('piquiz_best',String(best));
   recordSessionHistory(pct,grade);
 
   document.getElementById('final-score').textContent=pct+'%';
@@ -826,21 +886,23 @@ const surveyStars=document.querySelectorAll('#survey-stars .star');
 surveyStars.forEach(s=>s.onclick=()=>{
   selectedRating=+s.dataset.val;
   surveyStars.forEach(x=>x.classList.toggle('active',+x.dataset.val<=selectedRating));
+  document.getElementById('app-stars-stat').textContent=selectedRating+' / 5';
   playClick();
 });
 
 function confirmAppRating(){
   if(!selectedRating){showToast('اختر عدد النجوم لتقييم البرنامج أولاً');return}
-  const ratings=JSON.parse(localStorage.getItem('piquiz_ratings')||'[]');
+  let ratings=[];
+  try{ratings=JSON.parse(safeGetItem('piquiz_ratings','[]'));}catch(e){}
   ratings.push({stars:selectedRating,verdict:document.getElementById('poll-verdict').value,date:new Date().toISOString()});
-  localStorage.setItem('piquiz_ratings',JSON.stringify(ratings));
+  safeSetItem('piquiz_ratings',JSON.stringify(ratings));
   document.getElementById('app-stars-stat').textContent=selectedRating+' / 5';
   burst('#ffd86e');
   playCorrect();
   goToStep(3);
 }
 
-localStorage.setItem('piquiz_theme','night');
+safeSetItem('piquiz_theme','night');
 initPiSdk();
 applyTheme();
 updateSound();
