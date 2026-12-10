@@ -241,6 +241,14 @@ body{
   color:#fff8cc;font-size:.98rem;font-weight:700;line-height:1.95;text-align:center;
   margin-bottom:14px
 }
+.ui-toast{
+  position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+  z-index:30;max-width:90%;padding:10px 16px;border-radius:14px;
+  background:rgba(22,19,46,.95);border:1px solid rgba(255,216,110,.45);
+  color:#fff8cc;font-size:.88rem;font-weight:700;text-align:center;
+  box-shadow:0 10px 26px rgba(0,0,0,.38);opacity:0;pointer-events:none;transition:.25s
+}
+.ui-toast.show{opacity:1}
 .footer-meta{
   margin-top:16px;padding-top:12px;border-top:1px solid rgba(255,255,255,.1);
   display:flex;flex-direction:column;align-items:center;gap:8px;font-size:.8rem;color:var(--muted)
@@ -272,7 +280,6 @@ body:not(.night-mode) .hero-subtitle,body:not(.night-mode) .meta-row,body:not(.n
 body:not(.night-mode) .stage-label-chip,body:not(.night-mode) .stat b,body:not(.night-mode) .step-badge,.grade-chip,.footer-links-row a{color:#b47600}
 body:not(.night-mode) .progress-bar-bg{background:rgba(22,163,87,.14);border-color:rgba(22,163,87,.28)}
 body:not(.night-mode) .meter-num{color:#128c49}
-body:not(.night-mode) .stage-dot{background:rgba(27,18,43,.16)}
 body:not(.night-mode) .timer,body:not(.night-mode) .quick-note,body:not(.night-mode) .stat,body:not(.night-mode) .step-card{background:rgba(109,53,216,.045);border-color:rgba(109,53,216,.14)}
 body:not(.night-mode) .option-btn{color:#1b122b;background:#ffffff;border-color:rgba(109,53,216,.18);box-shadow:0 4px 12px rgba(45,25,85,.05)}
 body:not(.night-mode) .option-btn:hover:not(:disabled){background:#fff9e6;border-color:#d49b00}
@@ -281,6 +288,7 @@ body:not(.night-mode) .option-btn.wrong{background:rgba(235,54,90,.16);border-co
 body:not(.night-mode) .star{color:rgba(27,18,43,.15);text-shadow:none}
 body:not(.night-mode) .poll-select{background:#ffffff;color:#1b122b;border-color:rgba(109,53,216,.22)}
 body:not(.night-mode) .farewell-message{background:linear-gradient(135deg,rgba(36,184,106,.16),rgba(255,216,110,.22));border-color:#b47600;color:#1b122b}
+body:not(.night-mode) .ui-toast{background:#ffffff;color:#1b122b;border-color:#b47600}
 </style>
 </head>
 <body>
@@ -300,7 +308,7 @@ body:not(.night-mode) .farewell-message{background:linear-gradient(135deg,rgba(3
       <span class="hero-title-pi">Pi</span>
       <span class="hero-title-quiz">Quiz</span>
     </h1>
-    <p class="hero-subtitle">تحدٍّ تدريجي من أربع مراحل حول الأمان الرقمي، السلامة السيبرانية، العملات الرقمية، ومستقبل شبكة Pi.</p>
+    <p class="hero-subtitle">تحدٍّ تدريجي من أربع مراحل (سهل، متوسط، صعب، خبير) حول الأمان الرقمي، السلامة السيبرانية، العملات الرقمية، ومستقبل شبكة Pi.</p>
     <button class="primary-btn" onclick="startQuiz()">ابدأ التحدي الآن</button>
   </div>
 
@@ -390,6 +398,7 @@ body:not(.night-mode) .farewell-message{background:linear-gradient(135deg,rgba(3
     </div>
   </div>
 </div>
+<div class="ui-toast" id="ui-toast" role="status" aria-live="polite"></div>
 
 <script>
 const SUN=`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>`;
@@ -427,7 +436,7 @@ const questionBank = {
     { q: "ما دور عقدة (Pi Node) التي تعمل على أجهزة الحاسوب؟", options: ["المساهمة في التحقق من المعاملات وصحة حالة الشبكة", "تصميم القوالب الرسومية للتطبيقات", "توسيع سعة القرص الصلب تلقائياً", "تجاوز إجراءات التحقق الأمني"], answer: 0, note: "تساعد العُقد في التحقق من المعاملات وحالة السجل." },
     { q: "ما الفارق الجوهري بين التشفير المتماثل والتشفير غير المتماثل؟", options: ["غير المتماثل يستخدم مفتاحين (عام وخاص) بينما المتماثل يعتمد على مفتاح مشترك", "التشفير غير المتماثل لا يستخدم أي مفاتيح أو خوارزميات", "التشفير المتماثل يعمل فقط على الهواتف الذكية", "الفرق يقتصر على ضغط الصور فقط"], answer: 0, note: "التشفير غير المتماثل يفصل بين المفتاح العام والخاص." },
     { q: "ما الذي تحققه ميزة القفل (Lockup) في محفظة Pi؟", options: ["تقييد حركة الرصيد لفترة محددة وفق قواعد الشبكة مقابل تعزيز المكافآت", "تحويل الرصيد تلقائياً إلى نقد ورقي", "إلغاء ملكية المستخدم للمحفظة", "حذف سجل المعاملات السابقة"], answer: 0, note: "القفل يجمّد الرصيد لفترة مختارة وفق ضوابط النظام." },
-    { q: "لماذا لا تكفي عبارة المعاملة الآمنة وحدها قبل توقيع طلب في تطبيق لامركزي؟", options: ["لأن المستخدم يجب أن يفهم الصلاحيات والبيانات التي يوافق عليها", "لأن كل التوقيعات مجانية دائماً", "لأن التوقيع يغير لغة التطبيق", "لأن الشبكة لا تستخدم مفاتيح"], answer: 0, note: "التوقيع قد يمنح صلاحية واسعة إذا لم تُراجع تفاصيله." },
+    { q: "لماذا لا تكفي عبارة المعاملة الآمنة وحدها قبل توقيع طلب في تطبيق لامركزي؟", options: ["لأن المستخدم يجب أن يفهم الصلاحيات والبيانات التي يوافق عليها", "لأن بعض الطلبات قد تمنح صلاحيات واسعة إذا لم تُراجع تفاصيلها", "لأن التوقيع يغير لغة التطبيق", "لأن الشبكة لا تستخدم مفاتيح"], answer: 0, note: "مراجعة تفاصيل الطلب والصلاحيات ضرورية قبل الموافقة." },
     { q: "ما أثر إعادة استخدام عنوان أو كلمة سر في أكثر من خدمة؟", options: ["يزيد الترابط بين الاختراقات ويجعل الضرر أوسع", "يمنع كل هجمات التصيد", "يحسن الخصوصية", "يضمن استرداد الرصيد"], answer: 0, note: "إعادة الاستخدام تجعل اختراق خدمة واحدة خطراً على خدمات أخرى." },
     { q: "كيف تميز بين سعر معلن وسيولة حقيقية؟", options: ["بقدرة السوق على تنفيذ أوامر فعلية دون انزلاق كبير", "بعدد المنشورات في الشبكات الاجتماعية", "بلون شعار المشروع", "بعدد التنبيهات اليومية"], answer: 0, note: "السيولة تقاس بإمكانية التداول والتنفيذ الفعلي." },
     { q: "ما الخطر من منح تطبيق صلاحية غير محدودة؟", options: ["قد يستطيع استخدام الأصول أو الصلاحيات أكثر من المطلوب", "يزيد عمر البطارية", "يمنع تحديث التطبيق", "يحول الحساب إلى حساب بنكي"], answer: 0, note: "الصلاحية المحدودة تقلل أثر التطبيق الخبيث أو المخترق." },
@@ -509,8 +518,28 @@ const stages=[
 ];
 
 let currentQuestions=[],currentIndex=0,score=0,correct=0,selectedRating=0,locked=false,timerId=null,timeLeft=0;
-let piInitialized=false,piUser=null;
+let piInitialized=false,piUser=null,toastTimer=null;
 let soundEnabled=localStorage.getItem('piquiz_sound')!=='off',audioCtx=null;
+
+function showToast(msg){
+  const el=document.getElementById('ui-toast');
+  if(!el)return;
+  el.textContent=msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>el.classList.remove('show'),3000);
+}
+
+function shouldUseSandbox(){
+  try{
+    const params=new URLSearchParams(window.location.search);
+    if(params.get('sandbox')==='1' || params.get('sandbox')==='true')return true;
+    const host=window.location.hostname || '';
+    return host==='localhost' || host==='127.0.0.1';
+  }catch(e){
+    return false;
+  }
+}
 
 function updatePiStatusUI(){
   const statusEl=document.getElementById('pi-user-status');
@@ -532,7 +561,7 @@ function updatePiStatusUI(){
 function initPiSdk(){
   if(window.Pi && typeof window.Pi.init === 'function' && !piInitialized){
     try{
-      window.Pi.init({ version: '2.0', sandbox: true });
+      window.Pi.init({ version: '2.0', sandbox: shouldUseSandbox() });
       piInitialized=true;
     }catch(e){}
   }
@@ -549,7 +578,7 @@ async function authenticatePiUser(interactive=false){
   initPiSdk();
   if(!window.Pi || typeof window.Pi.authenticate !== 'function'){
     if(interactive){
-      alert('بيئة Pi SDK غير نشطة في هذا المتصفح؛ يمكنك اللعب مباشرة أو فتح الرابط من Pi Browser.');
+      showToast('افتح الرابط داخل Pi Browser لربط حساب Pi تلقائياً.');
     }
     updatePiStatusUI();
     return null;
@@ -558,9 +587,15 @@ async function authenticatePiUser(interactive=false){
     const auth=await window.Pi.authenticate(['username'],onIncompletePaymentFound);
     piUser=auth && auth.user ? auth.user : null;
     updatePiStatusUI();
+    if(piUser && piUser.username && interactive){
+      showToast('تم ربط الحساب @'+piUser.username+' بنجاح');
+    }
     return piUser;
   }catch(e){
     updatePiStatusUI();
+    if(interactive){
+      showToast('لم يكتمل ربط حساب Pi؛ يمكنك المتابعة في وضع الضيف.');
+    }
     return null;
   }
 }
@@ -679,9 +714,8 @@ function burst(color='#28dc7c'){
   f();
 }
 
-function updateDots(i){document.querySelectorAll('.stage-dot').forEach((d,n)=>{d.classList.toggle('done',n<i);d.classList.toggle('active',n===i)})}
 function startTimer(){clearInterval(timerId);timeLeft=currentQuestions[currentIndex].time;document.getElementById('timer').textContent=timeLeft+'s';timerId=setInterval(()=>{timeLeft--;document.getElementById('timer').textContent=timeLeft+'s';if(timeLeft<=0){clearInterval(timerId);autoWrong()}},1000)}
-function autoWrong(){let b=document.querySelector('.option-btn:not(:disabled)');if(b)handleAnswer(-1,b)}
+function autoWrong(){handleAnswer(-1,null)}
 
 function render(){
   let q=currentQuestions[currentIndex],wrap=document.getElementById('question-animated-wrap');
@@ -713,13 +747,22 @@ function handleAnswer(i,btn){
   if(locked)return;locked=true;clearInterval(timerId);
   let q=currentQuestions[currentIndex],buttons=document.querySelectorAll('.option-btn');
   buttons.forEach(b=>b.disabled=true);
-  let ok=i===q.answer;
-  if(ok){btn.classList.add('correct');correct++;score+=q.pts;playCorrect();burst('#28dc7c')}
-  else{if(i>=0)btn.classList.add('wrong');buttons[q.answer].classList.add('correct');playWrong();burst('#ff5472')}
+  let ok=i>=0 && i===q.answer;
+  if(ok){
+    if(btn)btn.classList.add('correct');
+    correct++;score+=q.pts;playCorrect();burst('#28dc7c');
+  }else{
+    if(i>=0 && btn)btn.classList.add('wrong');
+    if(buttons[q.answer])buttons[q.answer].classList.add('correct');
+    playWrong();burst('#ff5472');
+  }
   document.getElementById('meter-value').textContent=score;
   document.getElementById('progress-fill').style.width=((currentIndex+1)/currentQuestions.length*100)+'%';
-  let note=document.getElementById('quick-note');note.textContent=q.note||'';note.classList.remove('hidden');
-  setTimeout(()=>{let w=document.getElementById('question-animated-wrap');w.className='question-stage-exit';setTimeout(()=>{currentIndex++;currentIndex<currentQuestions.length?render():showResult()},330)},900);
+  let note=document.getElementById('quick-note');
+  let prefix=i<0?'انتهى الوقت — ':'';
+  note.textContent=prefix+(q.note||'');
+  note.classList.remove('hidden');
+  setTimeout(()=>{let w=document.getElementById('question-animated-wrap');w.className='question-stage-exit';setTimeout(()=>{currentIndex++;currentIndex<currentQuestions.length?render():showResult()},330)},950);
 }
 
 function gradeLabelFor(p){
@@ -787,7 +830,7 @@ surveyStars.forEach(s=>s.onclick=()=>{
 });
 
 function confirmAppRating(){
-  if(!selectedRating){alert('اختر عدد النجوم لتقييم البرنامج أولاً');return}
+  if(!selectedRating){showToast('اختر عدد النجوم لتقييم البرنامج أولاً');return}
   const ratings=JSON.parse(localStorage.getItem('piquiz_ratings')||'[]');
   ratings.push({stars:selectedRating,verdict:document.getElementById('poll-verdict').value,date:new Date().toISOString()});
   localStorage.setItem('piquiz_ratings',JSON.stringify(ratings));
