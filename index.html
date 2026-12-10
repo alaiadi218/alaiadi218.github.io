@@ -188,6 +188,7 @@ body{
 @keyframes shake{20%{transform:translateX(8px)}40%{transform:translateX(-8px)}60%{transform:translateX(6px)}80%{transform:translateX(-6px)}}
 
 .result-screen{text-align:center;padding:6px 2px}
+.result-title{font-size:1.35rem;font-weight:800;color:var(--text);margin-bottom:8px}
 .step-badge{
   display:inline-block;padding:4px 8px;border:none;border-radius:0;font-size:.84rem;font-weight:800;
   color:var(--gold2);background:transparent;margin-bottom:12px
@@ -274,6 +275,7 @@ body{
 .footer-links-row a:hover{text-decoration:underline}
 
 body:not(.night-mode){background:radial-gradient(circle at 18% 8%,rgba(255,216,110,.32) 0,transparent 36%),linear-gradient(155deg,#f8f5ff 0%,#efe9fc 55%,#f7f2e4 100%);color:#1b122b}
+body:not(.night-mode) .result-title{color:#1b122b}
 body:not(.night-mode) .app-container{background:linear-gradient(155deg,rgba(255,255,255,.94),rgba(246,242,255,.92));border-color:rgba(198,152,28,.35);box-shadow:0 22px 60px rgba(68,42,120,.14)}
 body:not(.night-mode) .brand-pi{background-image:linear-gradient(135deg,#9a6300 0%,#d49b00 100%)}
 body:not(.night-mode) .brand-quiz,.hero-title-quiz{color:#2d2144}
@@ -385,9 +387,9 @@ body:not(.night-mode) .ui-toast{background:#ffffff;color:#1b122b;border-color:#b
 
     <div id="step-farewell" class="step-card hidden">
       <div class="step-badge">4 / 4 — شكر وتوديع وتقدير</div>
-      <h2 class="result-title">ألف شكر لك يا بطل!</h2>
+      <h2 class="result-title">تقدير لمشاركتك في التحدي</h2>
       <div class="farewell-message" id="farewell-box">
-        🌟 نشكرك من القلب على فتحك لهذا الرابط وخوضك هذه اللعبة بكل حماس. حضورك ومشاركتك الطيبة معنا في هذا التطبيق محل تقدير كبير، ونتمنى لك دوام التوفيق والنجاح!
+        نشكرك على تجربة Pi Quiz واستكشاف مراحل الأمان الرقمي ومنظومة Pi. نتمنى لك تجربة موفقة ومستمرة!
       </div>
       <button class="primary-btn" onclick="startQuiz()">لعب جولة جديدة</button>
     </div>
@@ -464,63 +466,63 @@ const questionBank = {
   ],
   tier4: [
     { q: "ما الحد الأقصى المعلن لإجمالي معروض عملة Pi في التصميم الاقتصادي للشبكة؟", options: ["100 مليار عملة", "21 مليون عملة", "10 مليارات عملة", "500 مليار عملة"], answer: 0, note: "الحد الأقصى المعلن لمعروض Pi هو 100 مليار عملة." },
-    { q: "ما المخاطرة الرئيسية لهجمات تزوير النطاقات (Domain Spoofing) في محافظ الويب؟", options: ["خداع المستخدم للتفاعل مع موقع أو واجهة شبيهة غير أصلية وتسريب بياناته", "إتلاف البطارية بسبب ارتفاع جهد الشحن", "مسح ملفات النظام من القرص الصلب", "إبطاء سرعة كابل الشبكة المحلي"], answer: 0, note: "تزييف النطاقات يستهدف خداع المستخدم بمواقع مزيفة." },
-    { q: "ما العامل الحاسم لنجاح Pi كمُعاملات أو خدمة ضمن العملات الرقمية؟", options: ["تطبيقات وتجارة حقيقية قابلة للاستخدام اليومي بسلاسة وأمان", "الاعتماد على عدد الحسابات دون منتجات أو استخدام", "رفع الأسعار نظرياً دون سيولة فعلية", "الدعاية المؤقتة دون بنية تشغيلية"], answer: 0, note: "الاستخدام العملي والتطبيقات الفعالة حاسمان لأي شبكة." },
-    { q: "لماذا تُعد إدارة المفاتيح الخاصة أخطر نقطة في الأنظمة اللامركزية؟", options: ["لأن فقدان المفتاح أو تسريبه قد يؤدي لفقدان دائم للأصول دون مرجع استعادة مركزي", "لأنها تستهلك رصيد الرسائل النصية", "لأنها تمنع تثبيت التحديثات الأمنية", "لأنها تغيّر إعدادات اللغة تلقائياً"], answer: 0, note: "في الأنظمة غير الحاضنة لا يوجد وسيط مركزي يستعيد المفتاح المفقود." },
-    { q: "كيف تعمل آلية التحقق الجماعي (KYC) على توسيع نطاق التحقق؟", options: ["بدمج الفحص الآلي والذكاء الاصطناعي مع مدققين بشريين موثقين", "عبر مراجعة يدوية يقوم بها شخص واحد فقط", "بربط الحساب بألعاب خارجية دون تحقق", "بإلغاء مطابقة البيانات والهوية"], answer: 0, note: "الجمع بين الأتمتة والمدققين الموثقين يرفع سرعة المعالجة." },
-    { q: "ما المقصود بدالة التجزئة (Hashing) في أمن المعلومات والبلوكتشين؟", options: ["تحويل أي بيانات إلى بصمة رقمية ثابتة الطول يصعب عكسها", "إرسال نسخة احتياطية إلى البريد الإلكتروني", "تغيير لون الخط داخل المستندات", "حفظ كلمات المرور كنص صريح"], answer: 0, note: "تنتج دالة التجزئة بصمة رقمية مميزة للبيانات." }
+    { q: "ما المخاطرة الرئيسية لهجمات تزوير النطاقات (Domain Spoofing) في محافظ الويب؟", options: ["خداع المستخدم للتفاعل مع موقع شبيه غير أصلي وتسريب بياناته", "إتلاف البطارية بسبب ارتفاع جهد الشحن", "مسح ملفات النظام من القرص الصلب", "إبطاء سرعة كابل الشبكة المحلي"], answer: 0, note: "تزييف النطاقات يستهدف خداع المستخدم بمواقع مزيفة." },
+    { q: "ما العامل الحاسم لنجاح Pi كمنظومة خدمات وتطبيقات رقمية؟", options: ["تطبيقات وتجارة حقيقية قابلة للاستخدام اليومي بأمان", "الاعتماد على عدد الحسابات دون منتجات أو استخدام", "رفع الأسعار نظرياً دون سيولة فعلية", "الدعاية المؤقتة دون بنية تشغيلية"], answer: 0, note: "الاستخدام العملي والتطبيقات الفعالة حاسمان لأي شبكة." },
+    { q: "لماذا تُعد إدارة المفاتيح الخاصة أخطر نقطة في الأنظمة اللامركزية؟", options: ["لأن فقدان المفتاح أو تسريبه قد يسبب فقداناً دائماً للأصول", "لأنها تستهلك رصيد الرسائل النصية", "لأنها تمنع تثبيت التحديثات الأمنية", "لأنها تغيّر إعدادات اللغة تلقائياً"], answer: 0, note: "في الأنظمة غير الحاضنة لا يوجد وسيط مركزي يستعيد المفتاح المفقود." },
+    { q: "كيف تعمل آلية التحقق الجماعي (KYC) على توسيع نطاق التحقق؟", options: ["بدمج الفحص الآلي مع مدققين بشريين موثقين", "عبر مراجعة يدوية يقوم بها شخص واحد فقط", "بربط الحساب بألعاب خارجية دون تحقق", "بإلغاء مطابقة البيانات والهوية"], answer: 0, note: "الجمع بين الأتمتة والمدققين الموثقين يرفع سرعة المعالجة." },
+    { q: "ما المقصود بدالة التجزئة (Hashing) في أمن المعلومات والبلوكتشين؟", options: ["تحويل البيانات إلى بصمة رقمية ثابتة الطول يصعب عكسها", "إرسال نسخة احتياطية إلى البريد الإلكتروني", "تغيير لون الخط داخل المستندات", "حفظ كلمات المرور كنص صريح"], answer: 0, note: "تنتج دالة التجزئة بصمة رقمية مميزة للبيانات." }
   ],
   tier5: [
     {
-      q: "في أنظمة الإجماع المعتمدة على الاتفاقية الفيدرالية البيزنطية (FBA)، ما الذي يمنع انقسام الشبكة إلى جزر متعارضة؟",
+      q: "في أنظمة الإجماع المعتمدة على (FBA)، ما الذي يمنع انقسام الشبكة إلى جزر متعارضة؟",
       options: [
-        "اختيار عقدة واحدة عشوائياً كل دقيقة لاعتماد الكتل دون تحقق متبادل بين بقية العُقد",
-        "تداخل وتقاطع مجموعات الثقة (Quorum Slices) بين العُقد بحيث تبقى القرارات متقاربة وموحدة",
-        "إلزام جميع العُقد بالاعتماد على عقدة مركزية وحيدة تملك حق النقض على كل معاملة",
-        "تأجيل حسم المعاملات حتى نهاية كل دورة تعدين شهرية كاملة"
+        "اختيار عقدة عشوائية كل دقيقة دون تحقق متبادل",
+        "تداخل وتقاطع مجموعات الثقة (Quorum Slices) بين العُقد",
+        "الاعتماد على عقدة مركزية وحيدة تملك حق النقض",
+        "تأجيل حسم المعاملات حتى نهاية دورة شهرية كاملة"
       ],
       answer: 1,
       note: "تداخل مجموعات الثقة يحافظ على تماسك الإجماع ويمنع الانقسام الحاد."
     },
     {
-      q: "ما الفارق الأدق بين وجود (تسعير غير رسمي أو محدود) وبين (السيولة العميقة والمنفعة المستدامة)؟",
+      q: "ما الفارق الأدق بين تسعير محدود أو غير رسمي وبين السيولة والمنفعة المستدامة؟",
       options: [
-        "لا يوجد أي فرق عملي؛ فكل رقم يظهر في أي مكان يعادل سيولة قابلة للصرف الفوري بأي حجم",
-        "المنفعة تعني التعدين اليومي فقط بينما السيولة تعني تجميد الأصول لسنوات طويلة",
-        "السيولة والمنفعة تعنيان قدرة فعلية على التنفيذ والقبول في الخدمات والأسواق دون قيود شكلية، بينما التسعير غير الرسمي لا يضمن سيولة حقيقية",
-        "الفرق يقتصر على سرعة استجابة المتصفح أثناء فتح الصفحة"
+        "لا يوجد فرق؛ فكل رقم يظهر يعادل سيولة فورية بأي حجم",
+        "المنفعة تعني التعدين فقط والسيولة تعني تجميد الأصول",
+        "السيولة والمنفعة تعنيان قدرة فعلية على الاستخدام والتنفيذ الفعلي",
+        "الفرق يقتصر على سرعة استجابة المتصفح"
       ],
       answer: 2,
       note: "القيمة الاقتصادية المستدامة ترتبط بالسيولة الحقيقية والمنفعة الفعلية."
     },
     {
-      q: "في هجمات (التوقيع الضار أو الصلاحيات الخادعة) على تطبيقات الويب اللامركزية، أين تكمن الخطورة الأكثر دقة؟",
+      q: "في هجمات التوقيع الضار أو الصلاحيات الخادعة، أين تكمن الخطورة الأكثر دقة؟",
       options: [
-        "في استهلاك مساحة تخزين إضافية من ذاكرة الهاتف أثناء عرض الصفحة",
-        "في إخفاء نية المعاملة أو الصلاحية داخل طلب يبدو مألوفاً للمستخدم فيمنح صلاحية تتجاوز غرضه الظاهري",
-        "في تغير السطوع أو النمط اللوني للواجهة أثناء التنقل بين الشاشات",
-        "في تأخر تحميل الخط العربي عند ضعف الاتصال بالشبكة"
+        "في استهلاك مساحة تخزين إضافية من ذاكرة الهاتف",
+        "في إخفاء صلاحية تتجاوز الغرض الظاهري داخل طلب يبدو مألوفاً",
+        "في تغير السطوع أو النمط اللوني للواجهة أثناء التنقل",
+        "في تأخر تحميل الخط العربي عند ضعف الشبكة"
       ],
       answer: 1,
       note: "تظليل الصلاحيات وطلبات التوقيع من أخطر ثغرات التفاعل في تطبيقات الويب اللامركزية."
     },
     {
-      q: "عند استشراف مستقبل Pi Network ضمن منظومة العملات الرقمية حتى عام 2030، أي مسار يوازن بين الواقعية والطموح؟",
+      q: "عند استشراف مستقبل Pi Network حتى عام 2030، أي مسار يوازن بين الواقعية والطموح؟",
       options: [
-        "الاعتماد على حجم المجتمع وحده دون بناء منتجات أو خدمات عملية مستمرة",
-        "إغلاق النظام البيئي أمام المطورين والتطبيقات والاكتفاء بالانتظار",
-        "تجاهل مخاطر الأمن السيبراني والاحتيال والتركيز على الوعود فقط",
-        "تحويل القاعدة المجتمعية إلى تطبيقات فعالة، وتطوير البنية والأمان، والتكيف مع الأطر التنظيمية والأسواق"
+        "الاعتماد على حجم المجتمع وحده دون منتجات عملية",
+        "إغلاق النظام البيئي أمام المطورين والتطبيقات",
+        "تجاهل مخاطر الأمن السيبراني والتركيز على الوعود فقط",
+        "بناء تطبيقات فعالة، تعزيز الأمان، والتكيف مع الأسواق والأطر التنظيمية"
       ],
       answer: 3,
       note: "النجاح المستدام يتطلب منفعة عملية، أماناً متيناً، وتوافقاً واقعياً مع السوق."
     },
     {
-      q: "في نماذج الإصدار المرتبطة بسقف معروض محدد، لماذا يُعد ضبط وتيرة الإصدار مهماً لاقتصاديات الشبكة؟",
+      q: "في نماذج الإصدار ذات السقف المحدد، لماذا يُعد ضبط وتيرة الإصدار مهماً؟",
       options: [
-        "لزيادة عدد العملات بلا حدود كلما انخفض عدد المستخدمين النشطين",
-        "للموازنة بين تحفيز المشاركين وتجنب استنزاف المعروض مبكراً أو حدوث تضخم مفرط في الإمداد",
-        "لجعل قيمة العملة ثابتة رياضياً دون أي تأثير للعرض والطلب والمنفعة",
+        "لزيادة عدد العملات بلا حدود عند انخفاض النشاط",
+        "للموازنة بين تحفيز المشاركين وتجنب استنزاف المعروض مبكراً",
+        "لجعل قيمة العملة ثابتة رياضياً دون عرض وطلب",
         "لتعطيل المحافظ غير النشطة وسحب أرصدتها تلقائياً"
       ],
       answer: 1,
@@ -536,9 +538,16 @@ const stages=[
   {key:'expert',name:'خبير',count:10,time:12,pts:5}
 ];
 
-let currentQuestions=[],currentIndex=0,score=0,correct=0,selectedRating=0,locked=false,timerId=null,timeLeft=0;
+let currentQuestions=[],currentIndex=0,score=0,correct=0,selectedRating=0,locked=false,timerId=null,quizTimeoutId=null,timeLeft=0;
 let piInitialized=false,piUser=null,toastTimer=null;
 let soundEnabled=safeGetItem('piquiz_sound','on')!=='off',audioCtx=null;
+
+function clearQuizTimers(){
+  clearInterval(timerId);
+  clearTimeout(quizTimeoutId);
+  timerId=null;
+  quizTimeoutId=null;
+}
 
 function showToast(msg){
   const el=document.getElementById('ui-toast');
@@ -781,7 +790,7 @@ function render(){
 }
 
 function startQuiz(){
-  clearInterval(timerId);
+  clearQuizTimers();
   playClick();
   initPiSdk();
   let built=buildQuiz();if(!built || !built.length)return;
@@ -822,7 +831,14 @@ function handleAnswer(i,btn){
   let prefix=isTimeout?'انتهى الوقت — ':'';
   note.textContent=prefix+(q.note||'');
   note.classList.remove('hidden');
-  setTimeout(()=>{let w=document.getElementById('question-animated-wrap');w.className='question-stage-exit';setTimeout(()=>{currentIndex++;currentIndex<currentQuestions.length?render():showResult()},330)},950);
+  quizTimeoutId=setTimeout(()=>{
+    let w=document.getElementById('question-animated-wrap');
+    if(w)w.className='question-stage-exit';
+    quizTimeoutId=setTimeout(()=>{
+      currentIndex++;
+      currentIndex<currentQuestions.length?render():showResult();
+    },330);
+  },950);
 }
 
 function gradeLabelFor(p){
@@ -835,14 +851,14 @@ function gradeLabelFor(p){
 function starsFor(p){return p>=90?5:p>=75?4:p>=60?3:p>=40?2:1}
 
 function farewellMessageFor(pct){
-  let playerTag = piUser && piUser.username ? ` يا @${piUser.username}` : ' يا بطل';
-  let praise = pct >= 85
-    ? `أداء مبهر ودقة رائعة (${pct}%) تعكس تركيزاً عالياً وثقافة قوية!`
+  let playerTag = piUser && piUser.username ? ` يا @${piUser.username}` : '';
+  let summary = pct >= 85
+    ? `أداء مرتفع (${pct}%) يعكس فهماً قوياً لمفاهيم الأمان والمنظومة.`
     : pct >= 50
-    ? `مشاركة طيبة وجهد واضح (${pct}%) يستحق الإشادة والتشجيع لمواصلة التطور.`
-    : `نشيد بحماسك وجرأتك على خوض التحدي حتى النهاية؛ كل جولة تمنحك خبرة أكبر.`;
+    ? `نتيجة جيدة (${pct}%) توضح إلماماً واضحاً بالمراحل الأساسية.`
+    : `إتمام كامل للتحدي (${pct}%) يمنحك فرصة مراجعة الملاحظات وتحسين النتيجة.`;
 
-  return `🌟 <b>أهلاً بك دائماً وألف شكر لك${playerTag}!</b> نشكرك من القلب على فتحك لهذا الرابط وخوضك هذه اللعبة بكل حماس. ${praise} حضورك ومشاركتك الطيبة معنا في هذا التطبيق محل تقدير كبير، ونتمنى لك دوام التوفيق والنجاح!`;
+  return `شكراً لمشاركتك${playerTag} في تجربة Pi Quiz. ${summary} يمكنك بدء جولة جديدة في أي وقت لاختبار تقدمك.`;
 }
 
 function goToStep(stepNum){
@@ -854,7 +870,7 @@ function goToStep(stepNum){
 }
 
 function showResult(){
-  clearInterval(timerId);
+  clearQuizTimers();
   document.getElementById('quiz-screen').classList.add('hidden');
   document.getElementById('result-screen').classList.remove('hidden');
   goToStep(1);
@@ -869,7 +885,7 @@ function showResult(){
   document.getElementById('final-score').textContent=pct+'%';
   document.getElementById('answer-grade').textContent=grade;
   document.getElementById('result-sub').textContent=`أجبت بشكل صحيح عن ${correct} من ${currentQuestions.length} سؤالاً — التقدير: ${grade}.`;
-  document.getElementById('farewell-box').innerHTML=farewellMessageFor(pct);
+  document.getElementById('farewell-box').textContent=farewellMessageFor(pct);
 
   document.getElementById('correct-stat').textContent=correct+' / '+currentQuestions.length;
   document.getElementById('points-stat').textContent=String(score);
@@ -878,7 +894,7 @@ function showResult(){
 
   document.querySelectorAll('#performance-stars .star').forEach((s,i)=>{
     s.classList.remove('active');
-    setTimeout(()=>{if(i<st)s.classList.add('active')},i*160+120);
+    quizTimeoutId=setTimeout(()=>{if(i<st)s.classList.add('active')},i*160+120);
   });
 }
 
@@ -897,10 +913,17 @@ function confirmAppRating(){
   ratings.push({stars:selectedRating,verdict:document.getElementById('poll-verdict').value,date:new Date().toISOString()});
   safeSetItem('piquiz_ratings',JSON.stringify(ratings));
   document.getElementById('app-stars-stat').textContent=selectedRating+' / 5';
+  showToast('تم اعتماد تقييمك ('+selectedRating+' / 5)');
   burst('#ffd86e');
   playCorrect();
   goToStep(3);
 }
+
+document.addEventListener('pointerdown',()=>{
+  if(soundEnabled && audioCtx && audioCtx.state==='suspended'){
+    audioCtx.resume().catch(()=>{});
+  }
+},{passive:true});
 
 safeSetItem('piquiz_theme','night');
 initPiSdk();
