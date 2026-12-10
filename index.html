@@ -113,7 +113,7 @@ body{
 .secondary-btn:hover{background:rgba(255,216,110,.12)}
 .hidden{display:none!important}
 .quiz-wrap{padding-top:5px}
-.progress-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.progress-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
 .progress-bar-bg{
   height:12px;flex:1;border-radius:20px;
   background:rgba(40,220,124,.14);
@@ -126,7 +126,13 @@ body{
   box-shadow:0 0 14px rgba(40,220,124,.55);
   transition:width .4s ease
 }
-.meter-num{font-family:'Inter',sans-serif;font-weight:800;font-size:1rem;min-width:38px;text-align:center;color:var(--green2)}
+.meter-box{
+  display:flex;align-items:center;gap:4px;
+  padding:4px 9px;border-radius:12px;
+  background:rgba(40,220,124,.12);border:1px solid rgba(40,220,124,.28)
+}
+.meter-label{font-size:.75rem;font-weight:700;color:var(--muted)}
+.meter-num{font-family:'Inter',sans-serif;font-weight:800;font-size:.98rem;min-width:24px;text-align:center;color:var(--green2)}
 .meta-row{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:.86rem;margin-bottom:18px}
 .stage-label-chip{color:var(--gold2);font-weight:800}
 .stage-dots{display:flex;gap:6px;direction:ltr}
@@ -156,7 +162,6 @@ body{
 @keyframes exit{to{opacity:0;transform:translateX(24px) scale(.98)}}
 @keyframes shake{20%{transform:translateX(8px)}40%{transform:translateX(-8px)}60%{transform:translateX(6px)}80%{transform:translateX(-6px)}}
 
-/* شاشات ما بعد الجولة (كل قائمة مستقلة وتظهر لوحدها) */
 .result-screen{text-align:center;padding:6px 2px}
 .step-badge{
   display:inline-block;padding:5px 14px;border-radius:999px;font-size:.82rem;font-weight:800;
@@ -241,9 +246,10 @@ body:not(.night-mode) .plain-icon-btn{color:#6d35d8}
 body:not(.night-mode) .plain-icon-btn:hover{color:#b87f00;background:rgba(212,163,34,.14)}
 body:not(.night-mode) .pi-circle-badge{background:radial-gradient(circle at 35% 25%,#ffffff,#ece3ff 72%);border-color:rgba(109,53,216,.16);box-shadow:0 0 0 5px rgba(212,163,34,.22),0 14px 32px rgba(109,53,216,.16)}
 body:not(.night-mode) .pi-symbol-glyph{color:#b87b00;text-shadow:0 2px 12px rgba(212,163,34,.28)}
-body:not(.night-mode) .hero-subtitle,body:not(.night-mode) .meta-row,body:not(.night-mode) .timer,body:not(.night-mode) .quick-note,body:not(.night-mode) .result-sub,body:not(.night-mode) .stat span{color:#574b6e}
+body:not(.night-mode) .hero-subtitle,body:not(.night-mode) .meta-row,body:not(.night-mode) .timer,body:not(.night-mode) .quick-note,body:not(.night-mode) .result-sub,body:not(.night-mode) .stat span,body:not(.night-mode) .meter-label{color:#574b6e}
 body:not(.night-mode) .stage-label-chip,body:not(.night-mode) .stat b,body:not(.night-mode) .step-badge{color:#b47600}
 body:not(.night-mode) .progress-bar-bg{background:rgba(22,163,87,.14);border-color:rgba(22,163,87,.28)}
+body:not(.night-mode) .meter-box{background:rgba(22,163,87,.11);border-color:rgba(22,163,87,.28)}
 body:not(.night-mode) .meter-num{color:#128c49}
 body:not(.night-mode) .stage-dot{background:rgba(27,18,43,.16)}
 body:not(.night-mode) .timer,body:not(.night-mode) .quick-note,body:not(.night-mode) .stat,body:not(.night-mode) .step-card{background:rgba(109,53,216,.045);border-color:rgba(109,53,216,.14)}
@@ -275,7 +281,10 @@ body:not(.night-mode) .farewell-message{background:linear-gradient(135deg,rgba(3
   <div id="quiz-screen" class="hidden quiz-wrap">
     <div class="progress-head">
       <div class="progress-bar-bg"><div class="progress-bar-fill" id="progress-fill"></div></div>
-      <div class="meter-num" id="meter-value">0</div>
+      <div class="meter-box" title="نقاطك الحالية">
+        <span class="meter-label">نقاط</span>
+        <span class="meter-num" id="meter-value">0</span>
+      </div>
     </div>
     <div class="meta-row">
       <span id="question-counter">1 / 40</span>
@@ -295,7 +304,6 @@ body:not(.night-mode) .farewell-message{background:linear-gradient(135deg,rgba(3
   </div>
 
   <div id="result-screen" class="hidden result-screen">
-    <!-- 1: تقويم إجاباتك (النسبة + ممتاز / جيد / مقبول / ضعيف + نجوم الإجابات) -->
     <div id="step-answer-eval" class="step-card">
       <div class="step-badge">1 / 4 — تقويم إجاباتك</div>
       <div class="result-orb"><div class="result-score" id="final-score">0%</div></div>
@@ -307,7 +315,6 @@ body:not(.night-mode) .farewell-message{background:linear-gradient(135deg,rgba(3
       <button class="primary-btn" onclick="goToStep(2)">التالي: تقييم البرنامج بالنجوم</button>
     </div>
 
-    <!-- 2: تقييم البرنامج بالنجوم -->
     <div id="step-app-rating" class="step-card hidden">
       <div class="step-badge">2 / 4 — تقييم البرنامج بالنجوم</div>
       <h2 class="result-title">كيف تقيّم برنامج Pi Quiz؟</h2>
@@ -325,7 +332,6 @@ body:not(.night-mode) .farewell-message{background:linear-gradient(135deg,rgba(3
       <button class="secondary-btn" onclick="goToStep(1)">رجوع إلى تقويم الإجابات</button>
     </div>
 
-    <!-- 3: القائمة النهائية للتقويم -->
     <div id="step-final-summary" class="step-card hidden">
       <div class="step-badge">3 / 4 — القائمة النهائية للتقويم</div>
       <h2 class="result-title">ملخص التقويم النهائي</h2>
@@ -340,12 +346,11 @@ body:not(.night-mode) .farewell-message{background:linear-gradient(135deg,rgba(3
       <button class="secondary-btn" onclick="startQuiz()">بدء جولة جديدة</button>
     </div>
 
-    <!-- 4: رسالة الشكر والتوديع والمدح -->
     <div id="step-farewell" class="step-card hidden">
       <div class="step-badge">4 / 4 — شكر وتوديع وتقدير</div>
       <h2 class="result-title">ألف شكر لك يا بطل!</h2>
       <div class="farewell-message" id="farewell-box">
-        🌟 نشكرك من القلب على فتحك لهذا الرابط وخوضك هذه اللعبة بكل حماس وذكاء. حضورك ومشاركتك الطيبة معنا في هذا التطبيق محل تقدير كبير، ونتمنى لك دوام التوفيق والنجاح!
+        🌟 نشكرك من القلب على فتحك لهذا الرابط وخوضك هذه اللعبة بكل حماس. حضورك ومشاركتك الطيبة معنا في هذا التطبيق محل تقدير كبير، ونتمنى لك دوام التوفيق والنجاح!
       </div>
       <button class="primary-btn" onclick="startQuiz()">لعب جولة جديدة</button>
       <button class="secondary-btn" onclick="goToStep(3)">العودة للقائمة النهائية للتقويم</button>
@@ -621,6 +626,16 @@ function gradeLabelFor(p){
 
 function starsFor(p){return p>=90?5:p>=75?4:p>=60?3:p>=40?2:1}
 
+function farewellMessageFor(pct){
+  let praise = pct >= 85
+    ? `أداء مبهر ودقة رائعة (${pct}%) تعكس تركيزاً عالياً وثقافة قوية!`
+    : pct >= 50
+    ? `مشاركة طيبة وجهد واضح (${pct}%) يستحق الإشادة والتشجيع لمواصلة التطور.`
+    : `نشيد بحماسك وجرأتك على خوض التحدي حتى النهاية؛ كل جولة تمنحك خبرة أكبر.`;
+
+  return `🌟 <b>أهلاً بك دائماً وألف شكر لك!</b> نشكرك من القلب على فتحك لهذا الرابط وخوضك هذه اللعبة بكل حماس. ${praise} حضورك ومشاركتك الطيبة معنا في هذا التطبيق محل تقدير كبير، ونتمنى لك دوام التوفيق والنجاح!`;
+}
+
 function goToStep(stepNum){
   playClick();
   document.getElementById('step-answer-eval').classList.toggle('hidden',stepNum!==1);
@@ -644,6 +659,7 @@ function showResult(){
   document.getElementById('final-score').textContent=pct+'%';
   document.getElementById('answer-grade').textContent=grade;
   document.getElementById('result-sub').textContent=`أجبت بشكل صحيح عن ${correct} من ${currentQuestions.length} سؤالاً — التقدير: ${grade}.`;
+  document.getElementById('farewell-box').innerHTML=farewellMessageFor(pct);
 
   document.getElementById('correct-stat').textContent=correct+' / '+currentQuestions.length;
   document.getElementById('grade-stat').textContent=grade;
@@ -665,9 +681,9 @@ surveyStars.forEach(s=>s.onclick=()=>{
 
 function confirmAppRating(){
   if(!selectedRating){alert('اختر عدد النجوم لتقييم البرنامج أولاً');return}
-  let a=JSON.parse(localStorage.getItem('piquiz_ratings')||'[]');
-  a.push({stars:selectedRating,verdict:document.getElementById('poll-verdict').value,date:new Date().toISOString()});
-  localStorage.setItem('piquiz_ratings',JSON.stringify(a));
+  const ratings=JSON.parse(localStorage.getItem('piquiz_ratings')||'[]');
+  ratings.push({stars:selectedRating,verdict:document.getElementById('poll-verdict').value,date:new Date().toISOString()});
+  localStorage.setItem('piquiz_ratings',JSON.stringify(ratings));
   document.getElementById('app-stars-stat').textContent=selectedRating+' / 5';
   burst('#ffd86e');
   playCorrect();
