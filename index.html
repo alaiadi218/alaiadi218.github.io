@@ -85,7 +85,6 @@
       unicode-bidi: isolate;
     }
 
-    /* أيقونات نقية بدون دوائر أو حدود */
     .top-icon-bar {
       display: flex;
       justify-content: space-between;
@@ -161,7 +160,6 @@
       margin-bottom: 24px;
     }
 
-    /* المؤشر الأخضر ورقم 0 إلى 100 بدون دائرة أو صندوق */
     .meter-header {
       display: flex;
       align-items: center;
@@ -231,19 +229,38 @@
       transform: scale(1.25);
     }
 
-    /* حركة انتقال جذابة وسلسة بين الأسئلة */
-    .question-stage-anim {
-      animation: questionSlideIn 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    /* تبديل جمالي مستمر بدون اختفاء مفاجئ */
+    .question-viewport {
+      overflow: hidden;
     }
 
-    @keyframes questionSlideIn {
-      from {
-        opacity: 0;
-        transform: translateX(-18px) translateY(6px);
+    .question-stage-enter {
+      animation: questionGlideIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .question-stage-exit {
+      animation: questionGlideOut 0.36s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+
+    @keyframes questionGlideIn {
+      0% {
+        opacity: 0.15;
+        transform: translateX(-28px) scale(0.985);
       }
-      to {
+      100% {
         opacity: 1;
-        transform: translateX(0) translateY(0);
+        transform: translateX(0) scale(1);
+      }
+    }
+
+    @keyframes questionGlideOut {
+      0% {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+      }
+      100% {
+        opacity: 0.08;
+        transform: translateX(28px) scale(0.985);
       }
     }
 
@@ -433,7 +450,6 @@
 <body>
 
 <div class="app-container" id="main-card">
-  <!-- أيقونات فقط بدون أي دوائر أو نصوص -->
   <div class="top-icon-bar">
     <button type="button" class="plain-icon-btn" id="theme-toggle-btn" onclick="toggleTheme()" aria-label="Theme">
       <span id="theme-svg-slot"></span>
@@ -443,7 +459,6 @@
     </button>
   </div>
 
-  <!-- شاشة البداية -->
   <div id="start-screen" class="hero-section">
     <div class="pi-circle-badge">
       <span class="pi-symbol-glyph">π</span>
@@ -459,7 +474,6 @@
     <button type="button" class="primary-btn" onclick="startQuiz()">ابدأ التحدي الآن</button>
   </div>
 
-  <!-- شاشة الأسئلة -->
   <div id="quiz-screen" class="hidden">
     <div class="meter-header">
       <div class="progress-bar-bg">
@@ -480,14 +494,15 @@
       </div>
     </div>
 
-    <div id="question-animated-wrap" class="question-stage-anim">
-      <div class="question-text" id="question-text"></div>
-      <div class="options-list" id="options-list"></div>
-      <div class="quick-note hidden" id="quick-note"></div>
+    <div class="question-viewport">
+      <div id="question-animated-wrap" class="question-stage-enter">
+        <div class="question-text" id="question-text"></div>
+        <div class="options-list" id="options-list"></div>
+        <div class="quick-note hidden" id="quick-note"></div>
+      </div>
     </div>
   </div>
 
-  <!-- شاشة التقييم في نهاية الأسئلة بالكامل -->
   <div id="survey-screen" class="hidden survey-box">
     <div class="survey-title">
       <span id="final-score" class="bdi-inline">0 / 100</span>
@@ -624,35 +639,150 @@
     }
   }
 
-  async function playTonePattern(notes, waveType, noteDur, gapDur, peakGain) {
+  // توليد ضجيج مرشّح لمحاكاة التصفيق أو ألعاب نارية خفيفة أو همهمة جمهور
+  function createFilteredNoiseBuffer(ctx, durationSec, density = 1) {
+    const sampleRate = ctx.sampleRate;
+    const length = Math.max(1, Math.floor(sampleRate * durationSec));
+    const buffer = ctx.createBuffer(1, length, sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < length; i++) {
+      data[i] = Math.random() < density ? (Math.random() * 2 - 1) : 0;
+    }
+    return buffer;
+  }
+
+  // صوت إجابة صحيحة: نغمة صاعدة + تصفيق جمهور + ألعاب نارية ناعمة
+  async function playCorrectTone() {
     const ctx = await ensureAudioReady();
     if (!ctx) return;
     const now = ctx.currentTime + 0.01;
+
+    // 1) نغمة صاعدة احتفالية
+    const notes = [523.25, 659.25, 783.99, 1046.5];
     notes.forEach((freq, i) => {
-      const start = now + i * (noteDur + gapDur);
-      const end = start + noteDur;
+      const start = now + i * 0.07;
+      const end = start + 0.22;
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
-      osc.type = waveType;
+      osc.type = "sine";
       osc.frequency.setValueAtTime(freq, start);
       gain.gain.setValueAtTime(0.0008, start);
-      gain.gain.linearRampToValueAtTime(peakGain, start + 0.025);
+      gain.gain.linearRampToValueAtTime(0.14, start + 0.02);
       gain.gain.exponentialRampToValueAtTime(0.0008, end);
       osc.connect(gain);
       gain.connect(ctx.destination);
       osc.start(start);
       osc.stop(end + 0.02);
     });
+
+    // 2) تصفيق جمهور ناعم
+    const applauseStart = now + 0.14;
+    const applauseDur = 0.85;
+    const applauseBuf = createFilteredNoiseBuffer(ctx, applauseDur, 0.28);
+    const applauseSrc = ctx.createBufferSource();
+    applauseSrc.buffer = applauseBuf;
+    const bandpass = ctx.createBiquadFilter();
+    bandpass.type = "bandpass";
+    bandpass.frequency.setValueAtTime(1450, applauseStart);
+    bandpass.Q.setValueAtTime(1.1, applauseStart);
+    const applauseGain = ctx.createGain();
+    applauseGain.gain.setValueAtTime(0.0008, applauseStart);
+    applauseGain.gain.linearRampToValueAtTime(0.16, applauseStart + 0.12);
+    applauseGain.gain.exponentialRampToValueAtTime(0.0008, applauseStart + applauseDur);
+    applauseSrc.connect(bandpass);
+    bandpass.connect(applauseGain);
+    applauseGain.connect(ctx.destination);
+    applauseSrc.start(applauseStart);
+    applauseSrc.stop(applauseStart + applauseDur + 0.02);
+
+    // 3) ألعاب نارية خفيفة (صفير صاعد قصير + فرقعة ناعمة)
+    [0.12, 0.36].forEach((offset, idx) => {
+      const fStart = now + offset;
+      const whistle = ctx.createOscillator();
+      const wGain = ctx.createGain();
+      whistle.type = "sine";
+      whistle.frequency.setValueAtTime(420 + idx * 140, fStart);
+      whistle.frequency.exponentialRampToValueAtTime(1350 + idx * 250, fStart + 0.18);
+      wGain.gain.setValueAtTime(0.0008, fStart);
+      wGain.gain.linearRampToValueAtTime(0.06, fStart + 0.04);
+      wGain.gain.exponentialRampToValueAtTime(0.0008, fStart + 0.19);
+      whistle.connect(wGain);
+      wGain.connect(ctx.destination);
+      whistle.start(fStart);
+      whistle.stop(fStart + 0.2);
+
+      const popStart = fStart + 0.19;
+      const popBuf = createFilteredNoiseBuffer(ctx, 0.18, 0.65);
+      const popSrc = ctx.createBufferSource();
+      popSrc.buffer = popBuf;
+      const popFilter = ctx.createBiquadFilter();
+      popFilter.type = "highpass";
+      popFilter.frequency.setValueAtTime(900, popStart);
+      const popGain = ctx.createGain();
+      popGain.gain.setValueAtTime(0.11, popStart);
+      popGain.gain.exponentialRampToValueAtTime(0.0008, popStart + 0.18);
+      popSrc.connect(popFilter);
+      popFilter.connect(popGain);
+      popGain.connect(ctx.destination);
+      popSrc.start(popStart);
+      popSrc.stop(popStart + 0.19);
+    });
   }
 
-  // نغمة راقية ودافئة للإجابة الصحيحة
-  function playCorrectTone() {
-    playTonePattern([523.25, 659.25, 783.99, 1046.5], "sine", 0.19, 0.045, 0.16);
-  }
+  // صوت إجابة خاطئة: تنبيه هابط + همهمة/سخرية جمهور خفيفة ("أوه")
+  async function playWrongTone() {
+    const ctx = await ensureAudioReady();
+    if (!ctx) return;
+    const now = ctx.currentTime + 0.01;
 
-  // نغمة واضحة وهادئة للإجابة الخاطئة
-  function playWrongTone() {
-    playTonePattern([293.66, 220.0], "triangle", 0.22, 0.05, 0.15);
+    // 1) نغمة تنبيه هابطة واضحة
+    const alertOsc = ctx.createOscillator();
+    const alertGain = ctx.createGain();
+    alertOsc.type = "triangle";
+    alertOsc.frequency.setValueAtTime(310, now);
+    alertOsc.frequency.linearRampToValueAtTime(195, now + 0.28);
+    alertGain.gain.setValueAtTime(0.0008, now);
+    alertGain.gain.linearRampToValueAtTime(0.15, now + 0.03);
+    alertGain.gain.exponentialRampToValueAtTime(0.0008, now + 0.3);
+    alertOsc.connect(alertGain);
+    alertGain.connect(ctx.destination);
+    alertOsc.start(now);
+    alertOsc.stop(now + 0.32);
+
+    // 2) صوت يشبه "أوه" من جمهور بشكل منخفض ومتموج
+    const oohStart = now + 0.22;
+    const oohDur = 0.65;
+    const oohOsc = ctx.createOscillator();
+    const lfo = ctx.createOscillator();
+    const lfoGain = ctx.createGain();
+    const oohFilter = ctx.createBiquadFilter();
+    const oohGain = ctx.createGain();
+
+    oohOsc.type = "sawtooth";
+    oohOsc.frequency.setValueAtTime(240, oohStart);
+    oohOsc.frequency.linearRampToValueAtTime(165, oohStart + oohDur);
+
+    lfo.type = "sine";
+    lfo.frequency.setValueAtTime(14, oohStart);
+    lfoGain.gain.setValueAtTime(18, oohStart);
+    lfo.connect(lfoGain);
+    lfoGain.connect(oohOsc.frequency);
+
+    oohFilter.type = "lowpass";
+    oohFilter.frequency.setValueAtTime(520, oohStart);
+
+    oohGain.gain.setValueAtTime(0.0008, oohStart);
+    oohGain.gain.linearRampToValueAtTime(0.11, oohStart + 0.12);
+    oohGain.gain.exponentialRampToValueAtTime(0.0008, oohStart + oohDur);
+
+    oohOsc.connect(oohFilter);
+    oohFilter.connect(oohGain);
+    oohGain.connect(ctx.destination);
+
+    lfo.start(oohStart);
+    oohOsc.start(oohStart);
+    lfo.stop(oohStart + oohDur + 0.02);
+    oohOsc.stop(oohStart + oohDur + 0.02);
   }
 
   const questionBank = {
@@ -752,6 +882,7 @@
   let score = 0;
   let progressPercent = 0;
   let selectedRating = 0;
+  let isTransitioningQuestion = false;
 
   function shuffle(array) {
     const copy = [...array];
@@ -777,13 +908,13 @@
   }
 
   function pickNonRepeating(list, count) {
-    const seen = JSON.parse(localStorage.getItem("piquiz_seen_v10") || "[]");
+    const seen = JSON.parse(localStorage.getItem("piquiz_seen_v11") || "[]");
     const unseen = list.filter(item => !seen.includes(item.q));
     const pool = unseen.length >= count ? unseen : [...unseen, ...list.filter(item => seen.includes(item.q))];
     const picked = shuffle(pool).slice(0, count).map(shuffleQuestionOptions);
 
     const updatedSeen = [...seen.filter(q => !picked.some(p => p.q === q)), ...picked.map(p => p.q)].slice(-18);
-    localStorage.setItem("piquiz_seen_v10", JSON.stringify(updatedSeen));
+    localStorage.setItem("piquiz_seen_v11", JSON.stringify(updatedSeen));
     return picked;
   }
 
@@ -815,35 +946,7 @@
     }, 550);
   }
 
-  function replayQuestionTransition() {
-    const wrap = document.getElementById("question-animated-wrap");
-    wrap.classList.remove("question-stage-anim");
-    void wrap.offsetWidth;
-    wrap.classList.add("question-stage-anim");
-  }
-
-  async function startQuiz() {
-    await ensureAudioReady();
-    currentQuestions = buildFiveTierQuiz();
-    currentIndex = 0;
-    score = 0;
-    progressPercent = 0;
-    selectedRating = 0;
-
-    document.getElementById("meter-value").textContent = "0";
-    document.getElementById("progress-fill").style.width = "0%";
-    document.getElementById("start-screen").classList.add("hidden");
-    document.getElementById("survey-screen").classList.add("hidden");
-    document.getElementById("quiz-screen").classList.remove("hidden");
-
-    document.getElementById("community-result").classList.add("hidden");
-    document.getElementById("restart-btn").classList.add("hidden");
-    document.getElementById("submit-survey-btn").classList.remove("hidden");
-    resetStars();
-    renderQuestion();
-  }
-
-  function renderQuestion() {
+  function populateQuestionContent() {
     const qObj = currentQuestions[currentIndex];
     document.getElementById("question-counter").textContent = `${currentIndex + 1} / ${currentQuestions.length}`;
     document.getElementById("stage-name").textContent = qObj.stageTitle;
@@ -865,11 +968,43 @@
       btn.onclick = () => handleAnswer(idx, btn);
       optionsList.appendChild(btn);
     });
+  }
 
-    replayQuestionTransition();
+  function renderQuestionWithGlide() {
+    const wrap = document.getElementById("question-animated-wrap");
+    populateQuestionContent();
+    wrap.classList.remove("question-stage-exit", "question-stage-enter");
+    void wrap.offsetWidth;
+    wrap.classList.add("question-stage-enter");
+    isTransitioningQuestion = false;
+  }
+
+  async function startQuiz() {
+    await ensureAudioReady();
+    currentQuestions = buildFiveTierQuiz();
+    currentIndex = 0;
+    score = 0;
+    progressPercent = 0;
+    selectedRating = 0;
+    isTransitioningQuestion = false;
+
+    document.getElementById("meter-value").textContent = "0";
+    document.getElementById("progress-fill").style.width = "0%";
+    document.getElementById("start-screen").classList.add("hidden");
+    document.getElementById("survey-screen").classList.add("hidden");
+    document.getElementById("quiz-screen").classList.remove("hidden");
+
+    document.getElementById("community-result").classList.add("hidden");
+    document.getElementById("restart-btn").classList.add("hidden");
+    document.getElementById("submit-survey-btn").classList.remove("hidden");
+    resetStars();
+    renderQuestionWithGlide();
   }
 
   function handleAnswer(selectedIdx, btnElement) {
+    if (isTransitioningQuestion) return;
+    isTransitioningQuestion = true;
+
     const qObj = currentQuestions[currentIndex];
     const buttons = document.querySelectorAll(".option-btn");
     buttons.forEach(b => (b.disabled = true));
@@ -901,18 +1036,25 @@
     }
 
     setTimeout(() => {
-      currentIndex++;
-      if (currentIndex < currentQuestions.length) {
-        renderQuestion();
-      } else {
-        showSurvey();
-      }
-    }, 1150);
+      const wrap = document.getElementById("question-animated-wrap");
+      wrap.classList.remove("question-stage-enter");
+      wrap.classList.add("question-stage-exit");
+
+      setTimeout(() => {
+        currentIndex++;
+        if (currentIndex < currentQuestions.length) {
+          renderQuestionWithGlide();
+        } else {
+          isTransitioningQuestion = false;
+          showSurvey();
+        }
+      }, 340);
+    }, 1050);
   }
 
   document.addEventListener("keydown", e => {
     const quizVisible = !document.getElementById("quiz-screen").classList.contains("hidden");
-    if (!quizVisible) return;
+    if (!quizVisible || isTransitioningQuestion) return;
     const keyNum = parseInt(e.key, 10);
     if (keyNum >= 1 && keyNum <= 4) {
       const buttons = document.querySelectorAll(".option-btn");
@@ -965,9 +1107,9 @@
       timestamp: new Date().toISOString()
     };
 
-    const allRatings = JSON.parse(localStorage.getItem("piquiz_ratings_v10") || "[]");
+    const allRatings = JSON.parse(localStorage.getItem("piquiz_ratings_v11") || "[]");
     allRatings.push(feedbackData);
-    localStorage.setItem("piquiz_ratings_v10", JSON.stringify(allRatings));
+    localStorage.setItem("piquiz_ratings_v11", JSON.stringify(allRatings));
 
     const avgStars = (allRatings.reduce((acc, item) => acc + item.stars, 0) / allRatings.length).toFixed(1);
 
