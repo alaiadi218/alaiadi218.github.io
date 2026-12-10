@@ -37,7 +37,7 @@ body{
   position:relative;
   overflow:hidden;
   padding:24px 20px 22px;
-  border:1px solid rgba(210,181,90,.26);
+  border:1px solid rgba(210,181,90,.28);
   border-radius:32px;
   background:linear-gradient(145deg,rgba(38,31,70,.88),rgba(19,18,42,.76));
   box-shadow:var(--shadow);
@@ -58,25 +58,22 @@ body{
   gap:5px;
   font-family:'Tajawal','Inter',sans-serif;
   font-weight:800;
-  padding:2px 4px;
-  border:none;
-  border-radius:0;
-  background:none;
-  box-shadow:none
+  padding:2px 6px
 }
 .brand-pi{
-  font-size:1.75rem;
+  font-size:1.95rem;
+  font-weight:800;
   letter-spacing:.5px;
-  background-image:linear-gradient(135deg,#fff6be 0%,#ffd86e 50%,#e4bd4e 100%);
+  background-image:linear-gradient(135deg,#fff8c6 0%,#ffd86e 48%,#e4bd4e 100%);
   -webkit-background-clip:text;
   background-clip:text;
   color:transparent
 }
 .brand-quiz{
-  font-size:1.02rem;
+  font-size:.96rem;
   font-weight:700;
-  letter-spacing:.8px;
-  color:var(--muted)
+  letter-spacing:.6px;
+  color:#efe9ff
 }
 .plain-icon-btn{
   width:34px;height:34px;border:none;border-radius:0;background:transparent;
@@ -87,20 +84,26 @@ body{
 .plain-icon-btn.muted{opacity:.42}
 .hero-section{text-align:center;padding:18px 6px 8px}
 .pi-circle-badge{
-  width:138px;height:138px;margin:6px auto 22px;display:grid;place-items:center;
-  background:transparent;border:none;border-radius:0;box-shadow:none;position:relative
+  width:138px;height:138px;margin:6px auto 22px;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 35% 25%,#43336e,#17152f 66%);
+  border:7px solid rgba(255,255,255,.14);
+  box-shadow:0 0 0 5px rgba(228,189,78,.22),0 0 38px rgba(228,189,78,.3);
+  position:relative
 }
-.pi-circle-badge:after{display:none}
+.pi-circle-badge:after{
+  content:'';position:absolute;inset:-7px;border-radius:50%;border:4px solid transparent;
+  border-top-color:var(--gold2);border-right-color:var(--gold);transform:rotate(22deg)
+}
 .pi-symbol-glyph{
   font-size:5.2rem;font-family:Georgia,serif;font-weight:800;color:var(--gold2);
-  text-shadow:0 0 22px rgba(255,216,110,.32)
+  text-shadow:0 0 22px rgba(255,216,110,.35)
 }
 .hero-title{
   display:inline-flex;align-items:baseline;justify-content:center;gap:8px;
   font-family:'Tajawal','Inter',sans-serif;font-weight:800;margin-bottom:12px
 }
-.hero-title-pi{font-size:2.6rem;color:var(--gold2)}
-.hero-title-quiz{font-size:1.55rem;color:var(--text);font-weight:700}
+.hero-title-pi{font-size:2.65rem;color:var(--gold2)}
+.hero-title-quiz{font-size:1.5rem;color:var(--text);font-weight:700}
 .hero-subtitle{
   font-size:1.02rem;line-height:1.9;color:var(--muted);max-width:440px;margin:0 auto 20px
 }
@@ -119,7 +122,7 @@ body{
 .secondary-btn:hover{background:rgba(255,216,110,.12)}
 .hidden{display:none!important}
 .quiz-wrap{padding-top:5px}
-.progress-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.progress-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
 .progress-bar-bg{
   height:12px;flex:1;border-radius:20px;
   background:rgba(40,220,124,.14);
@@ -133,18 +136,16 @@ body{
   transition:width .4s ease
 }
 .meter-box{
-  display:flex;align-items:center;gap:5px;
-  padding:4px 6px;border:none;border-radius:0;background:transparent
+  display:flex;align-items:center;justify-content:center;
+  min-width:34px;padding:2px 4px;background:transparent;border:none
 }
-.meter-label{font-size:.82rem;font-weight:700;color:var(--muted)}
-.meter-num{font-family:'Inter',sans-serif;font-weight:800;font-size:1.05rem;min-width:22px;text-align:center;color:var(--green2)}
+.meter-num{
+  font-family:'Inter',sans-serif;font-weight:800;font-size:1.15rem;
+  text-align:center;color:var(--green2);direction:ltr;unicode-bidi:isolate
+}
 .meta-row{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:.88rem;margin-bottom:18px;gap:8px}
 .counter-pill{direction:ltr;unicode-bidi:isolate;font-family:'Inter',sans-serif;font-weight:700}
 .stage-label-chip{color:var(--gold2);font-weight:800}
-.stage-dots{display:flex;gap:6px;direction:ltr}
-.stage-dot{width:7px;height:7px;border-radius:0;background:rgba(255,255,255,.18)}
-.stage-dot.done{background:var(--green)}
-.stage-dot.active{background:var(--gold2)}
 .timer{border:none;border-radius:0;padding:2px 4px;color:var(--muted);font-weight:700;direction:ltr;unicode-bidi:isolate}
 .question-card{padding:18px 0}
 .question-text{font-size:1.22rem;font-weight:800;line-height:1.8;margin-bottom:18px}
@@ -249,17 +250,17 @@ body{
 body:not(.night-mode){background:radial-gradient(circle at 18% 8%,rgba(255,216,110,.32) 0,transparent 36%),linear-gradient(155deg,#f8f5ff 0%,#efe9fc 55%,#f7f2e4 100%);color:#1b122b}
 body:not(.night-mode) .app-container{background:linear-gradient(155deg,rgba(255,255,255,.94),rgba(246,242,255,.92));border-color:rgba(198,152,28,.35);box-shadow:0 22px 60px rgba(68,42,120,.14)}
 body:not(.night-mode) .brand-pi{background-image:linear-gradient(135deg,#9a6300 0%,#d49b00 100%)}
-body:not(.night-mode) .brand-quiz,.hero-title-quiz{color:#3f3259}
+body:not(.night-mode) .brand-quiz,.hero-title-quiz{color:#2d2144}
 body:not(.night-mode) .pi-user-status{color:#9a6300}
 body:not(.night-mode) .pi-login-btn{color:#128c49}
 body:not(.night-mode) .plain-icon-btn{color:#6d35d8}
 body:not(.night-mode) .plain-icon-btn:hover{color:#b87f00;background:transparent}
+body:not(.night-mode) .pi-circle-badge{background:radial-gradient(circle at 35% 25%,#ffffff,#ece3ff 72%);border-color:rgba(109,53,216,.16);box-shadow:0 0 0 5px rgba(212,163,34,.22),0 14px 32px rgba(109,53,216,.16)}
 body:not(.night-mode) .pi-symbol-glyph{color:#b87f00;text-shadow:0 2px 12px rgba(212,163,34,.28)}
-body:not(.night-mode) .hero-subtitle,body:not(.night-mode) .meta-row,body:not(.night-mode) .timer,body:not(.night-mode) .quick-note,body:not(.night-mode) .result-sub,body:not(.night-mode) .stat span,body:not(.night-mode) .meter-label,body:not(.night-mode) .footer-meta{color:#574b6e}
+body:not(.night-mode) .hero-subtitle,body:not(.night-mode) .meta-row,body:not(.night-mode) .timer,body:not(.night-mode) .quick-note,body:not(.night-mode) .result-sub,body:not(.night-mode) .stat span,body:not(.night-mode) .footer-meta{color:#574b6e}
 body:not(.night-mode) .stage-label-chip,body:not(.night-mode) .stat b,body:not(.night-mode) .step-badge,.grade-chip,.footer-links-row a{color:#b47600}
 body:not(.night-mode) .progress-bar-bg{background:rgba(22,163,87,.14);border-color:rgba(22,163,87,.28)}
 body:not(.night-mode) .meter-num{color:#128c49}
-body:not(.night-mode) .stage-dot{background:rgba(27,18,43,.16)}
 body:not(.night-mode) .timer,body:not(.night-mode) .quick-note,body:not(.night-mode) .stat,body:not(.night-mode) .step-card{background:rgba(109,53,216,.045);border-color:rgba(109,53,216,.14)}
 body:not(.night-mode) .option-btn{color:#1b122b;background:#ffffff;border-color:rgba(109,53,216,.18);box-shadow:0 4px 12px rgba(45,25,85,.05)}
 body:not(.night-mode) .option-btn:hover:not(:disabled){background:#fff9e6;border-color:#d49b00}
@@ -294,8 +295,7 @@ body:not(.night-mode) .farewell-message{background:linear-gradient(135deg,rgba(3
   <div id="quiz-screen" class="hidden quiz-wrap">
     <div class="progress-head">
       <div class="progress-bar-bg"><div class="progress-bar-fill" id="progress-fill"></div></div>
-      <div class="meter-box" title="نقاطك الحالية">
-        <span class="meter-label">نقاط</span>
+      <div class="meter-box" title="النقاط">
         <span class="meter-num" id="meter-value">0</span>
       </div>
     </div>
@@ -303,9 +303,6 @@ body:not(.night-mode) .farewell-message{background:linear-gradient(135deg,rgba(3
       <span class="counter-pill" id="question-counter">1 / 40</span>
       <span class="stage-label-chip" id="stage-name">سهل</span>
       <span class="timer" id="timer">20s</span>
-      <div class="stage-dots" id="stage-dots">
-        <span class="stage-dot"></span><span class="stage-dot"></span><span class="stage-dot"></span><span class="stage-dot"></span>
-      </div>
     </div>
     <div class="question-card">
       <div id="question-animated-wrap" class="question-stage-enter">
@@ -606,13 +603,13 @@ function ctx(){
   return audioCtx;
 }
 
-function softTone(freq,dur,type='sine',delay=0,vol=.12){
+function tone(freq,dur,type='sine',delay=0,vol=.16){
   let c=ctx();if(!c)return;
   let t=c.currentTime+delay,o=c.createOscillator(),g=c.createGain();
   o.type=type;
   o.frequency.setValueAtTime(freq,t);
   g.gain.setValueAtTime(.001,t);
-  g.gain.exponentialRampToValueAtTime(vol,t+.02);
+  g.gain.exponentialRampToValueAtTime(vol,t+.015);
   g.gain.exponentialRampToValueAtTime(.001,t+dur);
   o.connect(g);g.connect(c.destination);
   o.start(t);o.stop(t+dur+.03);
@@ -640,19 +637,18 @@ function clapHit(delay=0,vol=.22){
 
 function playCorrect(){
   [0,.1,.2,.31,.42,.53,.64].forEach((d,idx)=>clapHit(d,idx%2===0?.24:.2));
-  softTone(587.33,.24,'sine',.08,.075);
-  softTone(783.99,.28,'sine',.24,.08);
-  softTone(1046.5,.42,'sine',.42,.085);
+  tone(587.33,.24,'sine',.08,.085);
+  tone(783.99,.28,'sine',.24,.09);
+  tone(1046.5,.42,'sine',.42,.095);
 }
 
-/* نغمة مميزة وواضحة عند الإجابة الخاطئة */
 function playWrong(){
-  softTone(415.30,.18,'triangle',0,.16);
-  softTone(277.18,.32,'triangle',.16,.18);
-  softTone(207.65,.36,'sine',.17,.12);
+  tone(392.00,.18,'sawtooth',0,.14);
+  tone(293.66,.20,'sawtooth',.16,.15);
+  tone(220.00,.34,'triangle',.32,.18);
 }
 
-function playClick(){softTone(620,.06,'sine',0,.04)}
+function playClick(){tone(620,.06,'sine',0,.04)}
 function toggleSound(){soundEnabled=!soundEnabled;localStorage.setItem('piquiz_sound',soundEnabled?'on':'off');updateSound();if(soundEnabled)playClick()}
 
 function burst(color='#28dc7c'){
@@ -671,7 +667,6 @@ function burst(color='#28dc7c'){
   f();
 }
 
-function updateDots(i){document.querySelectorAll('.stage-dot').forEach((d,n)=>{d.classList.toggle('done',n<i);d.classList.toggle('active',n===i)})}
 function startTimer(){clearInterval(timerId);timeLeft=currentQuestions[currentIndex].time;document.getElementById('timer').textContent=timeLeft+'s';timerId=setInterval(()=>{timeLeft--;document.getElementById('timer').textContent=timeLeft+'s';if(timeLeft<=0){clearInterval(timerId);autoWrong()}},1000)}
 function autoWrong(){let b=document.querySelector('.option-btn:not(:disabled)');if(b)handleAnswer(-1,b)}
 
@@ -679,7 +674,6 @@ function render(){
   let q=currentQuestions[currentIndex],wrap=document.getElementById('question-animated-wrap');
   document.getElementById('question-counter').textContent=`${currentIndex+1} / ${currentQuestions.length}`;
   document.getElementById('stage-name').textContent=q.stage;
-  updateDots(q.stageIndex);
   document.getElementById('question-text').textContent=q.q;
   let list=document.getElementById('options-list');list.innerHTML='';
   q.options.forEach((t,i)=>{let b=document.createElement('button');b.className='option-btn';b.textContent=t;b.onclick=()=>handleAnswer(i,b);list.appendChild(b)});
