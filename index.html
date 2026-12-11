@@ -63,6 +63,7 @@
     }
 
     .app-shell {
+      position: relative;
       width: 100%;
       max-width: 440px;
       background: var(--bg-card);
@@ -73,6 +74,7 @@
       display: flex;
       flex-direction: column;
       gap: 16px;
+      overflow: hidden;
     }
 
     .ltr-inline {
@@ -111,17 +113,14 @@
 
     .plain-icon-btn:hover {
       transform: scale(1.08);
-      opacity: 0.9;
     }
 
     .top-brand-title {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 18px;
+      font-size: 19px;
       font-weight: 800;
       color: var(--gold-start);
       letter-spacing: -0.2px;
+      text-align: center;
     }
 
     .hero-badge-wrap {
@@ -129,19 +128,19 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 10px;
-      margin-top: 4px;
+      gap: 12px;
+      margin-top: 6px;
     }
 
     .shield-ring {
-      width: 112px;
-      height: 112px;
+      width: 124px;
+      height: 124px;
       border-radius: 50%;
       background: conic-gradient(
-        var(--gold-start) 0deg 115deg,
-        rgba(255, 255, 255, 0.1) 115deg 225deg,
-        var(--accent-blue) 225deg 310deg,
-        rgba(255, 255, 255, 0.1) 310deg 360deg
+        var(--gold-start) 0deg 120deg,
+        rgba(255, 255, 255, 0.1) 120deg 225deg,
+        var(--accent-blue) 225deg 315deg,
+        rgba(255, 255, 255, 0.1) 315deg 360deg
       );
       display: flex;
       align-items: center;
@@ -157,25 +156,48 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 40px;
-      color: var(--gold-start);
       border: 1px solid var(--border);
     }
 
+    .shield-check-emblem {
+      position: relative;
+      width: 54px;
+      height: 60px;
+      border-radius: 12px 12px 26px 26px;
+      background: linear-gradient(145deg, #ffe58f, #d49b27);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(246, 211, 101, 0.35);
+    }
+
+    .shield-check-emblem::after {
+      content: "✓";
+      font-size: 28px;
+      font-weight: 900;
+      color: #0b1931;
+      line-height: 1;
+    }
+
     .app-title {
+      width: 100%;
+      text-align: center;
       font-size: 32px;
       font-weight: 800;
-      letter-spacing: -0.4px;
+      letter-spacing: -0.3px;
     }
 
     .app-subtitle {
+      width: 100%;
+      text-align: center;
       font-size: 14px;
       line-height: 1.6;
       color: var(--text-muted);
-      max-width: 345px;
+      max-width: 350px;
     }
 
     .card-box {
+      position: relative;
       background: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: 20px;
@@ -183,6 +205,23 @@
       display: flex;
       flex-direction: column;
       gap: 12px;
+    }
+
+    .spotlight-glow {
+      animation: spotlightFlash 0.85s ease;
+    }
+
+    @keyframes spotlightFlash {
+      0% {
+        box-shadow: 0 0 0 rgba(246, 211, 101, 0), inset 0 0 0 rgba(246, 211, 101, 0);
+      }
+      45% {
+        box-shadow: 0 0 28px rgba(246, 211, 101, 0.55), 0 0 46px rgba(56, 189, 248, 0.35);
+        border-color: var(--gold-start);
+      }
+      100% {
+        box-shadow: none;
+      }
     }
 
     .section-heading {
@@ -257,19 +296,6 @@
       transition: transform 0.15s ease;
     }
 
-    .btn-primary-gold:hover {
-      transform: translateY(-1px);
-    }
-
-    .btn-next-compact {
-      align-self: flex-end;
-      width: auto;
-      min-width: 124px;
-      padding: 10px 18px;
-      font-size: 14px;
-      border-radius: 12px;
-    }
-
     .btn-secondary {
       width: 100%;
       border-radius: 14px;
@@ -282,23 +308,47 @@
       cursor: pointer;
     }
 
-    .back-link-btn {
-      align-self: flex-start;
-      background: transparent;
-      border: none;
-      color: var(--text-muted);
-      font-size: 12.5px;
-      font-weight: 700;
-      padding: 4px 2px;
+    .nav-pair-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .nav-action-btn {
+      flex: 1;
+      height: 40px;
+      border-radius: 11px;
+      font-size: 14px;
+      font-weight: 800;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      transition: color 0.15s ease;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.14s ease, opacity 0.14s ease;
     }
 
-    .back-link-btn:hover {
+    .nav-action-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+
+    .nav-action-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .nav-back-btn {
+      background: var(--bg-card);
       color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
+    .nav-next-btn {
+      background: linear-gradient(135deg, var(--gold-start), var(--gold-end));
+      color: #1d1402;
+      border: none;
     }
 
     .progress-header {
@@ -563,17 +613,16 @@
         <button type="button" class="plain-icon-btn" id="soundToggleBtn" aria-label="Sound">🔊</button>
         <button type="button" class="plain-icon-btn" id="langToggleBtn" aria-label="Language">🌐</button>
       </div>
-      <div class="top-brand-title">
-        <span>🛡️</span>
-        <span>ShieldQuest</span>
-      </div>
+      <div class="top-brand-title">ShieldQuest</div>
       <button type="button" class="plain-icon-btn" id="themeToggleBtn" aria-label="Theme">🌙</button>
     </header>
 
     <!-- Screen 1: Home / Mode Selection -->
     <section id="homeScreen" class="hero-badge-wrap">
       <div class="shield-ring">
-        <div class="shield-inner">🛡️</div>
+        <div class="shield-inner">
+          <div class="shield-check-emblem"></div>
+        </div>
       </div>
       <h1 class="app-title">ShieldQuest</h1>
       <p class="app-subtitle" id="heroSubtitle"></p>
@@ -618,8 +667,10 @@
 
       <div class="feedback-box hidden" id="explanationBox"></div>
 
-      <button type="button" class="btn-primary-gold btn-next-compact hidden" id="nextQuestionBtn"></button>
-      <button type="button" class="back-link-btn" id="quitToHomeBtn"></button>
+      <div class="nav-pair-row">
+        <button type="button" class="nav-action-btn nav-back-btn" id="prevQuestionBtn"></button>
+        <button type="button" class="nav-action-btn nav-next-btn hidden" id="nextQuestionBtn"></button>
+      </div>
     </section>
 
     <!-- Screen 3: Post-Quiz Step 1/4 - Accuracy Review -->
@@ -956,9 +1007,9 @@
         fullModeTitle: "Full Mode",
         fullModeMeta: "25 questions • Standard timer",
         resetBestBtn: "Reset Saved Best Score",
+        prevQuestionBtn: "← Back",
         nextQuestionBtn: "Next →",
         finishQuizBtn: "Finish →",
-        quitToHomeBtn: "← Back",
         accStepLabel: "Step 1/4 — Accuracy Review",
         accGradeHigh: "Strong Security Mastery",
         accGradeMid: "Good Progress",
@@ -1004,9 +1055,9 @@
         fullModeTitle: "النمط الكامل",
         fullModeMeta: "25 سؤالاً • مؤقت قياسي",
         resetBestBtn: "تصفير أعلى نتيجة محفوظة",
+        prevQuestionBtn: "رجوع →",
         nextQuestionBtn: "التالي ←",
         finishQuizBtn: "النتيجة ←",
-        quitToHomeBtn: "→ رجوع",
         accStepLabel: "الخطوة 1/4 — مراجعة الدقة",
         accGradeHigh: "إتقان أمني متقدم",
         accGradeMid: "تقدم جيد",
@@ -1052,12 +1103,12 @@
       mode: "quick",
       totalQuestions: 10,
       questions: [],
+      answersHistory: [],
       currentIndex: 0,
       correctCount: 0,
       totalPoints: 0,
       timeLeft: 15,
       timerId: null,
-      answeredCurrent: false,
       userRating: 3,
       bestScore: loadBestScore()
     };
@@ -1083,31 +1134,88 @@
       renderAll();
     }
 
+    function triggerSpotlightLights() {
+      const quizCard = document.getElementById("quizScreen");
+      quizCard.classList.remove("spotlight-glow");
+      void quizCard.offsetWidth;
+      quizCard.classList.add("spotlight-glow");
+    }
+
     function playCue(type) {
       if (!state.soundOn) return;
       try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (!AudioCtx) return;
         const ctx = new AudioCtx();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.connect(gain);
-        gain.connect(ctx.destination);
+        const now = ctx.currentTime;
 
         if (type === "correct") {
-          osc.frequency.setValueAtTime(660, ctx.currentTime);
-          osc.frequency.setValueAtTime(880, ctx.currentTime + 0.08);
-        } else if (type === "wrong") {
-          osc.frequency.setValueAtTime(260, ctx.currentTime);
-          osc.frequency.setValueAtTime(190, ctx.currentTime + 0.09);
-        } else {
-          osc.frequency.setValueAtTime(520, ctx.currentTime);
-        }
+          // نغمة تصفيق وتصاعد احتفالي عند الإجابة الصحيحة
+          [0, 0.045, 0.09, 0.14].forEach((offset, i) => {
+            const clapOsc = ctx.createOscillator();
+            const clapGain = ctx.createGain();
+            clapOsc.type = "triangle";
+            clapOsc.frequency.setValueAtTime(950 + i * 180, now + offset);
+            clapGain.gain.setValueAtTime(0.065, now + offset);
+            clapGain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.04);
+            clapOsc.connect(clapGain);
+            clapGain.connect(ctx.destination);
+            clapOsc.start(now + offset);
+            clapOsc.stop(now + offset + 0.045);
+          });
 
-        gain.gain.setValueAtTime(0.06, ctx.currentTime);
-        osc.start();
-        osc.stop(ctx.currentTime + 0.16);
+          const fanfare = ctx.createOscillator();
+          const fanfareGain = ctx.createGain();
+          fanfare.type = "sine";
+          fanfare.frequency.setValueAtTime(587.33, now + 0.16);
+          fanfare.frequency.setValueAtTime(783.99, now + 0.25);
+          fanfareGain.gain.setValueAtTime(0.075, now + 0.16);
+          fanfareGain.gain.exponentialRampToValueAtTime(0.001, now + 0.46);
+          fanfare.connect(fanfareGain);
+          fanfareGain.connect(ctx.destination);
+          fanfare.start(now + 0.16);
+          fanfare.stop(now + 0.48);
+        } else if (type === "wrong") {
+          // نغمة خطأ واضحة ومميزة عند الإجابة الخاطئة
+          const errOsc = ctx.createOscillator();
+          const errGain = ctx.createGain();
+          errOsc.type = "sawtooth";
+          errOsc.frequency.setValueAtTime(240, now);
+          errOsc.frequency.linearRampToValueAtTime(145, now + 0.28);
+          errGain.gain.setValueAtTime(0.07, now);
+          errGain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+          errOsc.connect(errGain);
+          errGain.connect(ctx.destination);
+          errOsc.start(now);
+          errOsc.stop(now + 0.32);
+        } else {
+          const clickOsc = ctx.createOscillator();
+          const clickGain = ctx.createGain();
+          clickOsc.type = "sine";
+          clickOsc.frequency.setValueAtTime(520, now);
+          clickGain.gain.setValueAtTime(0.045, now);
+          clickGain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+          clickOsc.connect(clickGain);
+          clickGain.connect(ctx.destination);
+          clickOsc.start(now);
+          clickOsc.stop(now + 0.1);
+        }
       } catch (_) {}
+    }
+
+    function recalculateScoreFromHistory() {
+      let correct = 0;
+      let points = 0;
+      state.answersHistory.forEach((entry) => {
+        if (entry && entry.answered) {
+          if (entry.isCorrect) {
+            correct += 1;
+            points += entry.earnedPoints || 4;
+          }
+        }
+      });
+      state.correctCount = correct;
+      state.totalPoints = points;
     }
 
     function getStageForQuestion(questionNumberOneBased, totalCount) {
@@ -1150,23 +1258,36 @@
       state.mode = mode;
       state.totalQuestions = built.count;
       state.questions = built.list;
+      state.answersHistory = Array.from({ length: built.count }, () => ({
+        answered: false,
+        selectedIndex: null,
+        isCorrect: false,
+        earnedPoints: 0
+      }));
       state.currentIndex = 0;
       state.correctCount = 0;
       state.totalPoints = 0;
-      state.answeredCurrent = false;
       state.timeLeft = mode === "full" ? 20 : 15;
 
       showScreen("quizScreen");
       renderQuestion();
-      startTimer();
       playCue("click");
     }
 
-    function startTimer() {
+    function startTimerForCurrent() {
       clearInterval(state.timerId);
+      const currentEntry = state.answersHistory[state.currentIndex];
+      if (currentEntry && currentEntry.answered) {
+        updateTimerLabel();
+        return;
+      }
       updateTimerLabel();
       state.timerId = setInterval(() => {
-        if (state.answeredCurrent) return;
+        const entry = state.answersHistory[state.currentIndex];
+        if (!entry || entry.answered) {
+          clearInterval(state.timerId);
+          return;
+        }
         state.timeLeft -= 1;
         updateTimerLabel();
         if (state.timeLeft <= 0) {
@@ -1183,11 +1304,13 @@
     function renderQuestion() {
       const t = UI_TEXT[state.lang];
       const qObj = state.questions[state.currentIndex];
+      const entry = state.answersHistory[state.currentIndex];
       const content = state.lang === "ar" ? qObj.ar : qObj.en;
       const questionNum = state.currentIndex + 1;
 
-      state.answeredCurrent = false;
-      state.timeLeft = state.mode === "full" ? 20 : 15;
+      if (!entry.answered) {
+        state.timeLeft = state.mode === "full" ? 20 : 15;
+      }
 
       const pctProgress = (questionNum / state.totalQuestions) * 100;
       document.getElementById("progressFill").style.width = `${pctProgress}%`;
@@ -1205,31 +1328,62 @@
         btn.type = "button";
         btn.className = "option-btn";
         btn.textContent = optText;
-        btn.addEventListener("click", () => handleOptionSelect(idx));
+
+        if (entry.answered) {
+          btn.disabled = true;
+          if (idx === qObj.correct) {
+            btn.classList.add("correct");
+          } else if (idx === entry.selectedIndex) {
+            btn.classList.add("wrong");
+          }
+        } else {
+          btn.addEventListener("click", () => handleOptionSelect(idx));
+        }
+
         optionsContainer.appendChild(btn);
       });
 
       const expBox = document.getElementById("explanationBox");
-      expBox.classList.add("hidden");
-      expBox.textContent = "";
-
       const nextBtn = document.getElementById("nextQuestionBtn");
-      nextBtn.classList.add("hidden");
-      nextBtn.textContent =
-        questionNum === state.totalQuestions ? t.finishQuizBtn : t.nextQuestionBtn;
+      const prevBtn = document.getElementById("prevQuestionBtn");
 
-      document.getElementById("quitToHomeBtn").textContent = t.quitToHomeBtn;
+      prevBtn.textContent = t.prevQuestionBtn;
+      prevBtn.disabled = state.currentIndex === 0;
+
+      if (entry.answered) {
+        expBox.textContent = content.explain;
+        expBox.classList.remove("hidden");
+        nextBtn.textContent =
+          questionNum === state.totalQuestions ? t.finishQuizBtn : t.nextQuestionBtn;
+        nextBtn.classList.remove("hidden");
+      } else {
+        expBox.classList.add("hidden");
+        expBox.textContent = "";
+        nextBtn.classList.add("hidden");
+        startTimerForCurrent();
+      }
     }
 
     function handleOptionSelect(selectedIndex) {
-      if (state.answeredCurrent) return;
-      state.answeredCurrent = true;
-      clearInterval(state.timerId);
+      const entry = state.answersHistory[state.currentIndex];
+      if (!entry || entry.answered) return;
 
+      clearInterval(state.timerId);
       const qObj = state.questions[state.currentIndex];
       const content = state.lang === "ar" ? qObj.ar : qObj.en;
-      const buttons = Array.from(document.querySelectorAll(".option-btn"));
+      const isCorrect = selectedIndex === qObj.correct;
+      const earnedPoints = isCorrect ? 4 + Math.max(0, Math.floor(state.timeLeft / 5)) : 0;
 
+      state.answersHistory[state.currentIndex] = {
+        answered: true,
+        selectedIndex,
+        isCorrect,
+        earnedPoints
+      };
+
+      recalculateScoreFromHistory();
+
+      const buttons = Array.from(document.querySelectorAll(".option-btn"));
       buttons.forEach((btn, idx) => {
         btn.disabled = true;
         if (idx === qObj.correct) {
@@ -1239,30 +1393,42 @@
         }
       });
 
-      if (selectedIndex === qObj.correct) {
-        state.correctCount += 1;
-        state.totalPoints += 4 + Math.max(0, Math.floor(state.timeLeft / 5));
+      document.getElementById("livePointsText").textContent = String(state.totalPoints);
+
+      if (isCorrect) {
+        triggerSpotlightLights();
         playCue("correct");
       } else {
         playCue("wrong");
       }
 
-      document.getElementById("livePointsText").textContent = String(state.totalPoints);
-
       const expBox = document.getElementById("explanationBox");
       expBox.textContent = content.explain;
       expBox.classList.remove("hidden");
 
-      document.getElementById("nextQuestionBtn").classList.remove("hidden");
+      const t = UI_TEXT[state.lang];
+      const nextBtn = document.getElementById("nextQuestionBtn");
+      nextBtn.textContent =
+        state.currentIndex + 1 === state.totalQuestions ? t.finishQuizBtn : t.nextQuestionBtn;
+      nextBtn.classList.remove("hidden");
+    }
+
+    function handlePrevQuestion() {
+      if (state.currentIndex <= 0) return;
+      clearInterval(state.timerId);
+      playCue("click");
+      state.currentIndex -= 1;
+      renderQuestion();
     }
 
     function handleNextQuestion() {
+      clearInterval(state.timerId);
       playCue("click");
       if (state.currentIndex + 1 < state.totalQuestions) {
         state.currentIndex += 1;
         renderQuestion();
-        startTimer();
       } else {
+        recalculateScoreFromHistory();
         const acc = getAccuracyPercent();
         saveBestScoreIfHigher(acc);
         showAccuracyScreen();
@@ -1460,13 +1626,8 @@
       resetSavedBestScore();
     });
 
+    document.getElementById("prevQuestionBtn").addEventListener("click", handlePrevQuestion);
     document.getElementById("nextQuestionBtn").addEventListener("click", handleNextQuestion);
-    document.getElementById("quitToHomeBtn").addEventListener("click", () => {
-      clearInterval(state.timerId);
-      playCue("click");
-      showScreen("homeScreen");
-      renderAll();
-    });
 
     document.getElementById("toRatingBtn").addEventListener("click", () => {
       playCue("click");
