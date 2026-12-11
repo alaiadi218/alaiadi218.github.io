@@ -6,7 +6,7 @@
   <title>ShieldQuest</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-main: #050d1d;
@@ -43,8 +43,8 @@
     body {
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       background:
-        radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.24), transparent 48%),
-        radial-gradient(circle at 82% 16%, rgba(255, 217, 102, 0.16), transparent 42%),
+        radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.22), transparent 48%),
+        radial-gradient(circle at 82% 16%, rgba(255, 217, 102, 0.14), transparent 42%),
         var(--bg-main);
       color: var(--text-main);
       min-height: 100vh;
@@ -69,13 +69,13 @@
       position: relative;
       width: 100%;
       max-width: 440px;
-      background: linear-gradient(180deg, rgba(56, 189, 248, 0.06), transparent 24%), var(--bg-card);
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.05), transparent 24%), var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 26px;
       padding: 20px 18px 22px;
       box-shadow:
-        0 26px 60px rgba(0, 0, 0, 0.48),
-        0 0 38px rgba(56, 189, 248, 0.14);
+        0 24px 55px rgba(0, 0, 0, 0.45),
+        0 0 34px rgba(56, 189, 248, 0.12);
       display: flex;
       flex-direction: column;
       gap: 16px;
@@ -125,17 +125,17 @@
     .sleek-icon-btn:hover {
       transform: scale(1.12);
       color: var(--gold-start);
-      filter: drop-shadow(0 0 10px rgba(255, 217, 102, 0.55));
+      filter: drop-shadow(0 0 10px rgba(255, 217, 102, 0.5));
     }
 
     .top-brand-title {
       justify-self: center;
       text-align: center;
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 800;
       color: var(--gold-start);
       letter-spacing: -0.2px;
-      text-shadow: 0 0 18px rgba(255, 217, 102, 0.35);
+      text-shadow: 0 0 16px rgba(255, 217, 102, 0.3);
     }
 
     .hero-badge-wrap {
@@ -149,8 +149,8 @@
 
     .shield-ring {
       position: relative;
-      width: 136px;
-      height: 136px;
+      width: 132px;
+      height: 132px;
       border-radius: 50%;
       background: conic-gradient(
         var(--gold-start) 0deg 130deg,
@@ -163,17 +163,8 @@
       justify-content: center;
       padding: 6px;
       box-shadow:
-        0 0 34px rgba(56, 189, 248, 0.32),
-        0 0 24px rgba(255, 217, 102, 0.24);
-    }
-
-    .shield-ring::after {
-      content: "";
-      position: absolute;
-      inset: -6px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(56, 189, 248, 0.22), rgba(255, 217, 102, 0.14) 55%, transparent 75%);
-      pointer-events: none;
+        0 0 30px rgba(56, 189, 248, 0.26),
+        0 0 20px rgba(255, 217, 102, 0.2);
     }
 
     .shield-inner {
@@ -186,7 +177,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      border: 1px solid rgba(255, 217, 102, 0.4);
+      border: 1px solid rgba(255, 217, 102, 0.38);
       overflow: hidden;
     }
 
@@ -201,10 +192,9 @@
     .app-title {
       width: 100%;
       text-align: center;
-      font-size: 32px;
+      font-size: 30px;
       font-weight: 800;
       letter-spacing: -0.3px;
-      text-shadow: 0 0 22px rgba(56, 189, 248, 0.22);
     }
 
     .app-subtitle {
@@ -213,12 +203,12 @@
       font-size: 14px;
       line-height: 1.65;
       color: var(--text-muted);
-      max-width: 355px;
+      max-width: 350px;
     }
 
     .card-box {
       position: relative;
-      background: linear-gradient(165deg, rgba(56, 189, 248, 0.06), transparent 40%), var(--bg-surface);
+      background: linear-gradient(165deg, rgba(56, 189, 248, 0.05), transparent 40%), var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: 20px;
       padding: 16px;
@@ -226,83 +216,48 @@
       flex-direction: column;
       gap: 12px;
       box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.1),
-        0 10px 28px rgba(0, 0, 0, 0.24);
+        inset 0 1px 0 rgba(255, 255, 255, 0.08),
+        0 10px 26px rgba(0, 0, 0, 0.22);
       transition: box-shadow 0.25s ease, border-color 0.25s ease;
     }
 
     .correct-lights-glow {
-      animation: correctLightsAnim 1.05s ease;
+      animation: correctLightsAnim 0.95s ease;
     }
 
     @keyframes correctLightsAnim {
       0% {
         box-shadow: 0 0 0 rgba(255, 217, 102, 0);
       }
-      35% {
+      38% {
         box-shadow:
-          0 0 38px rgba(255, 217, 102, 0.72),
-          0 0 64px rgba(16, 185, 129, 0.48),
-          inset 0 0 22px rgba(255, 217, 102, 0.22);
+          0 0 34px rgba(255, 217, 102, 0.62),
+          0 0 52px rgba(16, 185, 129, 0.38),
+          inset 0 0 18px rgba(255, 217, 102, 0.18);
         border-color: var(--gold-start);
       }
       100% {
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 10px 28px rgba(0, 0, 0, 0.24);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 10px 26px rgba(0, 0, 0, 0.22);
       }
     }
 
     .wrong-red-glow {
-      animation: wrongRedAnim 0.9s ease;
+      animation: wrongRedAnim 0.8s ease;
     }
 
     @keyframes wrongRedAnim {
       0% {
-        transform: translateX(0);
         box-shadow: 0 0 0 rgba(239, 68, 68, 0);
       }
-      18% {
-        transform: translateX(-5px);
-      }
-      36% {
-        transform: translateX(5px);
+      38% {
         box-shadow:
-          0 0 42px rgba(239, 68, 68, 0.78),
-          0 0 68px rgba(239, 68, 68, 0.35),
-          inset 0 0 26px rgba(239, 68, 68, 0.28);
+          0 0 36px rgba(239, 68, 68, 0.68),
+          inset 0 0 22px rgba(239, 68, 68, 0.22);
         border-color: var(--danger);
       }
-      54% {
-        transform: translateX(-3px);
-      }
-      72% {
-        transform: translateX(3px);
-      }
       100% {
-        transform: translateX(0);
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 10px 28px rgba(0, 0, 0, 0.24);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 10px 26px rgba(0, 0, 0, 0.22);
       }
-    }
-
-    .celebration-emblems {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      padding: 4px 0;
-    }
-
-    .emblem-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 800;
-      background: rgba(255, 217, 102, 0.16);
-      color: var(--gold-start);
-      border: 1px solid rgba(255, 217, 102, 0.42);
-      box-shadow: 0 0 16px rgba(255, 217, 102, 0.28);
     }
 
     .section-heading {
@@ -326,39 +281,21 @@
     }
 
     .mode-btn {
-      position: relative;
       border: none;
       border-radius: 16px;
-      padding: 16px 12px;
+      padding: 15px 12px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 5px;
       text-align: center;
-      overflow: hidden;
       transition: transform 0.15s ease, filter 0.15s ease;
-    }
-
-    .mode-btn::before {
-      content: "";
-      position: absolute;
-      top: -40%;
-      left: -60%;
-      width: 55%;
-      height: 180%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.36), transparent);
-      transform: rotate(22deg);
-      transition: left 0.45s ease;
     }
 
     .mode-btn:hover {
       transform: translateY(-2px);
-      filter: brightness(1.06);
-    }
-
-    .mode-btn:hover::before {
-      left: 130%;
+      filter: brightness(1.05);
     }
 
     .mode-quick {
@@ -372,7 +309,7 @@
     }
 
     .mode-title {
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 800;
     }
 
@@ -392,7 +329,12 @@
       font-size: 15px;
       font-weight: 800;
       cursor: pointer;
-      transition: transform 0.15s ease;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn-primary-gold:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
     }
 
     .btn-secondary {
@@ -473,7 +415,7 @@
     }
 
     .points-badge {
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 800;
       color: var(--accent-green);
       min-width: 28px;
@@ -496,15 +438,16 @@
       color: var(--text-muted);
     }
 
+    /* خط متوسط ومريح للعين في العربية والإنجليزية */
     .question-text {
-      font-size: 20px;
-      font-weight: 800;
+      font-size: 17px;
+      font-weight: 700;
       line-height: 1.55;
     }
 
     html[lang="ar"] .question-text {
-      font-size: 21px;
-      line-height: 1.6;
+      font-size: 17px;
+      line-height: 1.62;
     }
 
     .options-list {
@@ -516,21 +459,21 @@
     .option-btn {
       width: 100%;
       text-align: start;
-      padding: 14px 15px;
+      padding: 13px 14px;
       border-radius: 14px;
       border: 1px solid var(--border);
       background: var(--bg-card);
       color: var(--text-main);
-      font-size: 15px;
-      font-weight: 700;
+      font-size: 14.5px;
+      font-weight: 600;
       line-height: 1.5;
       cursor: pointer;
       transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
     }
 
     html[lang="ar"] .option-btn {
-      font-size: 15.5px;
-      line-height: 1.55;
+      font-size: 14.5px;
+      line-height: 1.56;
     }
 
     .option-btn:hover:not(:disabled) {
@@ -540,13 +483,13 @@
     .option-btn.correct {
       border-color: var(--accent-green);
       background: rgba(16, 185, 129, 0.2);
-      box-shadow: 0 0 20px rgba(16, 185, 129, 0.35);
+      box-shadow: 0 0 18px rgba(16, 185, 129, 0.32);
     }
 
     .option-btn.wrong {
       border-color: var(--danger);
-      background: rgba(239, 68, 68, 0.24);
-      box-shadow: 0 0 24px rgba(239, 68, 68, 0.45);
+      background: rgba(239, 68, 68, 0.22);
+      box-shadow: 0 0 20px rgba(239, 68, 68, 0.4);
     }
 
     .feedback-box {
@@ -568,7 +511,7 @@
 
     .big-percent {
       text-align: center;
-      font-size: 46px;
+      font-size: 44px;
       font-weight: 900;
       color: var(--gold-start);
       line-height: 1.1;
@@ -576,7 +519,7 @@
 
     .grade-label {
       text-align: center;
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 800;
       color: #f59e0b;
     }
@@ -601,6 +544,13 @@
 
     .star-item.interactive:hover {
       transform: scale(1.12);
+    }
+
+    .rating-choice-status {
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
     }
 
     .rating-select {
@@ -799,11 +749,6 @@
 
       <div class="options-list" id="optionsContainer"></div>
 
-      <div class="celebration-emblems hidden" id="celebrationEmblems" aria-hidden="true">
-        <span class="emblem-chip">✦ SHIELD BOOST</span>
-        <span class="emblem-chip">★ CROWD CHEER</span>
-      </div>
-
       <div class="feedback-box hidden" id="explanationBox"></div>
 
       <div class="nav-pair-row">
@@ -824,24 +769,25 @@
       <button type="button" class="btn-primary-gold" id="toRatingBtn"></button>
     </section>
 
-    <!-- Screen 4: Post-Quiz Step 2/4 - App Rating -->
+    <!-- Screen 4: Post-Quiz Step 2/4 - App Rating (Manual User Selection Only) -->
     <section id="ratingScreen" class="card-box hidden">
       <div class="step-tag ltr-inline" id="rateStepLabel"></div>
-      <h2 class="section-heading" style="font-size: 20px;" id="rateHeadingText"></h2>
+      <h2 class="section-heading" style="font-size: 19px;" id="rateHeadingText"></h2>
       <p class="section-sub" id="rateSubText"></p>
 
       <div class="stars-row" id="rateStarsRow"></div>
+      <div class="rating-choice-status" id="ratingChoiceStatus"></div>
 
       <select class="rating-select" id="ratingReasonSelect" aria-label="Rating Reason"></select>
 
-      <button type="button" class="btn-primary-gold" id="saveRatingBtn"></button>
+      <button type="button" class="btn-primary-gold" id="saveRatingBtn" disabled></button>
       <button type="button" class="btn-secondary" id="backToScoreBtn"></button>
     </section>
 
     <!-- Screen 5: Post-Quiz Step 3/4 - Final Summary -->
     <section id="summaryScreen" class="card-box hidden">
       <div class="step-tag ltr-inline" id="sumStepLabel"></div>
-      <h2 class="section-heading" style="font-size: 22px;" id="sumTitleText"></h2>
+      <h2 class="section-heading" style="font-size: 20px;" id="sumTitleText"></h2>
       <p class="section-sub" id="sumSubText"></p>
 
       <div class="stats-grid">
@@ -870,7 +816,7 @@
     <!-- Screen 6: Post-Quiz Step 4/4 - Completion -->
     <section id="completionScreen" class="card-box hidden">
       <div class="step-tag ltr-inline" id="doneStepLabel"></div>
-      <h2 class="section-heading" style="font-size: 22px;" id="doneTitleText"></h2>
+      <h2 class="section-heading" style="font-size: 20px;" id="doneTitleText"></h2>
 
       <div class="completion-banner" id="doneMessageBox"></div>
 
@@ -1154,24 +1100,26 @@
         accGradeMid: "Good Progress",
         accGradeLow: "Needs Practice",
         accDetail: (c, t, pct) => `You answered ${c} of ${t} questions correctly (${pct}%) — Grade: ${pct >= 75 ? "Strong Security Mastery" : pct >= 45 ? "Good Progress" : "Needs Practice"}.`,
-        toRatingBtn: "Next: Rate ShieldQuest",
-        rateStepLabel: "Step 2/4 — App Rating",
-        rateHeading: "How would you rate ShieldQuest?",
-        rateSub: "Select stars to rate the learning experience and security value:",
+        toRatingBtn: "Next: Your Rating",
+        rateStepLabel: "Step 2/4 — Your Rating",
+        rateHeading: "Tap stars to set your rating",
+        rateSub: "You choose your own star rating (0 to 5):",
+        ratingNotSelected: "No rating selected yet — tap a star above",
+        ratingSelected: (r) => `Your selected rating: ${r} of 5 stars`,
         ratingOptions: [
           "Helpful wallet & scam awareness",
           "Clear 5-stage learning flow",
           "Smooth & fast interface",
           "Needs more practice questions"
         ],
-        saveRatingBtn: "Save Rating & Continue",
+        saveRatingBtn: "Confirm My Rating",
         backToScoreBtn: "Back to Score",
         sumStepLabel: "Step 3/4 — Final Summary",
         sumTitle: "Session Summary",
-        sumSub: "Your performance and rating summary:",
+        sumSub: "Your performance and your chosen rating:",
         sumCorrectLbl: "Correct Answers",
         sumPointsLbl: "Total Points",
-        sumRatingLbl: "App Rating",
+        sumRatingLbl: "Your Rating",
         sumBestLbl: "Best Score (Saved)",
         toCompletionBtn: "Next: Wrap Up",
         playAgainBtn: "Play Again",
@@ -1202,24 +1150,26 @@
         accGradeMid: "تقدم جيد",
         accGradeLow: "يحتاج إلى تدريب إضافي",
         accDetail: (c, t, pct) => `أجبت عن <span class="ltr-inline">${c}</span> من <span class="ltr-inline">${t}</span> أسئلة بشكل صحيح (<span class="ltr-inline">${pct}%</span>) — التقدير: ${pct >= 75 ? "إتقان أمني متقدم" : pct >= 45 ? "تقدم جيد" : "يحتاج إلى تدريب إضافي"}.`,
-        toRatingBtn: "التالي: تقييم ShieldQuest",
-        rateStepLabel: "الخطوة 2/4 — تقييم التطبيق",
-        rateHeading: "ما تقييمك لتطبيق ShieldQuest؟",
-        rateSub: "اختر عدد النجوم لتقييم التجربة التعليمية والقيمة الأمنية:",
+        toRatingBtn: "التالي: تقييمك أنت",
+        rateStepLabel: "الخطوة 2/4 — تقييمك أنت",
+        rateHeading: "اضغط على النجوم لتحديد تقييمك",
+        rateSub: "أنت من يختار التقييم بنفسك (من 0 إلى 5 نجوم):",
+        ratingNotSelected: "لم تختر تقييماً بعد — اضغط على أي نجمة بالأعلى",
+        ratingSelected: (r) => `التقييم الذي اخترته: ${r} من 5 نجوم`,
         ratingOptions: [
           "توعية مفيدة بالمحافظ ومكافحة الاحتيال",
           "تسلسل تعليمي واضح عبر 5 مراحل",
           "واجهة سلسة وسريعة الاستجابة",
           "يستفيد من إضافة أسئلة تدريبية أكثر"
         ],
-        saveRatingBtn: "حفظ التقييم والمتابعة",
+        saveRatingBtn: "تأكيد تقييمي والمتابعة",
         backToScoreBtn: "العودة إلى النتيجة",
         sumStepLabel: "الخطوة 3/4 — الملخص النهائي",
         sumTitle: "ملخص الجلسة",
-        sumSub: "ملخص الأداء والتقييم في هذه الجولة:",
+        sumSub: "ملخص الأداء والتقييم الذي اخترته:",
         sumCorrectLbl: "الإجابات الصحيحة",
         sumPointsLbl: "إجمالي النقاط",
-        sumRatingLbl: "تقييم التطبيق",
+        sumRatingLbl: "تقييمك المختار",
         sumBestLbl: "أعلى نتيجة محفوظة",
         toCompletionBtn: "التالي: الختام",
         playAgainBtn: "اللعب مجدداً",
@@ -1248,7 +1198,7 @@
       totalPoints: 0,
       timeLeft: 15,
       timerId: null,
-      userRating: 3,
+      userRating: 0,
       bestScore: loadBestScore()
     };
 
@@ -1287,18 +1237,9 @@
 
     function triggerAnswerGlow(isCorrect) {
       const quizCard = document.getElementById("quizScreen");
-      const emblems = document.getElementById("celebrationEmblems");
-
       quizCard.classList.remove("correct-lights-glow", "wrong-red-glow");
       void quizCard.offsetWidth;
-
-      if (isCorrect) {
-        quizCard.classList.add("correct-lights-glow");
-        emblems.classList.remove("hidden");
-      } else {
-        quizCard.classList.add("wrong-red-glow");
-        emblems.classList.add("hidden");
-      }
+      quizCard.classList.add(isCorrect ? "correct-lights-glow" : "wrong-red-glow");
     }
 
     function playCue(type) {
@@ -1309,60 +1250,55 @@
         const ctx = new AudioCtx();
         const now = ctx.currentTime;
 
-        if (type === "correct") {
-          // نغمة إنجاز حديثة مشرقة + تصفيق جمهور ناعم متوازن
-          const notes = [587.33, 783.99, 987.77, 1174.66];
-          notes.forEach((freq, idx) => {
+        if (type === "intro") {
+          // نغمة دخول واضحة وناعمة تلفت الانتباه بأناقة
+          const introNotes = [440, 554.37, 659.25, 880];
+          introNotes.forEach((freq, i) => {
             const osc = ctx.createOscillator();
             const gain = ctx.createGain();
-            osc.type = "triangle";
-            const tStart = now + idx * 0.065;
+            osc.type = "sine";
+            const tStart = now + i * 0.08;
             osc.frequency.setValueAtTime(freq, tStart);
             gain.gain.setValueAtTime(0.001, tStart);
-            gain.gain.linearRampToValueAtTime(0.085, tStart + 0.02);
-            gain.gain.exponentialRampToValueAtTime(0.001, tStart + 0.28);
+            gain.gain.linearRampToValueAtTime(0.075, tStart + 0.025);
+            gain.gain.exponentialRampToValueAtTime(0.001, tStart + 0.34);
             osc.connect(gain);
             gain.connect(ctx.destination);
             osc.start(tStart);
-            osc.stop(tStart + 0.3);
+            osc.stop(tStart + 0.36);
           });
-
-          [0.06, 0.12, 0.18, 0.24, 0.30].forEach((offset, i) => {
-            const len = Math.floor(ctx.sampleRate * 0.04);
-            const buf = ctx.createBuffer(1, len, ctx.sampleRate);
-            const ch = buf.getChannelData(0);
-            for (let j = 0; j < len; j++) {
-              ch[j] = (Math.random() * 2 - 1) * Math.exp(-j / (len * 0.32));
-            }
-            const src = ctx.createBufferSource();
-            src.buffer = buf;
-            const bp = ctx.createBiquadFilter();
-            bp.type = "bandpass";
-            bp.frequency.setValueAtTime(1650 + (i % 3) * 260, now + offset);
-            const g = ctx.createGain();
-            g.gain.setValueAtTime(0.075, now + offset);
-            g.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.04);
-            src.connect(bp);
-            bp.connect(g);
-            g.connect(ctx.destination);
-            src.start(now + offset);
-            src.stop(now + offset + 0.042);
+        } else if (type === "correct") {
+          // نغمة إجابة صحيحة واضحة وناعمة وملفتة بتناغم صاعد
+          const winNotes = [523.25, 659.25, 783.99, 1046.5];
+          winNotes.forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "triangle";
+            const tStart = now + idx * 0.075;
+            osc.frequency.setValueAtTime(freq, tStart);
+            gain.gain.setValueAtTime(0.001, tStart);
+            gain.gain.linearRampToValueAtTime(0.085, tStart + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, tStart + 0.32);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(tStart);
+            osc.stop(tStart + 0.34);
           });
         } else if (type === "wrong") {
-          // نغمة خطأ حديثة ناعمة (نغمتان هابطتان متناسقتان)
-          const errSeq = [
-            { f: 392.0, start: 0, dur: 0.16 },
-            { f: 293.66, start: 0.14, dur: 0.26 }
+          // نغمة إجابة خاطئة ناعمة وملفتة بهبوط لطيف مريح للأذن
+          const softWrong = [
+            { f: 349.23, start: 0, dur: 0.18 },
+            { f: 261.63, start: 0.16, dur: 0.28 }
           ];
-          errSeq.forEach((step) => {
+          softWrong.forEach((step) => {
             const osc = ctx.createOscillator();
             const gain = ctx.createGain();
             osc.type = "sine";
             const t0 = now + step.start;
             osc.frequency.setValueAtTime(step.f, t0);
-            osc.frequency.exponentialRampToValueAtTime(step.f * 0.88, t0 + step.dur);
+            osc.frequency.exponentialRampToValueAtTime(step.f * 0.9, t0 + step.dur);
             gain.gain.setValueAtTime(0.001, t0);
-            gain.gain.linearRampToValueAtTime(0.09, t0 + 0.025);
+            gain.gain.linearRampToValueAtTime(0.08, t0 + 0.025);
             gain.gain.exponentialRampToValueAtTime(0.001, t0 + step.dur);
             osc.connect(gain);
             gain.connect(ctx.destination);
@@ -1373,9 +1309,9 @@
           const clickOsc = ctx.createOscillator();
           const clickGain = ctx.createGain();
           clickOsc.type = "sine";
-          clickOsc.frequency.setValueAtTime(620, now);
-          clickGain.gain.setValueAtTime(0.045, now);
-          clickGain.gain.exponentialRampToValueAtTime(0.001, now + 0.075);
+          clickOsc.frequency.setValueAtTime(580, now);
+          clickGain.gain.setValueAtTime(0.04, now);
+          clickGain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
           clickOsc.connect(clickGain);
           clickGain.connect(ctx.destination);
           clickOsc.start(now);
@@ -1446,11 +1382,12 @@
       state.currentIndex = 0;
       state.correctCount = 0;
       state.totalPoints = 0;
+      state.userRating = 0;
       state.timeLeft = mode === "full" ? 20 : 15;
 
       showScreen("quizScreen");
       renderQuestion();
-      playCue("click");
+      playCue("intro");
     }
 
     function startTimerForCurrent() {
@@ -1525,7 +1462,6 @@
       const expBox = document.getElementById("explanationBox");
       const nextBtn = document.getElementById("nextQuestionBtn");
       const prevBtn = document.getElementById("prevQuestionBtn");
-      const emblems = document.getElementById("celebrationEmblems");
 
       prevBtn.textContent = t.prevQuestionBtn;
       prevBtn.disabled = state.currentIndex === 0;
@@ -1533,14 +1469,12 @@
       if (entry.answered) {
         expBox.textContent = content.explain;
         expBox.classList.remove("hidden");
-        emblems.classList.toggle("hidden", !entry.isCorrect);
         nextBtn.textContent =
           questionNum === state.totalQuestions ? t.finishQuizBtn : t.nextQuestionBtn;
         nextBtn.classList.remove("hidden");
       } else {
         expBox.classList.add("hidden");
         expBox.textContent = "";
-        emblems.classList.add("hidden");
         nextBtn.classList.add("hidden");
         startTimerForCurrent();
       }
@@ -1655,6 +1589,20 @@
       select.selectedIndex = Math.min(prevIdx, select.options.length - 1);
     }
 
+    function updateRatingStatusUI() {
+      const t = UI_TEXT[state.lang];
+      const statusEl = document.getElementById("ratingChoiceStatus");
+      const saveBtn = document.getElementById("saveRatingBtn");
+
+      if (state.userRating > 0) {
+        statusEl.textContent = t.ratingSelected(state.userRating);
+        saveBtn.disabled = false;
+      } else {
+        statusEl.textContent = t.ratingNotSelected;
+        saveBtn.disabled = true;
+      }
+    }
+
     function showAccuracyScreen() {
       const t = UI_TEXT[state.lang];
       const pct = getAccuracyPercent();
@@ -1685,12 +1633,17 @@
       document.getElementById("rateHeadingText").textContent = t.rateHeading;
       document.getElementById("rateSubText").textContent = t.rateSub;
       populateRatingSelect();
+
       const handleStarPick = (picked) => {
         state.userRating = picked;
         playCue("click");
         renderStarsDisplay("rateStarsRow", state.userRating, true, handleStarPick);
+        updateRatingStatusUI();
       };
+
       renderStarsDisplay("rateStarsRow", state.userRating, true, handleStarPick);
+      updateRatingStatusUI();
+
       document.getElementById("saveRatingBtn").textContent = t.saveRatingBtn;
       document.getElementById("backToScoreBtn").textContent = t.backToScoreBtn;
 
@@ -1812,6 +1765,7 @@
     });
 
     document.getElementById("saveRatingBtn").addEventListener("click", () => {
+      if (state.userRating <= 0) return;
       playCue("click");
       showSummaryScreen();
     });
