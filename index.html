@@ -9,17 +9,17 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-main: #071226;
-      --bg-card: #0e1d38;
-      --bg-surface: #15284a;
+      --bg-main: #061024;
+      --bg-card: #0c1b36;
+      --bg-surface: #132648;
       --text-main: #f8fafc;
-      --text-muted: #9fb0cc;
-      --gold-start: #f6d365;
-      --gold-end: #c9972c;
+      --text-muted: #a6b7d4;
+      --gold-start: #ffd966;
+      --gold-end: #c89123;
       --accent-blue: #38bdf8;
       --accent-green: #10b981;
       --danger: #ef4444;
-      --border: rgba(255, 255, 255, 0.12);
+      --border: rgba(255, 255, 255, 0.14);
       --star-active: #fbbf24;
       --star-inactive: rgba(255, 255, 255, 0.18);
     }
@@ -30,7 +30,7 @@
       --bg-surface: #f4f7fc;
       --text-main: #0f172a;
       --text-muted: #475569;
-      --border: rgba(15, 23, 42, 0.12);
+      --border: rgba(15, 23, 42, 0.14);
       --star-inactive: rgba(15, 23, 42, 0.16);
     }
 
@@ -42,7 +42,10 @@
 
     body {
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top, #13294b 0%, var(--bg-main) 65%);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.18), transparent 45%),
+        radial-gradient(circle at 80% 18%, rgba(255, 217, 102, 0.12), transparent 40%),
+        var(--bg-main);
       color: var(--text-main);
       min-height: 100vh;
       display: flex;
@@ -66,11 +69,11 @@
       position: relative;
       width: 100%;
       max-width: 440px;
-      background: var(--bg-card);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent 22%), var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 26px;
       padding: 20px 18px 22px;
-      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.42), 0 0 32px rgba(56, 189, 248, 0.08);
       display: flex;
       flex-direction: column;
       gap: 16px;
@@ -84,43 +87,53 @@
     }
 
     .top-bar {
-      display: flex;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       padding: 2px 4px;
     }
 
     .top-left-controls {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
+      justify-self: start;
     }
 
-    .plain-icon-btn {
+    .top-right-controls {
+      display: flex;
+      align-items: center;
+      justify-self: end;
+    }
+
+    .sleek-icon-btn {
       background: transparent;
       border: none;
       color: var(--text-main);
-      font-size: 20px;
-      line-height: 1;
-      padding: 4px;
+      width: 28px;
+      height: 28px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.15s ease, opacity 0.15s ease;
+      transition: transform 0.16s ease, color 0.16s ease, filter 0.16s ease;
     }
 
-    .plain-icon-btn:hover {
-      transform: scale(1.08);
+    .sleek-icon-btn:hover {
+      transform: scale(1.12);
+      color: var(--gold-start);
+      filter: drop-shadow(0 0 8px rgba(255, 217, 102, 0.45));
     }
 
     .top-brand-title {
+      justify-self: center;
+      text-align: center;
       font-size: 19px;
       font-weight: 800;
       color: var(--gold-start);
       letter-spacing: -0.2px;
-      text-align: center;
+      text-shadow: 0 0 16px rgba(255, 217, 102, 0.28);
     }
 
     .hero-badge-wrap {
@@ -129,54 +142,47 @@
       align-items: center;
       text-align: center;
       gap: 12px;
-      margin-top: 6px;
+      margin-top: 4px;
     }
 
     .shield-ring {
-      width: 124px;
-      height: 124px;
+      position: relative;
+      width: 132px;
+      height: 132px;
       border-radius: 50%;
       background: conic-gradient(
-        var(--gold-start) 0deg 120deg,
-        rgba(255, 255, 255, 0.1) 120deg 225deg,
-        var(--accent-blue) 225deg 315deg,
-        rgba(255, 255, 255, 0.1) 315deg 360deg
+        var(--gold-start) 0deg 125deg,
+        rgba(255, 255, 255, 0.08) 125deg 220deg,
+        var(--accent-blue) 220deg 315deg,
+        rgba(255, 255, 255, 0.08) 315deg 360deg
       );
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 6px;
+      box-shadow: 0 0 28px rgba(56, 189, 248, 0.22), 0 0 18px rgba(255, 217, 102, 0.18);
+    }
+
+    .shield-ring::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 217, 102, 0.22) 0%, transparent 72%);
+      pointer-events: none;
     }
 
     .shield-inner {
+      position: relative;
+      z-index: 1;
       width: 100%;
       height: 100%;
       border-radius: 50%;
-      background: var(--bg-surface);
+      background: radial-gradient(circle at 35% 25%, #1d3663, #09152b);
       display: flex;
       align-items: center;
       justify-content: center;
-      border: 1px solid var(--border);
-    }
-
-    .shield-check-emblem {
-      position: relative;
-      width: 54px;
-      height: 60px;
-      border-radius: 12px 12px 26px 26px;
-      background: linear-gradient(145deg, #ffe58f, #d49b27);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 6px 18px rgba(246, 211, 101, 0.35);
-    }
-
-    .shield-check-emblem::after {
-      content: "✓";
-      font-size: 28px;
-      font-weight: 900;
-      color: #0b1931;
-      line-height: 1;
+      border: 1px solid rgba(255, 217, 102, 0.35);
     }
 
     .app-title {
@@ -185,43 +191,84 @@
       font-size: 32px;
       font-weight: 800;
       letter-spacing: -0.3px;
+      text-shadow: 0 2px 18px rgba(255, 217, 102, 0.18);
     }
 
     .app-subtitle {
       width: 100%;
       text-align: center;
       font-size: 14px;
-      line-height: 1.6;
+      line-height: 1.65;
       color: var(--text-muted);
-      max-width: 350px;
+      max-width: 355px;
     }
 
     .card-box {
       position: relative;
-      background: var(--bg-surface);
+      background: linear-gradient(165deg, rgba(255, 255, 255, 0.04), transparent 35%), var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: 20px;
       padding: 16px;
       display: flex;
       flex-direction: column;
       gap: 12px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
 
-    .spotlight-glow {
-      animation: spotlightFlash 0.85s ease;
+    .correct-lights-glow {
+      animation: correctLightsAnim 0.95s ease;
     }
 
-    @keyframes spotlightFlash {
+    @keyframes correctLightsAnim {
       0% {
-        box-shadow: 0 0 0 rgba(246, 211, 101, 0), inset 0 0 0 rgba(246, 211, 101, 0);
+        box-shadow: 0 0 0 rgba(255, 217, 102, 0);
       }
-      45% {
-        box-shadow: 0 0 28px rgba(246, 211, 101, 0.55), 0 0 46px rgba(56, 189, 248, 0.35);
+      40% {
+        box-shadow: 0 0 32px rgba(255, 217, 102, 0.65), 0 0 54px rgba(16, 185, 129, 0.42);
         border-color: var(--gold-start);
       }
       100% {
-        box-shadow: none;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
       }
+    }
+
+    .wrong-red-glow {
+      animation: wrongRedAnim 0.85s ease;
+    }
+
+    @keyframes wrongRedAnim {
+      0% {
+        box-shadow: 0 0 0 rgba(239, 68, 68, 0);
+      }
+      35% {
+        box-shadow: 0 0 34px rgba(239, 68, 68, 0.72), inset 0 0 24px rgba(239, 68, 68, 0.25);
+        border-color: var(--danger);
+      }
+      100% {
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      }
+    }
+
+    .celebration-emblems {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 4px 0;
+    }
+
+    .emblem-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      background: rgba(255, 217, 102, 0.14);
+      color: var(--gold-start);
+      border: 1px solid rgba(255, 217, 102, 0.35);
+      box-shadow: 0 0 14px rgba(255, 217, 102, 0.22);
     }
 
     .section-heading {
@@ -245,6 +292,7 @@
     }
 
     .mode-btn {
+      position: relative;
       border: none;
       border-radius: 16px;
       padding: 16px 12px;
@@ -254,12 +302,29 @@
       align-items: center;
       gap: 5px;
       text-align: center;
+      overflow: hidden;
       transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .mode-btn::before {
+      content: "";
+      position: absolute;
+      top: -40%;
+      left: -60%;
+      width: 55%;
+      height: 180%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+      transform: rotate(22deg);
+      transition: left 0.45s ease;
     }
 
     .mode-btn:hover {
       transform: translateY(-2px);
-      filter: brightness(1.04);
+      filter: brightness(1.05);
+    }
+
+    .mode-btn:hover::before {
+      left: 130%;
     }
 
     .mode-quick {
@@ -426,7 +491,7 @@
       font-weight: 700;
       line-height: 1.5;
       cursor: pointer;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
+      transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
     }
 
     html[lang="ar"] .option-btn {
@@ -440,12 +505,14 @@
 
     .option-btn.correct {
       border-color: var(--accent-green);
-      background: rgba(16, 185, 129, 0.16);
+      background: rgba(16, 185, 129, 0.18);
+      box-shadow: 0 0 18px rgba(16, 185, 129, 0.28);
     }
 
     .option-btn.wrong {
       border-color: var(--danger);
-      background: rgba(239, 68, 68, 0.16);
+      background: rgba(239, 68, 68, 0.22);
+      box-shadow: 0 0 20px rgba(239, 68, 68, 0.36);
     }
 
     .feedback-box {
@@ -610,20 +677,47 @@
     <!-- Top Header -->
     <header class="top-bar">
       <div class="top-left-controls">
-        <button type="button" class="plain-icon-btn" id="soundToggleBtn" aria-label="Sound">🔊</button>
-        <button type="button" class="plain-icon-btn" id="langToggleBtn" aria-label="Language">🌐</button>
+        <button type="button" class="sleek-icon-btn" id="soundToggleBtn" aria-label="Sound"></button>
+        <button type="button" class="sleek-icon-btn" id="langToggleBtn" aria-label="Language">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+        </button>
       </div>
+
       <div class="top-brand-title">ShieldQuest</div>
-      <button type="button" class="plain-icon-btn" id="themeToggleBtn" aria-label="Theme">🌙</button>
+
+      <div class="top-right-controls">
+        <button type="button" class="sleek-icon-btn" id="themeToggleBtn" aria-label="Theme"></button>
+      </div>
     </header>
 
     <!-- Screen 1: Home / Mode Selection -->
     <section id="homeScreen" class="hero-badge-wrap">
       <div class="shield-ring">
         <div class="shield-inner">
-          <div class="shield-check-emblem"></div>
+          <svg width="74" height="74" viewBox="0 0 100 100" aria-hidden="true">
+            <defs>
+              <linearGradient id="sqShieldGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#1e40af"></stop>
+                <stop offset="100%" stop-color="#0f172a"></stop>
+              </linearGradient>
+              <linearGradient id="sqGoldGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ffe58f"></stop>
+                <stop offset="100%" stop-color="#c98a1c"></stop>
+              </linearGradient>
+            </defs>
+            <path d="M50 10 L84 23 V48 C84 69 69 84 50 91 C31 84 16 69 16 48 V23 Z"
+                  fill="url(#sqShieldGrad)" stroke="url(#sqGoldGrad)" stroke-width="4.5"></path>
+            <circle cx="47" cy="48" r="18" fill="rgba(14, 165, 233, 0.16)" stroke="url(#sqGoldGrad)" stroke-width="4"></circle>
+            <path d="M39 48.5 L45 54.5 L56.5 42" fill="none" stroke="#38bdf8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            <line x1="60" y1="61" x2="72" y2="73" stroke="url(#sqGoldGrad)" stroke-width="5" stroke-linecap="round"></line>
+          </svg>
         </div>
       </div>
+
       <h1 class="app-title">ShieldQuest</h1>
       <p class="app-subtitle" id="heroSubtitle"></p>
 
@@ -664,6 +758,11 @@
       <h2 class="question-text" id="questionText"></h2>
 
       <div class="options-list" id="optionsContainer"></div>
+
+      <div class="celebration-emblems hidden" id="celebrationEmblems" aria-hidden="true">
+        <span class="emblem-chip">✦ SHIELD BOOST</span>
+        <span class="emblem-chip">★ CROWD CHEER</span>
+      </div>
 
       <div class="feedback-box hidden" id="explanationBox"></div>
 
@@ -1113,6 +1212,18 @@
       bestScore: loadBestScore()
     };
 
+    function renderTopIcons() {
+      const soundBtn = document.getElementById("soundToggleBtn");
+      soundBtn.innerHTML = state.soundOn
+        ? `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>`
+        : `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>`;
+
+      const themeBtn = document.getElementById("themeToggleBtn");
+      themeBtn.innerHTML = state.lightTheme
+        ? `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>`
+        : `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
+    }
+
     function loadBestScore() {
       const raw = localStorage.getItem(BEST_SCORE_STORAGE_KEY);
       const parsed = raw !== null ? Number(raw) : 0;
@@ -1134,11 +1245,20 @@
       renderAll();
     }
 
-    function triggerSpotlightLights() {
+    function triggerAnswerGlow(isCorrect) {
       const quizCard = document.getElementById("quizScreen");
-      quizCard.classList.remove("spotlight-glow");
+      const emblems = document.getElementById("celebrationEmblems");
+
+      quizCard.classList.remove("correct-lights-glow", "wrong-red-glow");
       void quizCard.offsetWidth;
-      quizCard.classList.add("spotlight-glow");
+
+      if (isCorrect) {
+        quizCard.classList.add("correct-lights-glow");
+        emblems.classList.remove("hidden");
+      } else {
+        quizCard.classList.add("wrong-red-glow");
+        emblems.classList.add("hidden");
+      }
     }
 
     function playCue(type) {
@@ -1150,55 +1270,94 @@
         const now = ctx.currentTime;
 
         if (type === "correct") {
-          // نغمة تصفيق وتصاعد احتفالي عند الإجابة الصحيحة
-          [0, 0.045, 0.09, 0.14].forEach((offset, i) => {
-            const clapOsc = ctx.createOscillator();
-            const clapGain = ctx.createGain();
-            clapOsc.type = "triangle";
-            clapOsc.frequency.setValueAtTime(950 + i * 180, now + offset);
-            clapGain.gain.setValueAtTime(0.065, now + offset);
-            clapGain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.04);
-            clapOsc.connect(clapGain);
-            clapGain.connect(ctx.destination);
-            clapOsc.start(now + offset);
-            clapOsc.stop(now + offset + 0.045);
+          // تصفيق جمهور متتابع + نغمة احتفالية مشرقة
+          const clapTimes = [0, 0.04, 0.08, 0.12, 0.16, 0.21, 0.26, 0.31];
+          clapTimes.forEach((tOffset, idx) => {
+            const bufferSize = Math.floor(ctx.sampleRate * 0.045);
+            const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+            const output = noiseBuffer.getChannelData(0);
+            for (let i = 0; i < bufferSize; i++) {
+              output[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.35));
+            }
+            const whiteNoise = ctx.createBufferSource();
+            whiteNoise.buffer = noiseBuffer;
+
+            const filter = ctx.createBiquadFilter();
+            filter.type = "bandpass";
+            filter.frequency.setValueAtTime(1400 + (idx % 3) * 320, now + tOffset);
+            filter.Q.setValueAtTime(1.2, now + tOffset);
+
+            const gain = ctx.createGain();
+            gain.gain.setValueAtTime(0.11, now + tOffset);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + tOffset + 0.044);
+
+            whiteNoise.connect(filter);
+            filter.connect(gain);
+            gain.connect(ctx.destination);
+            whiteNoise.start(now + tOffset);
+            whiteNoise.stop(now + tOffset + 0.045);
           });
 
-          const fanfare = ctx.createOscillator();
-          const fanfareGain = ctx.createGain();
-          fanfare.type = "sine";
-          fanfare.frequency.setValueAtTime(587.33, now + 0.16);
-          fanfare.frequency.setValueAtTime(783.99, now + 0.25);
-          fanfareGain.gain.setValueAtTime(0.075, now + 0.16);
-          fanfareGain.gain.exponentialRampToValueAtTime(0.001, now + 0.46);
-          fanfare.connect(fanfareGain);
-          fanfareGain.connect(ctx.destination);
-          fanfare.start(now + 0.16);
-          fanfare.stop(now + 0.48);
+          const chordNotes = [523.25, 659.25, 783.99, 1046.5];
+          chordNotes.forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(freq, now + 0.14 + i * 0.065);
+            gain.gain.setValueAtTime(0.06, now + 0.14 + i * 0.065);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14 + i * 0.065 + 0.22);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + 0.14 + i * 0.065);
+            osc.stop(now + 0.14 + i * 0.065 + 0.24);
+          });
         } else if (type === "wrong") {
-          // نغمة خطأ واضحة ومميزة عند الإجابة الخاطئة
-          const errOsc = ctx.createOscillator();
-          const errGain = ctx.createGain();
-          errOsc.type = "sawtooth";
-          errOsc.frequency.setValueAtTime(240, now);
-          errOsc.frequency.linearRampToValueAtTime(145, now + 0.28);
-          errGain.gain.setValueAtTime(0.07, now);
-          errGain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
-          errOsc.connect(errGain);
-          errGain.connect(ctx.destination);
-          errOsc.start(now);
-          errOsc.stop(now + 0.32);
+          // نغمة خطأ واضحة + همهمة/تفاعل جمهور خفيف على الخطأ
+          const buzzOsc = ctx.createOscillator();
+          const buzzGain = ctx.createGain();
+          buzzOsc.type = "sawtooth";
+          buzzOsc.frequency.setValueAtTime(215, now);
+          buzzOsc.frequency.linearRampToValueAtTime(125, now + 0.34);
+          buzzGain.gain.setValueAtTime(0.08, now);
+          buzzGain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+          buzzOsc.connect(buzzGain);
+          buzzGain.connect(ctx.destination);
+          buzzOsc.start(now);
+          buzzOsc.stop(now + 0.38);
+
+          const murmurSize = Math.floor(ctx.sampleRate * 0.38);
+          const murmurBuffer = ctx.createBuffer(1, murmurSize, ctx.sampleRate);
+          const mData = murmurBuffer.getChannelData(0);
+          for (let i = 0; i < murmurSize; i++) {
+            mData[i] = (Math.random() * 2 - 1) * 0.6;
+          }
+          const murmurSrc = ctx.createBufferSource();
+          murmurSrc.buffer = murmurBuffer;
+
+          const lowPass = ctx.createBiquadFilter();
+          lowPass.type = "lowpass";
+          lowPass.frequency.setValueAtTime(420, now + 0.05);
+
+          const mGain = ctx.createGain();
+          mGain.gain.setValueAtTime(0.05, now + 0.05);
+          mGain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+
+          murmurSrc.connect(lowPass);
+          lowPass.connect(mGain);
+          mGain.connect(ctx.destination);
+          murmurSrc.start(now + 0.05);
+          murmurSrc.stop(now + 0.43);
         } else {
           const clickOsc = ctx.createOscillator();
           const clickGain = ctx.createGain();
           clickOsc.type = "sine";
-          clickOsc.frequency.setValueAtTime(520, now);
-          clickGain.gain.setValueAtTime(0.045, now);
-          clickGain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+          clickOsc.frequency.setValueAtTime(540, now);
+          clickGain.gain.setValueAtTime(0.04, now);
+          clickGain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
           clickOsc.connect(clickGain);
           clickGain.connect(ctx.destination);
           clickOsc.start(now);
-          clickOsc.stop(now + 0.1);
+          clickOsc.stop(now + 0.09);
         }
       } catch (_) {}
     }
@@ -1207,11 +1366,9 @@
       let correct = 0;
       let points = 0;
       state.answersHistory.forEach((entry) => {
-        if (entry && entry.answered) {
-          if (entry.isCorrect) {
-            correct += 1;
-            points += entry.earnedPoints || 4;
-          }
+        if (entry && entry.answered && entry.isCorrect) {
+          correct += 1;
+          points += entry.earnedPoints || 4;
         }
       });
       state.correctCount = correct;
@@ -1346,6 +1503,7 @@
       const expBox = document.getElementById("explanationBox");
       const nextBtn = document.getElementById("nextQuestionBtn");
       const prevBtn = document.getElementById("prevQuestionBtn");
+      const emblems = document.getElementById("celebrationEmblems");
 
       prevBtn.textContent = t.prevQuestionBtn;
       prevBtn.disabled = state.currentIndex === 0;
@@ -1353,12 +1511,14 @@
       if (entry.answered) {
         expBox.textContent = content.explain;
         expBox.classList.remove("hidden");
+        emblems.classList.toggle("hidden", !entry.isCorrect);
         nextBtn.textContent =
           questionNum === state.totalQuestions ? t.finishQuizBtn : t.nextQuestionBtn;
         nextBtn.classList.remove("hidden");
       } else {
         expBox.classList.add("hidden");
         expBox.textContent = "";
+        emblems.classList.add("hidden");
         nextBtn.classList.add("hidden");
         startTimerForCurrent();
       }
@@ -1395,12 +1555,8 @@
 
       document.getElementById("livePointsText").textContent = String(state.totalPoints);
 
-      if (isCorrect) {
-        triggerSpotlightLights();
-        playCue("correct");
-      } else {
-        playCue("wrong");
-      }
+      triggerAnswerGlow(isCorrect);
+      playCue(isCorrect ? "correct" : "wrong");
 
       const expBox = document.getElementById("explanationBox");
       expBox.textContent = content.explain;
@@ -1568,8 +1724,7 @@
       document.documentElement.dir = isAr ? "rtl" : "ltr";
       document.body.classList.toggle("light-theme", state.lightTheme);
 
-      document.getElementById("soundToggleBtn").textContent = state.soundOn ? "🔊" : "🔇";
-      document.getElementById("themeToggleBtn").textContent = state.lightTheme ? "☀️" : "🌙";
+      renderTopIcons();
 
       const t = UI_TEXT[state.lang];
       document.getElementById("heroSubtitle").textContent = t.heroSubtitle;
