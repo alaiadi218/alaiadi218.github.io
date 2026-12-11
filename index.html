@@ -1,30 +1,31 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Pi Quiz</title>
+<title>ShieldQuest</title>
 <script src="https://sdk.minepi.com/pi-sdk.js"></script>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@500;700;800&family=Inter:wght@500;600;700;800&display=swap');
 :root{
-  --bg:#0d1022;
-  --bg2:#17132f;
-  --text:#fff;
-  --muted:#c6bfd9;
-  --gold:#e4bd4e;
-  --gold2:#ffd86e;
-  --gold3:#fff0a8;
-  --purple:#b878ff;
+  --bg:#091124;
+  --bg2:#101d3b;
+  --text:#f8fafc;
+  --muted:#b7c5e2;
+  --gold:#f0c44b;
+  --gold2:#ffe07d;
+  --gold3:#fff3bd;
+  --accent:#38bdf8;
   --green:#28dc7c;
   --green2:#65f5a6;
   --red:#ff5472;
-  --shadow:0 24px 70px rgba(0,0,0,.42)
+  --shadow:0 24px 70px rgba(0,0,0,.45)
 }
-*{box-sizing:border-box;margin:0;padding:0;font-family:'Tajawal','Cairo','Inter',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Inter','Tajawal','Cairo',sans-serif}
+html[lang="ar"] *{font-family:'Tajawal','Cairo','Inter',sans-serif}
 body{
   min-height:100vh;
-  background:radial-gradient(circle at 20% 10%,#2b2051 0,transparent 32%),linear-gradient(145deg,var(--bg),var(--bg2));
+  background:radial-gradient(circle at 20% 10%,rgba(56,189,248,.18) 0,transparent 34%),linear-gradient(145deg,var(--bg),var(--bg2));
   color:var(--text);
   padding:18px 14px 34px;
   display:flex;
@@ -37,9 +38,9 @@ body{
   position:relative;
   overflow:hidden;
   padding:24px 20px 22px;
-  border:1px solid rgba(210,181,90,.28);
+  border:1px solid rgba(240,196,75,.28);
   border-radius:32px;
-  background:linear-gradient(145deg,rgba(38,31,70,.88),rgba(19,18,42,.76));
+  background:linear-gradient(145deg,rgba(19,34,68,.92),rgba(10,18,38,.84));
   box-shadow:var(--shadow);
   backdrop-filter:blur(18px)
 }
@@ -48,79 +49,76 @@ body{
   position:absolute;
   inset:0;
   pointer-events:none;
-  background:linear-gradient(125deg,rgba(255,255,255,.07),transparent 28%,transparent 68%,rgba(209,170,57,.07))
+  background:linear-gradient(125deg,rgba(56,189,248,.07),transparent 28%,transparent 68%,rgba(240,196,75,.07))
 }
 .top-icon-bar,.hero-section,.quiz-wrap,.result-screen,.footer-meta{position:relative;z-index:1}
-.top-icon-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.top-icon-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;gap:8px}
+.top-controls-right{display:flex;align-items:center;gap:6px}
 .brand{
   display:inline-flex;
   flex-direction:row;
-  align-items:baseline;
-  gap:5px;
+  align-items:center;
+  gap:8px;
   direction:ltr;
   unicode-bidi:isolate;
-  font-family:'Inter','Tajawal',sans-serif;
+  font-family:'Inter',sans-serif;
   font-weight:800;
   padding:2px 6px
 }
-.brand-pi{
-  font-size:1.95rem;
+.brand-name{
+  font-size:1.38rem;
   font-weight:800;
-  letter-spacing:.4px;
-  background-image:linear-gradient(135deg,#fff8c6 0%,#ffd86e 48%,#e4bd4e 100%);
+  letter-spacing:.3px;
+  background-image:linear-gradient(135deg,#fff8c6 0%,#ffe07d 48%,#f0c44b 100%);
   -webkit-background-clip:text;
   background-clip:text;
   color:transparent
 }
-.brand-quiz{
-  font-size:.98rem;
-  font-weight:700;
-  letter-spacing:.5px;
-  color:#efe9ff
+.lang-pill-btn{
+  border:1px solid rgba(240,196,75,.35);
+  background:rgba(255,255,255,.06);
+  color:var(--gold2);
+  border-radius:10px;
+  padding:5px 9px;
+  font-size:.76rem;
+  font-weight:800;
+  cursor:pointer;
+  transition:.2s
 }
+.lang-pill-btn:hover{background:rgba(240,196,75,.15)}
 .plain-icon-btn{
   width:34px;height:34px;border:none;border-radius:0;background:transparent;
-  color:var(--purple);display:grid;place-items:center;cursor:pointer;
+  color:var(--accent);display:grid;place-items:center;cursor:pointer;
   box-shadow:none;transition:transform .2s,color .2s,opacity .2s
 }
 .plain-icon-btn:hover{transform:scale(1.12);color:var(--gold2);background:transparent}
 .plain-icon-btn.muted{opacity:.42}
 .hero-section{text-align:center;padding:18px 6px 8px}
-.pi-circle-badge{
-  width:138px;height:138px;margin:6px auto 22px;border-radius:50%;display:grid;place-items:center;
-  background:radial-gradient(circle at 35% 25%,#43336e,#17152f 66%);
-  border:7px solid rgba(255,255,255,.14);
-  box-shadow:0 0 0 5px rgba(228,189,78,.22),0 0 38px rgba(228,189,78,.3);
+.shield-circle-badge{
+  width:136px;height:136px;margin:6px auto 22px;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 35% 25%,#1e3a6e,#0b152b 70%);
+  border:7px solid rgba(56,189,248,.18);
+  box-shadow:0 0 0 5px rgba(240,196,75,.22),0 0 38px rgba(56,189,248,.24);
   position:relative
 }
-.pi-circle-badge:after{
+.shield-circle-badge:after{
   content:'';position:absolute;inset:-7px;border-radius:50%;border:4px solid transparent;
-  border-top-color:var(--gold2);border-right-color:var(--gold);transform:rotate(22deg)
-}
-.pi-symbol-glyph{
-  font-size:5.2rem;font-family:Georgia,serif;font-weight:800;color:var(--gold2);
-  text-shadow:0 0 22px rgba(255,216,110,.35)
+  border-top-color:var(--gold2);border-right-color:var(--accent);transform:rotate(22deg)
 }
 .hero-title{
-  display:inline-flex;
-  flex-direction:row;
-  align-items:baseline;
-  justify-content:center;
-  gap:8px;
-  direction:ltr;
-  unicode-bidi:isolate;
-  font-family:'Inter','Tajawal',sans-serif;
+  font-family:'Inter','Tajawal','Cairo',sans-serif;
   font-weight:800;
-  margin-bottom:12px
+  font-size:2.25rem;
+  color:var(--gold2);
+  margin-bottom:12px;
+  letter-spacing:.2px
 }
-.hero-title-pi{font-size:2.65rem;color:var(--gold2)}
-.hero-title-quiz{font-size:1.5rem;color:#ffffff;font-weight:700}
 .hero-subtitle{
-  font-size:1.02rem;line-height:1.9;color:var(--muted);max-width:440px;margin:0 auto 22px
+  font-size:1rem;line-height:1.85;color:var(--muted);max-width:455px;margin:0 auto 22px
 }
 .pace-picker{
   margin-top:14px;padding:16px 14px;border-radius:20px;
-  background:rgba(255,255,255,.06);border:1px solid rgba(255,216,110,.32);
+  background:rgba(255,255,255,.06);border:1px solid rgba(240,196,75,.32);
   animation:enter .25s ease
 }
 .pace-title{font-size:1.04rem;font-weight:800;color:var(--gold2);margin-bottom:6px}
@@ -131,17 +129,17 @@ body{
   cursor:pointer;transition:.2s;line-height:1.4
 }
 .pace-btn.fast{
-  color:#11261a;
+  color:#092114;
   background:linear-gradient(135deg,#9effc8,#28dc7c 55%,#149e52);
   box-shadow:0 8px 18px rgba(40,220,124,.24)
 }
 .pace-btn.slow{
   color:#211504;
   background:linear-gradient(135deg,var(--gold3),var(--gold2) 45%,var(--gold));
-  box-shadow:0 8px 18px rgba(228,189,78,.24)
+  box-shadow:0 8px 18px rgba(240,196,75,.24)
 }
 .pace-btn:hover{transform:translateY(-2px);filter:brightness(1.05)}
-.pace-sub{display:block;font-size:.76rem;font-weight:700;opacity:.85;margin-top:2px}
+.pace-sub{display:block;font-size:.76rem;font-weight:700;opacity:.88;margin-top:2px}
 .cancel-pace-btn{
   margin-top:10px;width:100%;border:none;background:transparent;color:var(--muted);
   font-size:.86rem;font-weight:700;cursor:pointer;padding:6px
@@ -150,17 +148,17 @@ body{
 
 .primary-btn{
   width:100%;border:0;border-radius:17px;padding:15px 18px;color:#211504;
-  background:linear-gradient(135deg,var(--gold3),var(--gold2) 35%,var(--gold) 72%,#ad801d);
-  font-size:1.06rem;font-weight:800;cursor:pointer;
+  background:linear-gradient(135deg,var(--gold3),var(--gold2) 35%,var(--gold) 72%,#b88618);
+  font-size:1.04rem;font-weight:800;cursor:pointer;
   box-shadow:0 12px 25px rgba(196,145,28,.32);transition:.2s
 }
 .primary-btn:hover{transform:translateY(-2px);filter:brightness(1.06)}
 .secondary-btn{
-  width:100%;border:1px solid rgba(255,216,110,.32);border-radius:16px;padding:13px 16px;
-  color:var(--gold2);background:rgba(255,255,255,.05);font-size:.98rem;font-weight:700;
+  width:100%;border:1px solid rgba(240,196,75,.32);border-radius:16px;padding:13px 16px;
+  color:var(--gold2);background:rgba(255,255,255,.05);font-size:.96rem;font-weight:700;
   cursor:pointer;transition:.2s;margin-top:10px
 }
-.secondary-btn:hover{background:rgba(255,216,110,.12)}
+.secondary-btn:hover{background:rgba(240,196,75,.12)}
 .hidden{display:none!important}
 .quiz-wrap{padding-top:5px}
 .progress-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
@@ -190,21 +188,21 @@ body{
 .timer{border:none;border-radius:0;padding:2px 4px;color:var(--muted);font-weight:700;direction:ltr;unicode-bidi:isolate}
 .timer.timeout-alert{color:var(--red);font-weight:800}
 .question-card{padding:18px 0}
-.question-text{font-size:1.22rem;font-weight:800;line-height:1.8;margin-bottom:18px}
+.question-text{font-size:1.18rem;font-weight:800;line-height:1.75;margin-bottom:18px}
 .options-list{display:flex;flex-direction:column;gap:11px}
 .option-btn{
-  width:100%;text-align:right;color:var(--text);background:rgba(255,255,255,.065);
+  width:100%;text-align:inherit;color:var(--text);background:rgba(255,255,255,.065);
   border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:15px 16px;
-  font-size:.98rem;font-weight:700;line-height:1.65;cursor:pointer;transition:.18s
+  font-size:.97rem;font-weight:700;line-height:1.6;cursor:pointer;transition:.18s
 }
-.option-btn:hover:not(:disabled){transform:translateX(-3px);border-color:var(--gold);background:rgba(228,189,78,.1)}
+.option-btn:hover:not(:disabled){transform:translateY(-1px);border-color:var(--gold);background:rgba(240,196,75,.11)}
 .option-btn.correct{background:rgba(40,220,124,.22);border-color:var(--green);color:#c8ffdf;box-shadow:0 0 20px rgba(40,220,124,.18)}
 .option-btn.wrong{background:rgba(255,84,114,.24);border-color:var(--red);color:#ffd2db;animation:shake .32s}
 .option-btn.missed-time{border-color:rgba(255,84,114,.45);opacity:.78}
 .quick-note{
   margin-top:14px;padding:12px 14px;border-radius:14px;
   background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);
-  color:var(--muted);font-size:.88rem;line-height:1.7
+  color:var(--muted);font-size:.88rem;line-height:1.65
 }
 .quick-note.timeout-note{
   border-color:rgba(255,84,114,.45);
@@ -213,12 +211,12 @@ body{
 }
 .question-stage-enter{animation:enter .38s cubic-bezier(.2,.8,.2,1)}
 .question-stage-exit{animation:exit .32s ease forwards}
-@keyframes enter{from{opacity:0;transform:translateX(-24px) scale(.98)}to{opacity:1;transform:none}}
-@keyframes exit{to{opacity:0;transform:translateX(24px) scale(.98)}}
-@keyframes shake{20%{transform:translateX(8px)}40%{transform:translateX(-8px)}60%{transform:translateX(6px)}80%{transform:translateX(-6px)}}
+@keyframes enter{from{opacity:0;transform:translateX(-20px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes exit{to{opacity:0;transform:translateX(20px) scale(.98)}}
+@keyframes shake{20%{transform:translateX(7px)}40%{transform:translateX(-7px)}60%{transform:translateX(5px)}80%{transform:translateX(-5px)}}
 
 .result-screen{text-align:center;padding:6px 2px}
-.result-title{font-size:1.35rem;font-weight:800;color:var(--text);margin-bottom:8px}
+.result-title{font-size:1.32rem;font-weight:800;color:var(--text);margin-bottom:8px}
 .step-badge{
   display:inline-block;padding:4px 8px;border:none;border-radius:0;font-size:.84rem;font-weight:800;
   color:var(--gold2);background:transparent;margin-bottom:12px
@@ -226,7 +224,7 @@ body{
 .step-card{
   padding:20px 16px;border-radius:22px;
   background:rgba(255,255,255,.055);
-  border:1px solid rgba(255,216,110,.28);
+  border:1px solid rgba(240,196,75,.28);
   box-shadow:0 12px 28px rgba(0,0,0,.22);
   animation:enter .35s ease
 }
@@ -236,12 +234,12 @@ body{
 }
 .result-score{
   font-family:'Inter',sans-serif;font-weight:800;font-size:2.45rem;
-  background:linear-gradient(145deg,#fff6be,#ffd86e 48%,#c99316 100%);
+  background:linear-gradient(145deg,#fff6be,#ffe07d 48%,#c99316 100%);
   -webkit-background-clip:text;background-clip:text;color:transparent
 }
 .grade-chip{
   display:inline-block;margin:4px auto 10px;padding:4px 12px;border:none;border-radius:0;
-  font-size:1.18rem;font-weight:800;background:transparent;color:#fff5b8
+  font-size:1.15rem;font-weight:800;background:transparent;color:#fff5b8
 }
 .result-sub{color:var(--muted);line-height:1.75;margin-bottom:14px;font-size:.95rem}
 
@@ -269,20 +267,20 @@ body{
 .stat span{font-size:.82rem;color:var(--muted)}
 
 .poll-select{
-  width:100%;padding:12px;border-radius:12px;background:#211b3d;color:var(--text);
+  width:100%;padding:12px;border-radius:12px;background:#12203f;color:var(--text);
   border:1px solid rgba(255,255,255,.18);font-size:.9rem;margin:10px 0 14px
 }
 .farewell-message{
   padding:18px 16px;border-radius:18px;
-  background:linear-gradient(135deg,rgba(40,220,124,.16),rgba(255,216,110,.15));
-  border:1px solid rgba(255,216,110,.55);
-  color:#fff8cc;font-size:.98rem;font-weight:700;line-height:1.95;text-align:center;
+  background:linear-gradient(135deg,rgba(40,220,124,.16),rgba(255,224,125,.15));
+  border:1px solid rgba(255,224,125,.55);
+  color:#fff8cc;font-size:.98rem;font-weight:700;line-height:1.9;text-align:center;
   margin-bottom:14px
 }
 .ui-toast{
   position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
   z-index:30;max-width:90%;padding:10px 16px;border-radius:14px;
-  background:rgba(22,19,46,.95);border:1px solid rgba(255,216,110,.45);
+  background:rgba(13,24,48,.96);border:1px solid rgba(255,224,125,.45);
   color:#fff8cc;font-size:.88rem;font-weight:700;text-align:center;
   box-shadow:0 10px 26px rgba(0,0,0,.38);opacity:0;pointer-events:none;transition:.25s
 }
@@ -304,81 +302,91 @@ body{
 .footer-links-row a{color:var(--gold2);text-decoration:none}
 .footer-links-row a:hover{text-decoration:underline}
 
-body:not(.night-mode){background:radial-gradient(circle at 18% 8%,rgba(255,216,110,.32) 0,transparent 36%),linear-gradient(155deg,#f8f5ff 0%,#efe9fc 55%,#f7f2e4 100%);color:#1b122b}
-body:not(.night-mode) .result-title{color:#1b122b}
-body:not(.night-mode) .app-container{background:linear-gradient(155deg,rgba(255,255,255,.94),rgba(246,242,255,.92));border-color:rgba(198,152,28,.35);box-shadow:0 22px 60px rgba(68,42,120,.14)}
-body:not(.night-mode) .brand-pi{background-image:linear-gradient(135deg,#9a6300 0%,#d49b00 100%)}
-body:not(.night-mode) .brand-quiz,body:not(.night-mode) .hero-title-quiz{color:#2d2144}
+body:not(.night-mode){background:radial-gradient(circle at 18% 8%,rgba(56,189,248,.16) 0,transparent 36%),linear-gradient(155deg,#f4f8ff 0%,#e9f1fc 55%,#f8f4e8 100%);color:#101c36}
+body:not(.night-mode) .result-title{color:#101c36}
+body:not(.night-mode) .app-container{background:linear-gradient(155deg,rgba(255,255,255,.95),rgba(242,247,255,.93));border-color:rgba(198,152,28,.35);box-shadow:0 22px 60px rgba(16,28,54,.12)}
+body:not(.night-mode) .brand-name{background-image:linear-gradient(135deg,#8f5b00 0%,#c98d00 100%)}
+body:not(.night-mode) .hero-title{color:#9a6300}
 body:not(.night-mode) .pi-user-status{color:#9a6300}
 body:not(.night-mode) .pi-login-btn{color:#128c49}
-body:not(.night-mode) .plain-icon-btn{color:#6d35d8}
+body:not(.night-mode) .lang-pill-btn{background:rgba(16,28,54,.05);color:#101c36;border-color:rgba(16,28,54,.18)}
+body:not(.night-mode) .plain-icon-btn{color:#0284c7}
 body:not(.night-mode) .plain-icon-btn:hover{color:#b87f00;background:transparent}
-body:not(.night-mode) .pi-circle-badge{background:radial-gradient(circle at 35% 25%,#ffffff,#ece3ff 72%);border-color:rgba(109,53,216,.16);box-shadow:0 0 0 5px rgba(212,163,34,.22),0 14px 32px rgba(109,53,216,.16)}
-body:not(.night-mode) .pi-symbol-glyph{color:#b87f00;text-shadow:0 2px 12px rgba(212,163,34,.28)}
-body:not(.night-mode) .hero-subtitle,body:not(.night-mode) .meta-row,body:not(.night-mode) .timer,body:not(.night-mode) .quick-note,body:not(.night-mode) .result-sub,body:not(.night-mode) .stat span,body:not(.night-mode) .footer-meta,body:not(.night-mode) .pace-desc,body:not(.night-mode) .cancel-pace-btn{color:#574b6e}
-body:not(.night-mode) .stage-label-chip,body:not(.night-mode) .stat b,body:not(.night-mode) .step-badge,.grade-chip,.footer-links-row a,.pace-title{color:#b47600}
+body:not(.night-mode) .shield-circle-badge{background:radial-gradient(circle at 35% 25%,#ffffff,#e2efff 72%);border-color:rgba(2,132,199,.18);box-shadow:0 0 0 5px rgba(212,163,34,.22),0 14px 32px rgba(2,132,199,.14)}
+body:not(.night-mode) .hero-subtitle,body:not(.night-mode) .meta-row,body:not(.night-mode) .timer,body:not(.night-mode) .quick-note,body:not(.night-mode) .result-sub,body:not(.night-mode) .stat span,body:not(.night-mode) .footer-meta,body:not(.night-mode) .pace-desc,body:not(.night-mode) .cancel-pace-btn{color:#475569}
+body:not(.night-mode) .stage-label-chip,body:not(.night-mode) .stat b,body:not(.night-mode) .step-badge,.grade-chip,.footer-links-row a,.pace-title{color:#a86d00}
 body:not(.night-mode) .progress-bar-bg{background:rgba(22,163,87,.14);border-color:rgba(22,163,87,.28)}
 body:not(.night-mode) .meter-num{color:#128c49}
-body:not(.night-mode) .timer,body:not(.night-mode) .quick-note,body:not(.night-mode) .stat,body:not(.night-mode) .step-card,body:not(.night-mode) .pace-picker{background:rgba(109,53,216,.045);border-color:rgba(109,53,216,.14)}
-body:not(.night-mode) .option-btn{color:#1b122b;background:#ffffff;border-color:rgba(109,53,216,.18);box-shadow:0 4px 12px rgba(45,25,85,.05)}
+body:not(.night-mode) .timer,body:not(.night-mode) .quick-note,body:not(.night-mode) .stat,body:not(.night-mode) .step-card,body:not(.night-mode) .pace-picker{background:rgba(2,132,199,.05);border-color:rgba(2,132,199,.15)}
+body:not(.night-mode) .option-btn{color:#101c36;background:#ffffff;border-color:rgba(16,28,54,.15);box-shadow:0 4px 12px rgba(16,28,54,.05)}
 body:not(.night-mode) .option-btn:hover:not(:disabled){background:#fff9e6;border-color:#d49b00}
 body:not(.night-mode) .option-btn.correct{background:rgba(36,184,106,.16);border-color:#1ea860;color:#0b572e}
 body:not(.night-mode) .option-btn.wrong{background:rgba(235,54,90,.16);border-color:#d9294c;color:#7d0c24}
-body:not(.night-mode) .star{color:rgba(27,18,43,.15);text-shadow:none}
-body:not(.night-mode) .poll-select{background:#ffffff;color:#1b122b;border-color:rgba(109,53,216,.22)}
-body:not(.night-mode) .farewell-message{background:linear-gradient(135deg,rgba(36,184,106,.16),rgba(255,216,110,.22));border-color:#b47600;color:#1b122b}
-body:not(.night-mode) .ui-toast{background:#ffffff;color:#1b122b;border-color:#b47600}
+body:not(.night-mode) .star{color:rgba(16,28,54,.15);text-shadow:none}
+body:not(.night-mode) .poll-select{background:#ffffff;color:#101c36;border-color:rgba(16,28,54,.2)}
+body:not(.night-mode) .farewell-message{background:linear-gradient(135deg,rgba(36,184,106,.16),rgba(255,224,125,.22));border-color:#b47600;color:#101c36}
+body:not(.night-mode) .ui-toast{background:#ffffff;color:#101c36;border-color:#b47600}
 </style>
 </head>
 <body>
 <div class="app-container" id="main-card">
   <div class="top-icon-bar">
-    <button class="plain-icon-btn" id="theme-toggle-btn" onclick="toggleTheme()" aria-label="Theme"><span id="theme-svg-slot"></span></button>
-    <div class="brand" aria-label="Pi Quiz">
-      <span class="brand-pi">Pi</span>
-      <span class="brand-quiz">Quiz</span>
+    <div class="brand" aria-label="ShieldQuest">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="url(#sqGrad)" stroke-width="2.2">
+        <defs><linearGradient id="sqGrad" x1="0" y1="0" x2="24" y2="24"><stop offset="0%" stop-color="#ffe07d"/><stop offset="100%" stop-color="#38bdf8"/></linearGradient></defs>
+        <path d="M12 2 4 6v6c0 5.25 3.4 10.15 8 11.5 4.6-1.35 8-6.25 8-11.5V6l-8-4z"/>
+        <path d="m9 12 2 2 4-4"/>
+      </svg>
+      <span class="brand-name">ShieldQuest</span>
     </div>
-    <button class="plain-icon-btn" id="sound-toggle-btn" onclick="toggleSound()" aria-label="Sound"><span id="sound-svg-slot"></span></button>
+    <div class="top-controls-right">
+      <button type="button" class="lang-pill-btn" id="lang-toggle-btn" onclick="toggleLang()">العربية</button>
+      <button class="plain-icon-btn" id="theme-toggle-btn" onclick="toggleTheme()" aria-label="Theme"><span id="theme-svg-slot"></span></button>
+      <button class="plain-icon-btn" id="sound-toggle-btn" onclick="toggleSound()" aria-label="Sound"><span id="sound-svg-slot"></span></button>
+    </div>
   </div>
 
   <div id="start-screen" class="hero-section">
-    <div class="pi-circle-badge"><span class="pi-symbol-glyph">π</span></div>
-    <h1 class="hero-title">
-      <span class="hero-title-pi">Pi</span>
-      <span class="hero-title-quiz">Quiz</span>
-    </h1>
-    <p class="hero-subtitle">تحدٍّ تدريجي من أربع مراحل حول الأمان الرقمي، السلامة السيبرانية، العملات الرقمية، ومستقبل شبكة Pi.</p>
+    <div class="shield-circle-badge">
+      <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--gold2)">
+        <path d="M12 2 4 6v6c0 5.25 3.4 10.15 8 11.5 4.6-1.35 8-6.25 8-11.5V6l-8-4z"/>
+        <circle cx="12" cy="11.5" r="2.5"/>
+        <path d="m14 13.5 2.5 2.5"/>
+      </svg>
+    </div>
+    <h1 class="hero-title" id="hero-title">ShieldQuest</h1>
+    <p class="hero-subtitle" id="hero-subtitle">5-stage interactive quiz on digital security, scam defense, crypto fundamentals, and Pi ecosystem readiness.</p>
 
-    <button class="primary-btn" id="open-pace-btn" onclick="openPacePicker()">ابدأ التحدي الآن</button>
+    <button class="primary-btn" id="open-pace-btn" onclick="openPacePicker()">Start Challenge</button>
 
     <div id="pace-picker" class="pace-picker hidden">
-      <div class="pace-title">هل تريد تحدي سريع أم بطيء؟</div>
-      <div class="pace-desc">اختر نمط التحدي المناسب لك الآن:</div>
+      <div class="pace-title" id="pace-title">Choose Challenge Pace</div>
+      <div class="pace-desc" id="pace-desc">Select the mode that fits your session:</div>
       <div class="pace-actions">
         <button type="button" class="pace-btn fast" onclick="startQuizWithPace('fast')">
-          تحدي سريع
-          <span class="pace-sub">12 سؤالاً • وقت أسرع</span>
+          <span id="fast-btn-label">Quick Mode</span>
+          <span class="pace-sub" id="fast-btn-sub">10 questions • Faster timer</span>
         </button>
         <button type="button" class="pace-btn slow" onclick="startQuizWithPace('slow')">
-          تحدي بطيء
-          <span class="pace-sub">40 سؤالاً • وقت أوسع</span>
+          <span id="slow-btn-label">Full Mode</span>
+          <span class="pace-sub" id="slow-btn-sub">25 questions • Standard timer</span>
         </button>
       </div>
-      <button type="button" class="cancel-pace-btn" onclick="closePacePicker()">رجوع</button>
+      <button type="button" class="cancel-pace-btn" id="cancel-pace-btn" onclick="closePacePicker()">Back</button>
     </div>
   </div>
 
   <div id="quiz-screen" class="hidden quiz-wrap">
     <div class="progress-head">
       <div class="progress-bar-bg"><div class="progress-bar-fill" id="progress-fill"></div></div>
-      <div class="meter-box" title="النقاط">
+      <div class="meter-box" id="meter-box" title="Score">
         <span class="meter-num" id="meter-value">0</span>
       </div>
     </div>
     <div class="meta-row">
-      <span class="counter-pill" id="question-counter">1 / 40</span>
-      <span class="stage-label-chip" id="stage-name">سهل</span>
-      <span class="timer" id="timer">20s</span>
+      <span class="counter-pill" id="question-counter">1 / 25</span>
+      <span class="stage-label-chip" id="stage-name">Stage 1</span>
+      <span class="timer" id="timer">22s</span>
     </div>
     <div class="question-card">
       <div id="question-animated-wrap" class="question-stage-enter">
@@ -391,76 +399,69 @@ body:not(.night-mode) .ui-toast{background:#ffffff;color:#1b122b;border-color:#b
 
   <div id="result-screen" class="hidden result-screen">
     <div id="step-answer-eval" class="step-card">
-      <div class="step-badge">1 / 4 — تقويم إجاباتك</div>
+      <div class="step-badge" id="step1-badge">1 / 4 — Accuracy Review</div>
       <div class="result-orb"><div class="result-score" id="final-score">0%</div></div>
-      <div class="grade-chip" id="answer-grade">مقبول</div>
-      <div class="result-sub" id="result-sub">أجبت بشكل صحيح عن 0 من الأسئلة.</div>
+      <div class="grade-chip" id="answer-grade">Fair</div>
+      <div class="result-sub" id="result-sub">You answered 0 questions correctly.</div>
       <div class="stars-container" id="performance-stars">
         <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
       </div>
-      <button class="primary-btn" onclick="goToStep(2)">التالي: تقييم البرنامج بالنجوم</button>
+      <button class="primary-btn" id="to-step2-btn" onclick="goToStep(2)">Next: Rate ShieldQuest</button>
     </div>
 
     <div id="step-app-rating" class="step-card hidden">
-      <div class="step-badge">2 / 4 — تقييم البرنامج بالنجوم</div>
-      <h2 class="result-title">كيف تقيّم برنامج Pi Quiz؟</h2>
-      <p class="result-sub">اختر عدد النجوم لتقييم تجربتك مع البرنامج وأثره التوعوي لمجتمع Pi:</p>
+      <div class="step-badge" id="step2-badge">2 / 4 — App Rating</div>
+      <h2 class="result-title" id="rate-title">How would you rate ShieldQuest?</h2>
+      <p class="result-sub" id="rate-sub">Select stars to rate the learning experience and security value:</p>
       <div class="stars-container survey-stars" id="survey-stars">
         <span class="star" data-val="1">★</span><span class="star" data-val="2">★</span><span class="star" data-val="3">★</span><span class="star" data-val="4">★</span><span class="star" data-val="5">★</span>
       </div>
-      <select id="poll-verdict" class="poll-select">
-        <option>أداة توعوية وتعليمية عملية لمجتمع Pi</option>
-        <option>تجربة تفاعلية واضحة ومناسبة لـ Pi Browser</option>
-        <option>مفيد لنشر الوعي الأمني قبل استخدام المحافظ</option>
-        <option>يحتاج إلى ميزات إضافية لتوسيع الأثر</option>
-      </select>
-      <button class="primary-btn" onclick="confirmAppRating()">اعتماد التقييم والانتقال للتقويم النهائي</button>
-      <button class="secondary-btn" onclick="goToStep(1)">رجوع إلى تقويم الإجابات</button>
+      <select id="poll-verdict" class="poll-select"></select>
+      <button class="primary-btn" id="confirm-rating-btn" onclick="confirmAppRating()">Save Rating & Continue</button>
+      <button class="secondary-btn" id="back-step1-btn" onclick="goToStep(1)">Back to Score</button>
     </div>
 
     <div id="step-final-summary" class="step-card hidden">
-      <div class="step-badge">3 / 4 — القائمة النهائية للتقويم</div>
-      <h2 class="result-title">ملخص التقويم النهائي</h2>
-      <p class="result-sub">هذه حصيلة أدائك وتقييمك النهائي في الجولة:</p>
+      <div class="step-badge" id="step3-badge">3 / 4 — Final Summary</div>
+      <h2 class="result-title" id="summary-title">Session Summary</h2>
+      <p class="result-sub" id="summary-sub">Your performance and rating summary:</p>
       <div class="stats-grid">
-        <div class="stat"><b id="correct-stat">0 / 0</b><span>إجابات صحيحة</span></div>
-        <div class="stat"><b id="points-stat">0</b><span>إجمالي النقاط</span></div>
-        <div class="stat"><b id="app-stars-stat">0 / 5</b><span>تقييمك للبرنامج</span></div>
-        <div class="stat"><b id="best-stat">0%</b><span>أفضل نتيجة</span></div>
+        <div class="stat"><b id="correct-stat">0 / 0</b><span id="stat-correct-lbl">Correct Answers</span></div>
+        <div class="stat"><b id="points-stat">0</b><span id="stat-points-lbl">Total Points</span></div>
+        <div class="stat"><b id="app-stars-stat">0 / 5</b><span id="stat-rating-lbl">App Rating</span></div>
+        <div class="stat"><b id="best-stat">0%</b><span id="stat-best-lbl">Best Score</span></div>
       </div>
-      <button class="primary-btn" onclick="goToStep(4)">التالي: كلمة الشكر والتوديع</button>
-      <button class="secondary-btn" onclick="openPacePickerFromResult()">بدء جولة جديدة</button>
+      <button class="primary-btn" id="to-step4-btn" onclick="goToStep(4)">Next: Wrap Up</button>
+      <button class="secondary-btn" id="restart-summary-btn" onclick="openPacePickerFromResult()">Play Again</button>
     </div>
 
     <div id="step-farewell" class="step-card hidden">
-      <div class="step-badge">4 / 4 — شكر وتوديع وتقدير</div>
-      <h2 class="result-title">تقدير لمشاركتك في التحدي</h2>
-      <div class="farewell-message" id="farewell-box">
-        نشكرك على تجربة Pi Quiz واستكشاف مراحل الأمان الرقمي ومنظومة Pi. نتمنى لك تجربة موفقة ومستمرة!
-      </div>
-      <button class="primary-btn" onclick="openPacePickerFromResult()">لعب جولة جديدة</button>
+      <div class="step-badge" id="step4-badge">4 / 4 — Completion</div>
+      <h2 class="result-title" id="farewell-title">Thanks for Playing ShieldQuest</h2>
+      <div class="farewell-message" id="farewell-box"></div>
+      <button class="primary-btn" id="farewell-replay-btn" onclick="openPacePickerFromResult()">Start New Round</button>
     </div>
   </div>
 
   <div class="footer-meta">
     <div class="footer-user-row">
-      <span class="pi-user-status" id="pi-user-status">وضع المعاينة</span>
-      <button type="button" class="pi-login-btn" id="pi-auth-btn" onclick="authenticatePiUser(true)">ربط حساب Pi</button>
+      <span class="pi-user-status" id="pi-user-status">Preview Mode</span>
+      <button type="button" class="pi-login-btn" id="pi-auth-btn" onclick="authenticatePiUser(true)">Connect Pi</button>
     </div>
     <div class="footer-links-row">
-      <a href="privacy.html">سياسة الخصوصية</a>
+      <a href="privacy.html" id="privacy-link">Privacy Policy</a>
       <span>•</span>
-      <a href="terms.html">الشروط والأحكام</a>
+      <a href="terms.html" id="terms-link">Terms & Conditions</a>
     </div>
   </div>
 </div>
 <div class="ui-toast" id="ui-toast" role="status" aria-live="polite"></div>
 
 <script>
-const SUN=`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>`;
-const MOON=`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>`;
-const ON=`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M11 5 6 9H2v6h4l5 4V5zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>`;
-const OFF=`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M11 5 6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6"/></svg>`;
+const SUN=`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>`;
+const MOON=`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>`;
+const ON=`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M11 5 6 9H2v6h4l5 4V5zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>`;
+const OFF=`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M11 5 6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6"/></svg>`;
 
 function safeGetItem(key,fallback=''){
   try{const v=localStorage.getItem(key);return v!==null?v:fallback;}catch(e){return fallback;}
@@ -469,133 +470,284 @@ function safeSetItem(key,value){
   try{localStorage.setItem(key,value);}catch(e){}
 }
 
-const questionBank = {
-  tier1: [
-    { q: "في أي عام بدأ مشروع Pi Network نشاطه الأولي؟", options: ["2019", "2016", "2022", "2024"], answer: 0, note: "انطلق مشروع Pi Network في عام 2019." },
-    { q: "ما المتصفح المخصص لتشغيل تطبيقات النظام البيئي لـ Pi؟", options: ["Pi Browser", "Pi Vault", "Pi Radar", "Pi Cloud"], answer: 0, note: "يُستخدم Pi Browser للوصول إلى تطبيقات الشبكة." },
-    { q: "ما الهدف الأساسي من التحقق من الهوية (KYC) في المنصات الرقمية؟", options: ["إثبات أن الحساب يعود لشخص حقيقي ومنع التكرار الوهمي", "تسريع شحن بطارية الهاتف", "تغيير لغة المتصفح تلقائياً", "حذف ملفات التخزين المؤقت"], answer: 0, note: "تساعد KYC على التحقق من الهوية والحد من الحسابات الوهمية." },
-    { q: "أي من الخيارات التالية يمثل عملة رقمية مشهورة؟", options: ["Ethereum (ETH)", "HTTPS", "JPEG", "ZIP"], answer: 0, note: "إيثيريوم (ETH) من أبرز العملات الرقمية." },
-    { q: "ما الفائدة الأساسية من استخدام عبارة مرور قوية وفريدة؟", options: ["رفع صعوبة اختراق أو تخمين الوصول إلى الحساب", "زيادة سعة الذاكرة الداخلية", "تقليل استهلاك بيانات الشبكة", "تحسين دقة العرض على الشاشة"], answer: 0, note: "العبارة القوية تزيد من صعوبة الوصول غير المصرح به." },
-    { q: "ما الاسم الشائع لبيئة الاختبار التي يجرّب فيها المطورون تطبيقاتهم؟", options: ["Testnet", "Printnet", "ScanNet", "MailNet"], answer: 0, note: "تُستخدم Testnet لاختبار التطبيقات قبل الإطلاق الرئيسي." },
-    { q: "ما الذي يحمي حسابك عند تسجيل الدخول من جهاز جديد؟", options: ["رمز تحقق إضافي", "رفع سطوع الشاشة", "تغيير خلفية الهاتف", "حذف سجل المتصفح"], answer: 0, note: "رمز التحقق الإضافي يقلل خطر الدخول غير المصرح به." },
-    { q: "ما المقصود بالنسخ الاحتياطي الآمن؟", options: ["حفظ نسخة مشفرة في مكان موثوق", "إرسال كلمة المرور إلى الجميع", "تصوير المفتاح ونشره", "إلغاء قفل الهاتف"], answer: 0, note: "النسخة الاحتياطية يجب أن تكون محمية ولا تكشف الأسرار." },
-    { q: "لماذا يُنصح بتجنب فتح الروابط المجهولة في الرسائل؟", options: ["لتفادي مواقع الاحتيال وسرقة البيانات", "لتوفير مساحة البطارية", "لزيادة حجم الخط", "لتغيير لغة الجهاز"], answer: 0, note: "الروابط المشبوهة قد تقود إلى صفحات تصيّد مزيفة." },
-    { q: "ما أول خطوة عند الشك في اختراق حسابك؟", options: ["تغيير كلمة المرور ومراجعة الجلسات النشطة", "إطفاء الشاشة فقط", "حذف التطبيق دون تأمين الحساب", "نشر المشكلة مع بيانات الحساب"], answer: 0, note: "تأمين كلمة المرور ومراجعة الدخول خطوة أساسية وسريعة." }
-  ],
-  tier2: [
-    { q: "كم عدد الكلمات السرية القياسية في عبارة استرداد محفظة Pi؟", options: ["24 كلمة", "10 كلمات", "16 كلمة", "32 كلمة"], answer: 0, note: "تتكون عبارة استرداد محفظة Pi القياسية من 24 كلمة." },
-    { q: "ما السمة الأساسية لهجمات التصيّد الإلكتروني (Phishing)؟", options: ["انتحال صفة أو واجهة خادعة لانتزاع البيانات أو المفاتيح السرية", "رفع حرارة المعالج أثناء التشغيل", "تحديث تعريفات بطاقة الصوت", "ضغط حجم الملفات النصية"], answer: 0, note: "يعتمد التصيّد على الخداع لسرقة بيانات الدخول أو المفاتيح." },
-    { q: "ما المبدأ الأساسي الذي تقوم عليه تقنية البلوكتشين؟", options: ["سجل بيانات موزّع ومتسلسل يصعب التلاعب به بأثر رجعي", "قاعدة بيانات مركزية يديرها شخص واحد", "أداة لتعديل الصور والرسوم", "متصفح ويب يعمل دون شبكة"], answer: 0, note: "تعتمد البلوكتشين على سجل موزّع محمي بالتشفير." },
-    { q: "ما وظيفة (دائرة الأمان - Security Circle) في شبكة Pi؟", options: ["بناء شبكة ثقة بين الأعضاء الموثوقين لدعم أمان الشبكة", "تعدين عملات خارجية في الخلفية", "إدارة الحملات الإعلانية", "تخزين الملفات الصوتية والمرئية"], answer: 0, note: "تساعد دوائر الأمان في بناء شبكة ثقة داخل المجتمع." },
-    { q: "لماذا تعزز المصادقة الثنائية (2FA) أمان الحسابات؟", options: ["لأنها تضيف عامل تحقق إضافياً بجانب كلمة المرور", "لأنها تلغي الحاجة إلى أي كلمة مرور", "لأنها تزيد من سرعة معالج الجهاز", "لأنها تمنع إشعارات النظام"], answer: 0, note: "تضيف المصادقة الثنائية طبقة تحقق ثانية مهمة." },
-    { q: "ما الذي يميّز المحفظة غير الحاضنة (Non-Custodial)؟", options: ["احتفاظ المستخدم وحده بمفاتيح الوصول دون وسيط مركزي", "إدارة الرصيد واستعادته عبر خدمة عملاء بنكية", "عدم الحاجة إلى أي مفاتيح تشفير", "ربط الحساب برقم شريحة الهاتف فقط"], answer: 0, note: "في المحفظة غير الحاضنة يملك المستخدم مفاتيحه مباشرة." },
-    { q: "لماذا يجب التحقق من عنوان الموقع قبل إدخال عبارة الاسترداد؟", options: ["لمنع الوقوع في موقع مزيف يسرق العبارة", "لتسريع الإنترنت", "لتغيير نوع العملة", "لزيادة حجم الشاشة"], answer: 0, note: "الموقع المزيف قد يبدو مطابقاً للموقع الأصلي." },
-    { q: "ما أفضل تصرف عند وصول رسالة تطلب مفتاح محفظتك؟", options: ["تجاهلها والإبلاغ عنها وعدم مشاركة المفتاح", "إرسال المفتاح بسرعة", "إعادة توجيهها للأصدقاء", "فتح كل الروابط فيها"], answer: 0, note: "لا يطلب الدعم الحقيقي مفتاحك الخاص أو عبارة الاسترداد." },
-    { q: "ما فائدة تشفير الاتصال عبر HTTPS؟", options: ["حماية البيانات أثناء انتقالها بين المتصفح والخادم", "ضمان أن كل موقع صادق", "إلغاء الحاجة لكلمة المرور", "زيادة عدد العملات"], answer: 0, note: "HTTPS يحمي النقل لكنه لا يثبت وحده أن الموقع أصلي." },
-    { q: "أي ممارسة تقلل خطر سرقة الحساب؟", options: ["استخدام كلمة مرور فريدة لكل خدمة", "استخدام كلمة واحدة لكل الحسابات", "كتابة كلمة المرور في تعليق عام", "تعطيل التحديثات"], answer: 0, note: "كلمة فريدة تحد من أثر تسريب خدمة واحدة." },
-    { q: "ما خطر حفظ عبارة الاسترداد في صورة غير مشفرة على السحابة؟", options: ["قد تتعرض للتسريب إذا اخترق الحساب السحابي", "تزيد من سعة الذاكرة", "تمنع تسجيل الدخول", "تغير عملة المحفظة"], answer: 0, note: "حفظ الأسرار دون تشفير أو في أماكن مكشوفة يزيد المخاطر." },
-    { q: "لماذا يُعد تحديث المتصفح والتطبيقات مهماً؟", options: ["لإصلاح الثغرات الأمنية المعروفة وتحسين الاستقرار", "لإلغاء الحاجة للتحقق", "لزيادة سرعة المعالج مادياً", "لتغيير اسم المستخدم"], answer: 0, note: "التحديثات تغلق الثغرات التي قد يستغلها المهاجمون." }
-  ],
-  tier3: [
-    { q: "أي آلية توافق تعتمد عليها شبكة Pi لتأكيد المعاملات دون حرق طاقة التعدين التقليدي؟", options: ["بروتوكول توافق ستيلار (SCP)", "إثبات العمل الكثيف للطاقة (PoW)", "بروتوكول نقل الملفات (FTP)", "تشفير قيصر الكلاسيكي"], answer: 0, note: "تعتمد بنية التوافق في Pi على نموذج مستوحى من SCP." },
-    { q: "ما طبيعة هجوم (رجل في المنتصف - Man-in-the-Middle)؟", options: ["اعتراض أو تعديل الاتصال بين طرفين دون علمهما", "تعطيل منفذ الشحن في الهاتف", "حذف نظام التشغيل بالكامل", "تغيير حجم الخط في المتصفح"], answer: 0, note: "يستهدف هجوم الوسيط اعتراض أو تعديل البيانات أثناء النقل." },
-    { q: "ما الركيزة الأهم لاستمرار قيمة أي عملة رقمية على المدى الطويل؟", options: ["المنفعة الحقيقية والطلب الفعلي والأمان والسيولة", "كثرة الشائعات والمنشورات الترويجية", "تغيير الشعار والاسم بشكل دوري", "ارتفاع عدد الإشعارات اليومية"], answer: 0, note: "المنفعة الحقيقية والسيولة والثقة أساس القيمة المستدامة." },
-    { q: "ما دور عقدة (Pi Node) التي تعمل على أجهزة الحاسوب؟", options: ["المساهمة في التحقق من المعاملات وصحة حالة الشبكة", "تصميم القوالب الرسومية للتطبيقات", "توسيع سعة القرص الصلب تلقائياً", "تجاوز إجراءات التحقق الأمني"], answer: 0, note: "تساعد العُقد في التحقق من المعاملات وحالة السجل." },
-    { q: "ما الفارق الجوهري بين التشفير المتماثل والتشفير غير المتماثل؟", options: ["غير المتماثل يستخدم مفتاحين (عام وخاص) بينما المتماثل يعتمد على مفتاح مشترك", "التشفير غير المتماثل لا يستخدم أي مفاتيح أو خوارزميات", "التشفير المتماثل يعمل فقط على الهواتف الذكية", "الفرق يقتصر على ضغط الصور فقط"], answer: 0, note: "التشفير غير المتماثل يفصل بين المفتاح العام والخاص." },
-    { q: "ما الذي تحققه ميزة القفل (Lockup) في محفظة Pi؟", options: ["تقييد حركة الرصيد لفترة محددة وفق قواعد الشبكة مقابل تعزيز المكافآت", "تحويل الرصيد تلقائياً إلى نقد ورقي", "إلغاء ملكية المستخدم للمحفظة", "حذف سجل المعاملات السابقة"], answer: 0, note: "القفل يجمّد الرصيد لفترة مختارة وفق ضوابط النظام." },
-    { q: "لماذا لا تكفي عبارة المعاملة الآمنة وحدها قبل توقيع طلب في تطبيق لامركزي؟", options: ["لأن المستخدم يجب أن يفهم الصلاحيات والبيانات التي يوافق عليها", "لأن بعض الطلبات قد تمنح صلاحيات واسعة إذا لم تُراجع تفاصيلها", "لأن التوقيع يغير لغة التطبيق", "لأن الشبكة لا تستخدم مفاتيح"], answer: 0, note: "مراجعة تفاصيل الطلب والصلاحيات ضرورية قبل الموافقة." },
-    { q: "ما أثر إعادة استخدام عنوان أو كلمة سر في أكثر من خدمة؟", options: ["يزيد الترابط بين الاختراقات ويجعل الضرر أوسع", "يمنع كل هجمات التصيد", "يحسن الخصوصية", "يضمن استرداد الرصيد"], answer: 0, note: "إعادة الاستخدام تجعل اختراق خدمة واحدة خطراً على خدمات أخرى." },
-    { q: "كيف تميز بين سعر معلن وسيولة حقيقية؟", options: ["بقدرة السوق على تنفيذ أوامر فعلية دون انزلاق كبير", "بعدد المنشورات في الشبكات الاجتماعية", "بلون شعار المشروع", "بعدد التنبيهات اليومية"], answer: 0, note: "السيولة تقاس بإمكانية التداول والتنفيذ الفعلي." },
-    { q: "ما الخطر من منح تطبيق صلاحية غير محدودة؟", options: ["قد يستطيع استخدام الأصول أو الصلاحيات أكثر من المطلوب", "يزيد عمر البطارية", "يمنع تحديث التطبيق", "يحول الحساب إلى حساب بنكي"], answer: 0, note: "الصلاحية المحدودة تقلل أثر التطبيق الخبيث أو المخترق." },
-    { q: "ما الدور الأمني لتحديثات البرمجيات؟", options: ["إغلاق ثغرات معروفة وتحسين آليات الحماية", "إلغاء كل مخاطر المستخدم", "إنشاء مفاتيح عامة تلقائياً", "تغيير قيمة العملة"], answer: 0, note: "التحديثات مهمة لكنها لا تغني عن وعي المستخدم." },
-    { q: "لماذا تعد الهندسة الاجتماعية خطرة حتى مع تشفير قوي؟", options: ["لأنها تستهدف قرار الإنسان بدلاً من كسر التشفير", "لأنها تزيد سرعة الشبكة", "لأنها تمنع إنشاء كلمات المرور", "لأنها تغير بروتوكول الإجماع"], answer: 0, note: "قد يخدع المهاجم المستخدم ليكشف السر بنفسه." },
-    { q: "ما فائدة فصل بيئة الاختبار عن بيئة الإنتاج في التطبيقات؟", options: ["لتجربة الميزات دون تعريض البيانات أو الأصول الفعلية للخطر", "لتقليل عدد الأزرار في الصفحة", "لإلغاء الحاجة إلى اختبار الكود", "لتغيير لغة الواجهة"], answer: 0, note: "عزل الاختبار يحمي بيئة التشغيل الحقيقية من الأخطاء." }
-  ],
-  tier4: [
-    { q: "ما الحد الأقصى المعلن لإجمالي معروض عملة Pi في التصميم الاقتصادي للشبكة؟", options: ["100 مليار عملة", "21 مليون عملة", "10 مليارات عملة", "500 مليار عملة"], answer: 0, note: "الحد الأقصى المعلن لمعروض Pi هو 100 مليار عملة." },
-    { q: "ما المخاطرة الرئيسية لهجمات تزوير النطاقات (Domain Spoofing) في محافظ الويب؟", options: ["خداع المستخدم للتفاعل مع موقع شبيه غير أصلي وتسريب بياناته", "إتلاف البطارية بسبب ارتفاع جهد الشحن", "مسح ملفات النظام من القرص الصلب", "إبطاء سرعة كابل الشبكة المحلي"], answer: 0, note: "تزييف النطاقات يستهدف خداع المستخدم بمواقع مزيفة." },
-    { q: "ما العامل الحاسم لنجاح Pi كمنظومة خدمات وتطبيقات رقمية؟", options: ["تطبيقات وتجارة حقيقية قابلة للاستخدام اليومي بأمان", "الاعتماد على عدد الحسابات دون منتجات أو استخدام", "رفع الأسعار نظرياً دون سيولة فعلية", "الدعاية المؤقتة دون بنية تشغيلية"], answer: 0, note: "الاستخدام العملي والتطبيقات الفعالة حاسمان لأي شبكة." },
-    { q: "لماذا تُعد إدارة المفاتيح الخاصة أخطر نقطة في الأنظمة اللامركزية؟", options: ["لأن فقدان المفتاح أو تسريبه قد يسبب فقداناً دائماً للأصول", "لأنها تستهلك رصيد الرسائل النصية", "لأنها تمنع تثبيت التحديثات الأمنية", "لأنها تغيّر إعدادات اللغة تلقائياً"], answer: 0, note: "في الأنظمة غير الحاضنة لا يوجد وسيط مركزي يستعيد المفتاح المفقود." },
-    { q: "كيف تعمل آلية التحقق الجماعي (KYC) على توسيع نطاق التحقق؟", options: ["بدمج الفحص الآلي مع مدققين بشريين موثقين", "عبر مراجعة يدوية يقوم بها شخص واحد فقط", "بربط الحساب بألعاب خارجية دون تحقق", "بإلغاء مطابقة البيانات والهوية"], answer: 0, note: "الجمع بين الأتمتة والمدققين الموثقين يرفع سرعة المعالجة." },
-    { q: "ما المقصود بدالة التجزئة (Hashing) في أمن المعلومات والبلوكتشين؟", options: ["تحويل البيانات إلى بصمة رقمية ثابتة الطول يصعب عكسها", "إرسال نسخة احتياطية إلى البريد الإلكتروني", "تغيير لون الخط داخل المستندات", "حفظ كلمات المرور كنص صريح"], answer: 0, note: "تنتج دالة التجزئة بصمة رقمية مميزة للبيانات." }
-  ],
-  tier5: [
-    {
-      q: "في أنظمة الإجماع المعتمدة على (FBA)، ما الذي يمنع انقسام الشبكة إلى جزر متعارضة؟",
-      options: [
-        "اختيار عقدة عشوائية كل دقيقة دون تحقق متبادل",
-        "تداخل وتقاطع مجموعات الثقة (Quorum Slices) بين العُقد",
-        "الاعتماد على عقدة مركزية وحيدة تملك حق النقض",
-        "تأجيل حسم المعاملات حتى نهاية دورة شهرية كاملة"
-      ],
-      answer: 1,
-      note: "تداخل مجموعات الثقة يحافظ على تماسك الإجماع ويمنع الانقسام الحاد."
+const i18n = {
+  en: {
+    langBtn: 'العربية',
+    subtitle: '5-stage interactive quiz on digital security, scam defense, crypto fundamentals, and Pi ecosystem readiness.',
+    startBtn: 'Start Challenge',
+    paceTitle: 'Choose Challenge Pace',
+    paceDesc: 'Select the mode that fits your session:',
+    fastLabel: 'Quick Mode',
+    fastSub: '10 questions • Faster timer',
+    slowLabel: 'Full Mode',
+    slowSub: '25 questions • Standard timer',
+    cancelPace: 'Back',
+    scoreTitle: 'Score',
+    step1Badge: '1 / 4 — Accuracy Review',
+    toStep2: 'Next: Rate ShieldQuest',
+    step2Badge: '2 / 4 — App Rating',
+    rateTitle: 'How would you rate ShieldQuest?',
+    rateSub: 'Select stars to rate the learning experience and security value:',
+    verdicts: [
+      'Practical security & ecosystem learning tool',
+      'Clear interactive flow suited for Pi Browser',
+      'Helpful awareness before using wallets',
+      'Great foundation with room for more features'
+    ],
+    confirmRating: 'Save Rating & Continue',
+    backStep1: 'Back to Score',
+    step3Badge: '3 / 4 — Final Summary',
+    summaryTitle: 'Session Summary',
+    summarySub: 'Your performance and rating summary:',
+    statCorrect: 'Correct Answers',
+    statPoints: 'Total Points',
+    statRating: 'App Rating',
+    statBest: 'Best Score',
+    toStep4: 'Next: Wrap Up',
+    restartSummary: 'Play Again',
+    step4Badge: '4 / 4 — Completion',
+    farewellTitle: 'Thanks for Playing ShieldQuest',
+    replayBtn: 'Start New Round',
+    previewMode: 'Preview Mode',
+    piDisconnected: 'Pi Not Connected',
+    connectPi: 'Connect Pi',
+    refreshPi: 'Refresh',
+    privacy: 'Privacy Policy',
+    terms: 'Terms & Conditions',
+    timeoutPrefix: 'Time up — ',
+    selectRatingToast: 'Please select a star rating first',
+    ratingSavedToast: (n) => `Rating saved (${n} / 5)`,
+    openInPiBrowserToast: 'Open this URL inside Pi Browser to connect your Pi account.',
+    piConnectedToast: (u) => `Connected as @${u}`,
+    piAuthCancelledToast: 'Pi sign-in was not completed; continuing in Preview Mode.',
+    grades: { excellent: 'Excellent', good: 'Good', fair: 'Fair', needsWork: 'Needs Practice' },
+    resultSub: (c, t, g) => `You answered ${c} of ${t} questions correctly — Grade: ${g}.`,
+    farewell: (pct, user) => {
+      const tag = user ? ` @${user}` : '';
+      const msg = pct >= 85
+        ? `Strong run (${pct}%) showing sharp security and ecosystem awareness.`
+        : pct >= 50
+        ? `Solid result (${pct}%) across progressive security stages.`
+        : `Completed run (${pct}%) — review the notes and try another round to boost your score.`;
+      return `Thank you${tag} for playing ShieldQuest. ${msg}`;
     },
-    {
-      q: "ما الفارق الأدق بين تسعير محدود أو غير رسمي وبين السيولة والمنفعة المستدامة؟",
-      options: [
-        "لا يوجد فرق؛ فكل رقم يظهر يعادل سيولة فورية بأي حجم",
-        "المنفعة تعني التعدين فقط والسيولة تعني تجميد الأصول",
-        "السيولة والمنفعة تعنيان قدرة فعلية على الاستخدام والتنفيذ الفعلي",
-        "الفرق يقتصر على سرعة استجابة المتصفح"
+    stages: [
+      { key: 's1', name: 'Stage 1 • Basics', count: 5, time: 22, pts: 2, fastCount: 2, fastTime: 14 },
+      { key: 's2', name: 'Stage 2 • Phishing', count: 5, time: 20, pts: 3, fastCount: 2, fastTime: 12 },
+      { key: 's3', name: 'Stage 3 • Blockchain', count: 5, time: 18, pts: 4, fastCount: 2, fastTime: 11 },
+      { key: 's4', name: 'Stage 4 • Ecosystem', count: 5, time: 17, pts: 5, fastCount: 2, fastTime: 10 },
+      { key: 's5', name: 'Stage 5 • Mastery', count: 5, time: 16, pts: 6, fastCount: 2, fastTime: 9 }
+    ],
+    bank: {
+      s1: [
+        { q: 'Which browser is built to access Pi ecosystem apps?', options: ['Pi Browser', 'Pi Vault', 'Pi Radar', 'Pi Cloud'], answer: 0, note: 'Pi Browser is used to launch and test Pi ecosystem apps.' },
+        { q: 'What is the main purpose of KYC verification?', options: ['Verify real individuals and reduce duplicate accounts', 'Speed up phone charging', 'Change browser font size', 'Clear device wallpaper'], answer: 0, note: 'KYC helps verify identity authenticity and prevent sybil/duplicate accounts.' },
+        { q: 'What is the primary benefit of a strong, unique password?', options: ['Makes unauthorized account access much harder', 'Increases internal storage capacity', 'Reduces mobile data usage', 'Improves display brightness'], answer: 0, note: 'Unique, strong credentials limit exposure if one service is breached.' },
+        { q: 'What is a Testnet used for during app development?', options: ['Testing features safely before production/mainnet rollout', 'Printing physical receipts', 'Scanning local Wi-Fi routers', 'Managing email folders'], answer: 0, note: 'Testnet lets developers test workflows without risking real production assets.' },
+        { q: 'Why should you avoid clicking unsolicited links in messages?', options: ['To avoid phishing pages and credential theft', 'To save battery power', 'To enlarge text spacing', 'To reset time zones'], answer: 0, note: 'Unverified links often lead to lookalike sites designed to steal secrets.' }
       ],
-      answer: 2,
-      note: "القيمة الاقتصادية المستدامة ترتبط بالسيولة الحقيقية والمنفعة الفعلية."
-    },
-    {
-      q: "في هجمات التوقيع الضار أو الصلاحيات الخادعة، أين تكمن الخطورة الأكثر دقة؟",
-      options: [
-        "في استهلاك مساحة تخزين إضافية من ذاكرة الهاتف",
-        "في إخفاء صلاحية تتجاوز الغرض الظاهري داخل طلب يبدو مألوفاً",
-        "في تغير السطوع أو النمط اللوني للواجهة أثناء التنقل",
-        "في تأخر تحميل الخط العربي عند ضعف الشبكة"
+      s2: [
+        { q: 'How many words are in a standard Pi Wallet passphrase?', options: ['24 words', '10 words', '16 words', '32 words'], answer: 0, note: 'A standard Pi Wallet recovery passphrase consists of 24 words.' },
+        { q: 'What defines a phishing attack?', options: ['Deceptive impersonation to extract credentials or secret keys', 'Overheating the CPU', 'Updating audio drivers', 'Compressing text files'], answer: 0, note: 'Phishing relies on deception to trick users into revealing sensitive data.' },
+        { q: 'How does Two-Factor Authentication (2FA) improve account security?', options: ['Adds a second verification factor beyond the password', 'Removes the need for any password', 'Overclocks the processor', 'Disables system alerts'], answer: 0, note: '2FA adds an extra verification barrier even if a password is guessed.' },
+        { q: 'What characterizes a non-custodial wallet?', options: ['The user alone holds the keys without a central custodian', 'A bank support desk resets forgotten keys', 'No cryptographic keys exist', 'Access relies only on SIM card SMS'], answer: 0, note: 'In non-custodial setups, losing or exposing your secret key cannot be undone by support.' },
+        { q: 'What is the safest response if someone asks for your wallet passphrase?', options: ['Refuse, report, and never share it', 'Send it quickly to verify', 'Forward it to friends', 'Enter it on an unverified form'], answer: 0, note: 'Legitimate support never asks for your passphrase or private key.' }
       ],
-      answer: 1,
-      note: "تظليل الصلاحيات وطلبات التوقيع من أخطر ثغرات التفاعل في تطبيقات الويب اللامركزية."
-    },
-    {
-      q: "عند استشراف مستقبل Pi Network حتى عام 2030، أي مسار يوازن بين الواقعية والطموح؟",
-      options: [
-        "الاعتماد على حجم المجتمع وحده دون منتجات عملية",
-        "إغلاق النظام البيئي أمام المطورين والتطبيقات",
-        "تجاهل مخاطر الأمن السيبراني والتركيز على الوعود فقط",
-        "بناء تطبيقات فعالة، تعزيز الأمان، والتكيف مع الأسواق والأطر التنظيمية"
+      s3: [
+        { q: 'What is the core principle of blockchain technology?', options: ['A distributed, append-only ledger resistant to retroactive tampering', 'A single spreadsheet on one laptop', 'A photo editing filter', 'An offline calculator'], answer: 0, note: 'Blockchains maintain shared state secured by cryptography and consensus.' },
+        { q: 'What is a Man-in-the-Middle (MitM) attack?', options: ['Intercepting or altering communication between two parties', 'Unplugging a charging cable', 'Formatting a hard drive', 'Changing button colors'], answer: 0, note: 'MitM attacks target data in transit between endpoints.' },
+        { q: 'What is the key difference between symmetric and asymmetric cryptography?', options: ['Asymmetric uses a public/private key pair; symmetric uses a shared secret', 'Asymmetric uses no keys', 'Symmetric only runs on smartwatches', 'They only compress images'], answer: 0, note: 'Asymmetric keys enable signatures and verification without sharing the private key.' },
+        { q: 'What does a hash function produce in security and blockchains?', options: ['A fixed-length digital fingerprint hard to invert', 'An unencrypted password copy', 'A phone call log', 'A screen resolution change'], answer: 0, note: 'Hashing maps input data to a deterministic digest.' },
+        { q: 'Why is isolating test environments from production important?', options: ['Prevents test bugs or experiments from affecting live users/assets', 'Reduces font size', 'Eliminates code testing', 'Changes device language'], answer: 0, note: 'Separating test and production environments reduces operational risk.' }
       ],
-      answer: 3,
-      note: "النجاح المستدام يتطلب منفعة عملية، أماناً متيناً، وتوافقاً واقعياً مع السوق."
-    },
-    {
-      q: "في نماذج الإصدار ذات السقف المحدد، لماذا يُعد ضبط وتيرة الإصدار مهماً؟",
-      options: [
-        "لزيادة عدد العملات بلا حدود عند انخفاض النشاط",
-        "للموازنة بين تحفيز المشاركين وتجنب استنزاف المعروض مبكراً",
-        "لجعل قيمة العملة ثابتة رياضياً دون عرض وطلب",
-        "لتعطيل المحافظ غير النشطة وسحب أرصدتها تلقائياً"
+      s4: [
+        { q: 'What is the stated maximum supply cap in Pi Network economic design?', options: ['100 billion', '21 million', '10 billion', '500 billion'], answer: 0, note: 'The stated maximum supply cap in Pi economic design is 100 billion.' },
+        { q: 'What is the main risk of domain spoofing in web apps?', options: ['Tricking users into interacting with a lookalike domain', 'Damaging battery voltage', 'Deleting system files', 'Slowing Ethernet cables'], answer: 0, note: 'Lookalike domains deceive users into entering secrets or approving malicious prompts.' },
+        { q: 'What drives sustainable long-term utility in an ecosystem?', options: ['Real everyday apps, security, liquidity, and active usage', 'Rumors without products', 'Frequent logo changes alone', 'Unverified hype'], answer: 0, note: 'Real utility and security are essential for durable ecosystem value.' },
+        { q: 'What is the role of a Security Circle in Pi Network?', options: ['Building a trust graph among known members to support network security', 'Mining external coins in background', 'Running ad campaigns', 'Storing video files'], answer: 0, note: 'Security circles help establish trust relationships across the network.' },
+        { q: 'Why should users review permissions before signing an app request?', options: ['To ensure requested permissions match the intended action', 'To change app language', 'Because signatures expire instantly', 'To clear browser cache'], answer: 0, note: 'Checking prompts prevents approving overly broad or unexpected actions.' }
       ],
-      answer: 1,
-      note: "ضبط وتيرة الإصدار يحافظ على استدامة المعروض وحوافز الشبكة على المدى الطويل."
+      s5: [
+        { q: 'In Federated Byzantine Agreement (FBA), what prevents network splits?', options: ['Overlapping quorum slices across nodes', 'Picking one random node per minute without overlap', 'A single central veto node', 'Waiting a full month to finalize blocks'], answer: 1, note: 'Overlapping quorum slices help maintain consensus consistency across nodes.' },
+        { q: 'What best distinguishes real liquidity from an unverified quote?', options: ['Ability to execute real transactions/orders without severe slippage', 'Number of social posts', 'Badge color', 'Notification frequency'], answer: 0, note: 'True liquidity depends on real market depth and execution capacity.' },
+        { q: 'Where is the subtle danger in deceptive signature/permission prompts?', options: ['Masking broader permissions behind a familiar-looking prompt', 'Using extra RAM', 'Changing screen brightness', 'Slowing Arabic font loading'], answer: 1, note: 'Unclear or disguised permission scopes are a common risk in web/dApp flows.' },
+        { q: 'What balances ambition and realism for long-term network growth?', options: ['Useful apps, strong security, and adaptation to markets/regulations', 'Relying only on crowd size without utility', 'Closing the ecosystem to builders', 'Ignoring security risks'], answer: 3, note: 'Long-term viability requires practical utility, security, and adaptability.' },
+        { q: 'Why is emission pacing important in capped-supply models?', options: ['Balances participant incentives with long-term supply sustainability', 'Creates infinite supply on low activity', 'Fixes price mathematically without demand', 'Wipes inactive wallets'], answer: 1, note: 'Measured emission helps sustain incentives over time without early depletion.' }
+      ]
     }
-  ]
+  },
+  ar: {
+    langBtn: 'English',
+    subtitle: 'تحدٍ تفاعلي من 5 مراحل حول الأمان الرقمي، التصيّد الاحتيالي، أساسيات الكريبتو، وجاهزية منظومة Pi.',
+    startBtn: 'ابدأ التحدي الآن',
+    paceTitle: 'اختر نمط التحدي',
+    paceDesc: 'اختر السرعة المناسبة لجولتك الحالية:',
+    fastLabel: 'تحدي سريع',
+    fastSub: '10 أسئلة • وقت أسرع',
+    slowLabel: 'تحدي كامل',
+    slowSub: '25 سؤالاً • وقت أوسع',
+    cancelPace: 'رجوع',
+    scoreTitle: 'النقاط',
+    step1Badge: '1 / 4 — تقويم إجاباتك',
+    toStep2: 'التالي: تقييم ShieldQuest',
+    step2Badge: '2 / 4 — تقييم البرنامج',
+    rateTitle: 'كيف تقيّم برنامج ShieldQuest؟',
+    rateSub: 'اختر عدد النجوم لتقييم التجربة التعليمية والأثر الأمني:',
+    verdicts: [
+      'أداة تعليمية وتوعوية عملية للأمان والمنظومة',
+      'تجربة تفاعلية واضحة ومناسبة لمتصفح Pi',
+      'مفيد لرفع الوعي الأمني قبل استخدام المحافظ',
+      'أساس جيد مع إمكانية إضافة ميزات أوسع'
+    ],
+    confirmRating: 'اعتماد التقييم والمتابعة',
+    backStep1: 'رجوع إلى النتيجة',
+    step3Badge: '3 / 4 — الملخص النهائي',
+    summaryTitle: 'ملخص التقويم النهائي',
+    summarySub: 'حصيلة أدائك وتقييمك في هذه الجولة:',
+    statCorrect: 'إجابات صحيحة',
+    statPoints: 'إجمالي النقاط',
+    statRating: 'تقييمك للبرنامج',
+    statBest: 'أفضل نتيجة',
+    toStep4: 'التالي: كلمة الختام',
+    restartSummary: 'لعب جولة جديدة',
+    step4Badge: '4 / 4 — الختام والتقدير',
+    farewellTitle: 'شكراً لمشاركتك في ShieldQuest',
+    replayBtn: 'بدء جولة جديدة',
+    previewMode: 'وضع المعاينة',
+    piDisconnected: 'حساب Pi غير مربوط',
+    connectPi: 'ربط حساب Pi',
+    refreshPi: 'تحديث',
+    privacy: 'سياسة الخصوصية',
+    terms: 'الشروط والأحكام',
+    timeoutPrefix: 'انتهى الوقت — ',
+    selectRatingToast: 'اختر عدد النجوم لتقييم البرنامج أولاً',
+    ratingSavedToast: (n) => `تم اعتماد تقييمك (${n} / 5)`,
+    openInPiBrowserToast: 'افتح الرابط داخل Pi Browser لربط حساب Pi.',
+    piConnectedToast: (u) => `تم ربط الحساب @${u}`,
+    piAuthCancelledToast: 'لم يكتمل ربط حساب Pi؛ يمكنك المتابعة في وضع المعاينة.',
+    grades: { excellent: 'ممتاز', good: 'جيد', fair: 'مقبول', needsWork: 'يحتاج مراجعة' },
+    resultSub: (c, t, g) => `أجبت بشكل صحيح عن ${c} من ${t} سؤالاً — التقدير: ${g}.`,
+    farewell: (pct, user) => {
+      const tag = user ? ` يا @${user}` : '';
+      const msg = pct >= 85
+        ? `أداء مرتفع (${pct}%) يعكس فهماً قوياً لمفاهيم الأمان والمنظومة.`
+        : pct >= 50
+        ? `نتيجة جيدة (${pct}%) توضح إلماماً واضحاً بالمراحل المتدرجة.`
+        : `أتممت الجولة (${pct}%) — راجع الملاحظات وجرّب جولة أخرى لتحسين نتيجتك.`;
+      return `شكراً لمشاركتك${tag} في ShieldQuest. ${msg}`;
+    },
+    stages: [
+      { key: 's1', name: 'المرحلة 1 • الأساسيات', count: 5, time: 22, pts: 2, fastCount: 2, fastTime: 14 },
+      { key: 's2', name: 'المرحلة 2 • التصيّد', count: 5, time: 20, pts: 3, fastCount: 2, fastTime: 12 },
+      { key: 's3', name: 'المرحلة 3 • البلوكتشين', count: 5, time: 18, pts: 4, fastCount: 2, fastTime: 11 },
+      { key: 's4', name: 'المرحلة 4 • المنظومة', count: 5, time: 17, pts: 5, fastCount: 2, fastTime: 10 },
+      { key: 's5', name: 'المرحلة 5 • الإتقان', count: 5, time: 16, pts: 6, fastCount: 2, fastTime: 9 }
+    ],
+    bank: {
+      s1: [
+        { q: 'ما المتصفح المخصص للوصول إلى تطبيقات منظومة Pi؟', options: ['Pi Browser', 'Pi Vault', 'Pi Radar', 'Pi Cloud'], answer: 0, note: 'يُستخدم Pi Browser لتشغيل واختبار تطبيقات المنظومة.' },
+        { q: 'ما الهدف الأساسي من التحقق من الهوية (KYC)؟', options: ['التحقق من الهوية الحقيقية وتقليل الحسابات المكررة', 'تسريع شحن البطارية', 'تغيير حجم الخط', 'تغيير خلفية الهاتف'], answer: 0, note: 'تساعد KYC في التحقق من هوية المستخدمين والحد من التكرار.' },
+        { q: 'ما الفائدة الأساسية من كلمة مرور قوية وفريدة؟', options: ['رفع صعوبة الوصول غير المصرح به إلى الحساب', 'زيادة سعة التخزين', 'تقليل استهلاك البيانات', 'تحسين سطوع الشاشة'], answer: 0, note: 'الكلمة الفريدة تحد من تأثير تسريب أي خدمة أخرى.' },
+        { q: 'ما استخدام شبكة الاختبار (Testnet) أثناء تطوير التطبيقات؟', options: ['اختبار الميزات بأمان قبل الإطلاق الفعلي', 'طباعة الفواتير الورقية', 'فحص كابلات الشبكة', 'إدارة ملفات الصوت'], answer: 0, note: 'تتيح Testnet اختبار التطبيقات دون المساس ببيئة الإنتاج.' },
+        { q: 'لماذا يُنصح بتجنب فتح الروابط المجهولة في الرسائل؟', options: ['لتفادي صفحات التصيّد الاحتيالي وسرقة البيانات', 'لتوفير شحن البطارية', 'لتكبير النصوص', 'لتعديل التوقيت'], answer: 0, note: 'قد تقود الروابط المشبوهة إلى مواقع مزيفة لسرقة البيانات.' }
+      ],
+      s2: [
+        { q: 'كم عدد الكلمات القياسية في عبارة استرداد محفظة Pi؟', options: ['24 كلمة', '10 كلمات', '16 كلمة', '32 كلمة'], answer: 0, note: 'تتكون عبارة استرداد محفظة Pi القياسية من 24 كلمة.' },
+        { q: 'ما السمة الأساسية لهجمات التصيّد الإلكتروني (Phishing)؟', options: ['انتحال واجهة أو صفة خادعة لانتزاع البيانات أو المفاتيح', 'رفع حرارة المعالج', 'تحديث تعريف الصوت', 'ضغط الملفات النصية'], answer: 0, note: 'يعتمد التصيّد على الخداع لانتزاع المعلومات السرية.' },
+        { q: 'كيف تعزز المصادقة الثنائية (2FA) أمان الحساب؟', options: ['بإضافة عامل تحقق إضافي بجانب كلمة المرور', 'بإلغاء كلمة المرور نهائياً', 'بزيادة سرعة المعالج', 'بإيقاف الإشعارات'], answer: 0, note: 'تضيف 2FA طبقة تحقق ثانية لحماية الحساب.' },
+        { q: 'ما الذي يميّز المحفظة غير الحاضنة (Non-Custodial)؟', options: ['احتفاظ المستخدم وحده بمفاتيحه دون وسيط مركزي', 'استعادة المفاتيح عبر دعم بنكي', 'عدم وجود مفاتيح تشفير', 'الاعتماد على رقم الشريحة فقط'], answer: 0, note: 'في المحافظ غير الحاضنة يتحكم المستخدم بمفاتيحه مباشرة.' },
+        { q: 'ما أفضل تصرف إذا طلب أحدهم عبارة استرداد محفظتك؟', options: ['الرفض والإبلاغ وعدم مشاركتها مطلقاً', 'إرسالها للتحقق السريع', 'إعادة توجيهها للآخرين', 'إدخالها في نموذج مجهول'], answer: 0, note: 'لا يطلب الدعم الحقيقي عبارة الاسترداد أو المفتاح الخاص.' }
+      ],
+      s3: [
+        { q: 'ما المبدأ الأساسي لتقنية البلوكتشين؟', options: ['سجل موزّع متسلسل يصعب التلاعب به بأثر رجعي', 'جدول بيانات على جهاز واحد', 'أداة لتعديل الصور', 'آلة حاسبة محلية'], answer: 0, note: 'تعتمد البلوكتشين على سجل موزّع محمي بالتشفير والتوافق.' },
+        { q: 'ما طبيعة هجوم الوسيط (Man-in-the-Middle)؟', options: ['اعتراض أو تعديل الاتصال بين طرفين أثناء النقل', 'فصل شاحن الهاتف', 'تهيئة القرص الصلب', 'تغيير لون الأزرار'], answer: 0, note: 'يستهدف هجوم الوسيط البيانات أثناء انتقالها بين الطرفين.' },
+        { q: 'ما الفرق الأساسي بين التشفير المتماثل وغير المتماثل؟', options: ['غير المتماثل يستخدم مفتاحين (عام وخاص) والمتماثل مفتاحاً مشتركاً', 'غير المتماثل لا يستخدم مفاتيح', 'المتماثل يعمل على الساعات فقط', 'الفرق يقتصر على الصور'], answer: 0, note: 'يفصل التشفير غير المتماثل بين المفتاح العام والخاص.' },
+        { q: 'ماذا تنتج دالة التجزئة (Hashing) في أمن المعلومات؟', options: ['بصمة رقمية ثابتة الطول يصعب عكسها', 'نسخة غير مشفرة من كلمة السر', 'سجل للمكالمات', 'تغيير أبعاد الشاشة'], answer: 0, note: 'تنتج دالة التجزئة بصمة رقمية مميزة للبيانات.' },
+        { q: 'لماذا يُفصل بيئة الاختبار عن بيئة الإنتاج؟', options: ['لمنع تأثير أخطاء الاختبار على التشغيل الفعلي', 'لتصغير حجم الخط', 'لإلغاء اختبار الكود', 'لتغيير لغة الجهاز'], answer: 0, note: 'عزل بيئة الاختبار يحمي بيئة التشغيل من الأعطال.' }
+      ],
+      s4: [
+        { q: 'ما الحد الأقصى المعلن لمعروض عملة Pi في التصميم الاقتصادي؟', options: ['100 مليار', '21 مليون', '10 مليارات', '500 مليار'], answer: 0, note: 'الحد الأقصى المعلن في التصميم الاقتصادي لـ Pi هو 100 مليار.' },
+        { q: 'ما الخطر الرئيسي لتزوير النطاقات (Domain Spoofing)؟', options: ['خداع المستخدم بموقع شبيه غير أصلي', 'إتلاف البطارية', 'حذف ملفات النظام', 'إبطاء كابل الشبكة'], answer: 0, note: 'قد تخدع النطاقات المشابهة المستخدم لإدخال بياناته في موقع مزيف.' },
+        { q: 'ما الذي يدعم استدامة أي منظومة رقمية على المدى الطويل؟', options: ['تطبيقات عملية وأمان وسيولة واستخدام حقيقي', 'الشائعات دون منتجات', 'تغيير الشعار فقط', 'الضجيج المؤقت'], answer: 0, note: 'الاستخدام الفعلي والأمان أساس الاستدامة.' },
+        { q: 'ما دور دائرة الأمان (Security Circle) في شبكة Pi؟', options: ['بناء شبكة ثقة بين أعضاء معروفين لدعم الأمان', 'تعدين عملات خارجية', 'إدارة الإعلانات', 'تخزين الفيديو'], answer: 0, note: 'تساعد دوائر الأمان على بناء شبكة ثقة داخل المجتمع.' },
+        { q: 'لماذا يجب مراجعة الصلاحيات قبل توقيع طلب في تطبيق؟', options: ['للتأكد من تطابق الصلاحية مع الإجراء المطلوب فعلاً', 'لتغيير لغة التطبيق', 'لأن التوقيع يلغي الجلسة', 'لحذف ذاكرة التخزين'], answer: 0, note: 'مراجعة الصلاحيات تحمي من الموافقة على صلاحيات أوسع من اللازم.' }
+      ],
+      s5: [
+        { q: 'في نماذج الإجماع المعتمدة على (FBA)، ما الذي يمنع انقسام الشبكة؟', options: ['تداخل وتقاطع مجموعات الثقة (Quorum Slices) بين العُقد', 'اختيار عقدة عشوائية كل دقيقة دون تداخل', 'اعتماد عقدة مركزية وحيدة', 'تأجيل الحسم شهراً كاملاً'], answer: 1, note: 'تساعد مجموعات الثقة المتداخلة على الحفاظ على اتساق الإجماع.' },
+        { q: 'ما الذي يميّز السيولة الحقيقية عن مجرد رقم معلن؟', options: ['إمكانية تنفيذ معاملات فعلية دون انزلاق حاد', 'عدد المنشورات الاجتماعية', 'لون الشارة', 'عدد الإشعارات'], answer: 0, note: 'السيولة ترتبط بقدرة التنفيذ الفعلي والعمق.' },
+        { q: 'أين تكمن الخطورة الدقيقة في طلبات التوقيع أو الصلاحيات الخادعة؟', options: ['في إخفاء صلاحية أوسع خلف طلب يبدو مألوفاً', 'في استهلاك قدر بسيط من الذاكرة', 'في تغيير سطوع الشاشة', 'في تأخر الخط'], answer: 1, note: 'إخفاء الصلاحيات التفصيلية خلف واجهة مألوفة يمثل خطراً أمنياً مهماً.' },
+        { q: 'ما المسار الأكثر توازناً لنمو منظومة طويلة الأمد؟', options: ['تطبيقات مفيدة وأمان متين وتكيف مع السوق واللوائح', 'الاعتماد على العدد فقط دون تطبيقات', 'إغلاق المجال أمام المطورين', 'تجاهل المخاطر الأمنية'], answer: 3, note: 'النجاح المستدام يجمع بين الفائدة العملية والأمان والمرونة.' },
+        { q: 'لماذا يُعد ضبط وتيرة الإصدار مهماً في النماذج ذات السقف المحدد؟', options: ['للموازنة بين تحفيز المشاركين واستدامة المعروض طويلاً', 'لإنتاج معروض غير محدود', 'لتثبيت السعر دون عرض وطلب', 'لمسح المحافظ غير النشطة'], answer: 1, note: 'ضبط وتيرة الإصدار يحافظ على توازن الحوافز والمعروض عبر الزمن.' }
+      ]
+    }
+  }
 };
 
-const slowStages=[
-  {key:'tier1',name:'سهل',count:8,time:22,pts:2},
-  {key:'tier2',name:'متوسط',count:10,time:20,pts:3},
-  {key:'tier3',name:'صعب',count:12,time:18,pts:4},
-  {key:'expert',name:'خبير',count:10,time:16,pts:5}
-];
+let lang = safeGetItem('shieldquest_lang', safeGetItem('piquiz_lang', 'en')) === 'ar' ? 'ar' : 'en';
+let selectedPace = 'slow';
+let currentQuestions = [], currentIndex = 0, score = 0, correct = 0, selectedRating = 0, locked = false, timerId = null, quizTimeoutId = null, timeLeft = 0;
+let piInitialized = false, piUser = null, toastTimer = null;
+let soundEnabled = safeGetItem('shieldquest_sound', safeGetItem('piquiz_sound', 'on')) !== 'off', audioCtx = null;
 
-const fastStages=[
-  {key:'tier1',name:'سهل',count:3,time:14,pts:2},
-  {key:'tier2',name:'متوسط',count:3,time:12,pts:3},
-  {key:'tier3',name:'صعب',count:3,time:11,pts:4},
-  {key:'expert',name:'خبير',count:3,time:10,pts:5}
-];
+function t() { return i18n[lang] || i18n.en; }
 
-let selectedPace='slow';
-let currentQuestions=[],currentIndex=0,score=0,correct=0,selectedRating=0,locked=false,timerId=null,quizTimeoutId=null,timeLeft=0;
-let piInitialized=false,piUser=null,toastTimer=null;
-let soundEnabled=safeGetItem('piquiz_sound','on')!=='off',audioCtx=null;
+function applyLanguageUI() {
+  const d = t();
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+
+  document.getElementById('lang-toggle-btn').textContent = d.langBtn;
+  document.getElementById('hero-subtitle').textContent = d.subtitle;
+  document.getElementById('open-pace-btn').textContent = d.startBtn;
+  document.getElementById('pace-title').textContent = d.paceTitle;
+  document.getElementById('pace-desc').textContent = d.paceDesc;
+  document.getElementById('fast-btn-label').textContent = d.fastLabel;
+  document.getElementById('fast-btn-sub').textContent = d.fastSub;
+  document.getElementById('slow-btn-label').textContent = d.slowLabel;
+  document.getElementById('slow-btn-sub').textContent = d.slowSub;
+  document.getElementById('cancel-pace-btn').textContent = d.cancelPace;
+  document.getElementById('meter-box').title = d.scoreTitle;
+
+  document.getElementById('step1-badge').textContent = d.step1Badge;
+  document.getElementById('to-step2-btn').textContent = d.toStep2;
+  document.getElementById('step2-badge').textContent = d.step2Badge;
+  document.getElementById('rate-title').textContent = d.rateTitle;
+  document.getElementById('rate-sub').textContent = d.rateSub;
+
+  const sel = document.getElementById('poll-verdict');
+  const prevIdx = Math.max(0, sel.selectedIndex);
+  sel.innerHTML = d.verdicts.map(v => `<option>${v}</option>`).join('');
+  sel.selectedIndex = Math.min(prevIdx, d.verdicts.length - 1);
+
+  document.getElementById('confirm-rating-btn').textContent = d.confirmRating;
+  document.getElementById('back-step1-btn').textContent = d.backStep1;
+  document.getElementById('step3-badge').textContent = d.step3Badge;
+  document.getElementById('summary-title').textContent = d.summaryTitle;
+  document.getElementById('summary-sub').textContent = d.summarySub;
+  document.getElementById('stat-correct-lbl').textContent = d.statCorrect;
+  document.getElementById('stat-points-lbl').textContent = d.statPoints;
+  document.getElementById('stat-rating-lbl').textContent = d.statRating;
+  document.getElementById('stat-best-lbl').textContent = d.statBest;
+  document.getElementById('to-step4-btn').textContent = d.toStep4;
+  document.getElementById('restart-summary-btn').textContent = d.restartSummary;
+  document.getElementById('step4-badge').textContent = d.step4Badge;
+  document.getElementById('farewell-title').textContent = d.farewellTitle;
+  document.getElementById('farewell-replay-btn').textContent = d.replayBtn;
+  document.getElementById('privacy-link').textContent = d.privacy;
+  document.getElementById('terms-link').textContent = d.terms;
+
+  updatePiStatusUI();
+}
+
+function toggleLang() {
+  lang = lang === 'en' ? 'ar' : 'en';
+  safeSetItem('shieldquest_lang', lang);
+  playClick();
+  applyLanguageUI();
+  if (!document.getElementById('quiz-screen').classList.contains('hidden')) {
+    startQuizWithPace(selectedPace);
+  }
+}
 
 function clearQuizTimers(){
   clearInterval(timerId);
@@ -647,16 +799,17 @@ function shouldUseSandbox(){
 }
 
 function updatePiStatusUI(){
+  const d = t();
   const statusEl=document.getElementById('pi-user-status');
   const authBtn=document.getElementById('pi-auth-btn');
   const hasPi=Boolean(window.Pi && typeof window.Pi.init === 'function');
 
   if(piUser && piUser.username){
     if(statusEl)statusEl.textContent='Pi: @'+piUser.username;
-    if(authBtn)authBtn.textContent='تحديث';
+    if(authBtn)authBtn.textContent=d.refreshPi;
   }else{
-    if(statusEl)statusEl.textContent=hasPi?'حساب Pi غير مربوط':'وضع المعاينة';
-    if(authBtn)authBtn.textContent='ربط حساب Pi';
+    if(statusEl)statusEl.textContent=hasPi?d.piDisconnected:d.previewMode;
+    if(authBtn)authBtn.textContent=d.connectPi;
   }
 }
 
@@ -671,14 +824,15 @@ function initPiSdk(){
 }
 
 function onIncompletePaymentFound(payment){
-  safeSetItem('piquiz_incomplete_payment',JSON.stringify(payment||{}));
+  safeSetItem('shieldquest_incomplete_payment',JSON.stringify(payment||{}));
 }
 
 async function authenticatePiUser(interactive=false){
+  const d = t();
   initPiSdk();
   if(!window.Pi || typeof window.Pi.authenticate !== 'function'){
     if(interactive){
-      showToast('افتح الرابط داخل Pi Browser لربط حساب Pi تلقائياً.');
+      showToast(d.openInPiBrowserToast);
     }
     updatePiStatusUI();
     return null;
@@ -688,13 +842,13 @@ async function authenticatePiUser(interactive=false){
     piUser=auth && auth.user ? auth.user : null;
     updatePiStatusUI();
     if(piUser && piUser.username && interactive){
-      showToast('تم ربط الحساب @'+piUser.username+' بنجاح');
+      showToast(d.piConnectedToast(piUser.username));
     }
     return piUser;
   }catch(e){
     updatePiStatusUI();
     if(interactive){
-      showToast('لم يكتمل ربط حساب Pi؛ يمكنك المتابعة في وضع المعاينة.');
+      showToast(d.piAuthCancelledToast);
     }
     return null;
   }
@@ -702,9 +856,10 @@ async function authenticatePiUser(interactive=false){
 
 function recordSessionHistory(pct,grade){
   try{
-    const history=JSON.parse(safeGetItem('piquiz_history','[]'));
+    const history=JSON.parse(safeGetItem('shieldquest_history','[]'));
     history.unshift({
       user:piUser && piUser.username ? piUser.username : 'guest',
+      lang,
       pace:selectedPace,
       score,
       correct,
@@ -713,7 +868,7 @@ function recordSessionHistory(pct,grade){
       grade,
       date:new Date().toISOString()
     });
-    safeSetItem('piquiz_history',JSON.stringify(history.slice(0,20)));
+    safeSetItem('shieldquest_history',JSON.stringify(history.slice(0,20)));
   }catch(e){}
 }
 
@@ -734,30 +889,31 @@ function pickFromSource(source,n,seen,usedInRun){
 }
 
 function buildQuiz(){
-  const activeStages=selectedPace==='fast'?fastStages:slowStages;
+  const d = t();
   let seen=new Set();
-  try{seen=new Set(JSON.parse(safeGetItem('piquiz_seen_forever','[]')));}catch(e){}
+  try{seen=new Set(JSON.parse(safeGetItem('shieldquest_seen_forever','[]')));}catch(e){}
   let usedInRun=new Set();
-  let expert=[...questionBank.tier4,...questionBank.tier5];
   let out=[];
-  for(const s of activeStages){
-    let source=s.key==='expert'?expert:questionBank[s.key];
-    let picked=pickFromSource(source,s.count,seen,usedInRun);
+  d.stages.forEach((s, idx)=>{
+    const source = d.bank[s.key] || [];
+    const cnt = selectedPace === 'fast' ? s.fastCount : s.count;
+    const tm = selectedPace === 'fast' ? s.fastTime : s.time;
+    const picked = pickFromSource(source, cnt, seen, usedInRun);
     picked.forEach(q=>{
       seen.add(q.q);
       usedInRun.add(q.q);
-      out.push({...q,stage:s.name,stageIndex:activeStages.indexOf(s),pts:s.pts,time:s.time});
+      out.push({...q, stage:s.name, stageIndex:idx, pts:s.pts, time:tm});
     });
-  }
-  safeSetItem('piquiz_seen_forever',JSON.stringify([...seen]));
+  });
+  safeSetItem('shieldquest_seen_forever',JSON.stringify([...seen]));
   return out.map(q=>{
     let o=shuffle(q.options.map((text,i)=>({text,ok:i===q.answer})));
     return {...q,options:o.map(x=>x.text),answer:o.findIndex(x=>x.ok)};
   });
 }
 
-function applyTheme(){let night=safeGetItem('piquiz_theme','night')!=='day';document.body.classList.toggle('night-mode',night);document.getElementById('theme-svg-slot').innerHTML=night?MOON:SUN}
-function toggleTheme(){safeSetItem('piquiz_theme',document.body.classList.contains('night-mode')?'day':'night');applyTheme()}
+function applyTheme(){let night=safeGetItem('shieldquest_theme','night')!=='day';document.body.classList.toggle('night-mode',night);document.getElementById('theme-svg-slot').innerHTML=night?MOON:SUN}
+function toggleTheme(){safeSetItem('shieldquest_theme',document.body.classList.contains('night-mode')?'day':'night');applyTheme()}
 function updateSound(){document.getElementById('sound-svg-slot').innerHTML=soundEnabled?ON:OFF;document.getElementById('sound-toggle-btn').classList.toggle('muted',!soundEnabled)}
 
 function ctx(){
@@ -781,31 +937,10 @@ function tone(freq,dur,type='sine',delay=0,vol=.16){
   o.start(t);o.stop(t+dur+.03);
 }
 
-function clapHit(delay=0,vol=.22){
-  let c=ctx();if(!c)return;
-  let t=c.currentTime+delay,dur=.06,sr=c.sampleRate,len=Math.max(1,Math.floor(sr*dur));
-  let buf=c.createBuffer(1,len,sr),data=buf.getChannelData(0);
-  for(let i=0;i<len;i++){
-    let env=Math.exp(-i/(len*.26));
-    data[i]=(Math.random()*2-1)*env;
-  }
-  let src=c.createBufferSource();src.buffer=buf;
-  let hp=c.createBiquadFilter();hp.type='highpass';hp.frequency.value=1000;
-  let bp=c.createBiquadFilter();bp.type='bandpass';bp.frequency.value=1950;bp.Q.value=1.1;
-  let lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3800;
-  let g=c.createGain();
-  g.gain.setValueAtTime(.001,t);
-  g.gain.linearRampToValueAtTime(vol,t+.004);
-  g.gain.exponentialRampToValueAtTime(.001,t+dur);
-  src.connect(hp);hp.connect(bp);bp.connect(lp);lp.connect(g);g.connect(c.destination);
-  src.start(t);src.stop(t+dur+.01);
-}
-
 function playCorrect(){
-  [0,.1,.2,.31,.42,.53,.64].forEach((d,idx)=>clapHit(d,idx%2===0?.24:.2));
-  tone(587.33,.24,'sine',.08,.085);
-  tone(783.99,.28,'sine',.24,.09);
-  tone(1046.5,.42,'sine',.42,.095);
+  tone(587.33,.18,'sine',0,.09);
+  tone(783.99,.22,'sine',.12,.095);
+  tone(1046.5,.36,'sine',.24,.1);
 }
 
 function playWrong(){
@@ -815,19 +950,19 @@ function playWrong(){
 }
 
 function playClick(){tone(620,.06,'sine',0,.04)}
-function toggleSound(){soundEnabled=!soundEnabled;safeSetItem('piquiz_sound',soundEnabled?'on':'off');updateSound();if(soundEnabled)playClick()}
+function toggleSound(){soundEnabled=!soundEnabled;safeSetItem('shieldquest_sound',soundEnabled?'on':'off');updateSound();if(soundEnabled)playClick()}
 
 function burst(color='#28dc7c'){
   let c=document.createElement('canvas');c.style='position:fixed;inset:0;pointer-events:none;z-index:20';
   c.width=innerWidth;c.height=innerHeight;document.body.appendChild(c);
   let x=c.getContext('2d'),p=[];
-  for(let i=0;i<70;i++){
-    let a=Math.random()*Math.PI*2,s=2+Math.random()*6;
-    p.push({x:innerWidth/2,y:innerHeight*.46,vx:Math.cos(a)*s,vy:Math.sin(a)*s-2,r:2+Math.random()*3,l:60+Math.random()*30})
+  for(let i=0;i<60;i++){
+    let a=Math.random()*Math.PI*2,s=2+Math.random()*5.5;
+    p.push({x:innerWidth/2,y:innerHeight*.46,vx:Math.cos(a)*s,vy:Math.sin(a)*s-2,r:2+Math.random()*3,l:55+Math.random()*25})
   }
   let f=()=>{
     x.clearRect(0,0,c.width,c.height);
-    p.forEach(q=>{q.x+=q.vx;q.y+=q.vy;q.vy+=.08;q.l--;x.globalAlpha=Math.max(0,q.l/90);x.fillStyle=color;x.beginPath();x.arc(q.x,q.y,q.r,0,7);x.fill()});
+    p.forEach(q=>{q.x+=q.vx;q.y+=q.vy;q.vy+=.08;q.l--;x.globalAlpha=Math.max(0,q.l/80);x.fillStyle=color;x.beginPath();x.arc(q.x,q.y,q.r,0,7);x.fill()});
     if(p.some(q=>q.l>0))requestAnimationFrame(f);else c.remove()
   };
   f();
@@ -857,7 +992,7 @@ function render(){
   document.getElementById('stage-name').textContent=q.stage;
   document.getElementById('question-text').textContent=q.q;
   let list=document.getElementById('options-list');list.innerHTML='';
-  q.options.forEach((t,i)=>{let b=document.createElement('button');b.className='option-btn';b.textContent=t;b.onclick=()=>handleAnswer(i,b);list.appendChild(b)});
+  q.options.forEach((text,i)=>{let b=document.createElement('button');b.className='option-btn';b.textContent=text;b.onclick=()=>handleAnswer(i,b);list.appendChild(b)});
   const noteEl=document.getElementById('quick-note');
   noteEl.textContent='';
   noteEl.classList.add('hidden');
@@ -884,6 +1019,7 @@ function startQuizWithPace(pace){
 }
 
 function handleAnswer(i,btn){
+  const d = t();
   if(locked)return;locked=true;clearInterval(timerId);
   let q=currentQuestions[currentIndex],buttons=document.querySelectorAll('.option-btn');
   let isTimeout=i<0;
@@ -907,7 +1043,7 @@ function handleAnswer(i,btn){
   document.getElementById('progress-fill').style.width=((currentIndex+1)/currentQuestions.length*100)+'%';
   let note=document.getElementById('quick-note');
   note.classList.toggle('timeout-note',isTimeout);
-  let prefix=isTimeout?'انتهى الوقت — ':'';
+  let prefix=isTimeout?d.timeoutPrefix:'';
   note.textContent=prefix+(q.note||'');
   note.classList.remove('hidden');
   quizTimeoutId=setTimeout(()=>{
@@ -921,24 +1057,14 @@ function handleAnswer(i,btn){
 }
 
 function gradeLabelFor(p){
-  if(p>=85)return 'ممتاز';
-  if(p>=70)return 'جيد';
-  if(p>=50)return 'مقبول';
-  return 'ضعيف';
+  const g = t().grades;
+  if(p>=85)return g.excellent;
+  if(p>=70)return g.good;
+  if(p>=50)return g.fair;
+  return g.needsWork;
 }
 
 function starsFor(p){return p>=90?5:p>=75?4:p>=60?3:p>=40?2:1}
-
-function farewellMessageFor(pct){
-  let playerTag = piUser && piUser.username ? ` يا @${piUser.username}` : '';
-  let summary = pct >= 85
-    ? `أداء مرتفع (${pct}%) يعكس فهماً قوياً لمفاهيم الأمان والمنظومة.`
-    : pct >= 50
-    ? `نتيجة جيدة (${pct}%) توضح إلماماً واضحاً بالمراحل الأساسية.`
-    : `إتمام كامل للتحدي (${pct}%) يمنحك فرصة مراجعة الملاحظات وتحسين النتيجة.`;
-
-  return `شكراً لمشاركتك${playerTag} في تجربة Pi Quiz. ${summary} يمكنك بدء جولة جديدة في أي وقت لاختبار تقدمك.`;
-}
 
 function goToStep(stepNum){
   playClick();
@@ -949,6 +1075,7 @@ function goToStep(stepNum){
 }
 
 function showResult(){
+  const d = t();
   clearQuizTimers();
   document.getElementById('quiz-screen').classList.add('hidden');
   document.getElementById('result-screen').classList.remove('hidden');
@@ -957,14 +1084,14 @@ function showResult(){
   let pct=Math.round(correct/currentQuestions.length*100);
   let grade=gradeLabelFor(pct);
   let st=starsFor(pct);
-  let best=Math.max(Number(safeGetItem('piquiz_best','0')||0),pct);
-  safeSetItem('piquiz_best',String(best));
+  let best=Math.max(Number(safeGetItem('shieldquest_best', safeGetItem('piquiz_best','0'))||0),pct);
+  safeSetItem('shieldquest_best',String(best));
   recordSessionHistory(pct,grade);
 
   document.getElementById('final-score').textContent=pct+'%';
   document.getElementById('answer-grade').textContent=grade;
-  document.getElementById('result-sub').textContent=`أجبت بشكل صحيح عن ${correct} من ${currentQuestions.length} سؤالاً — التقدير: ${grade}.`;
-  document.getElementById('farewell-box').textContent=farewellMessageFor(pct);
+  document.getElementById('result-sub').textContent=d.resultSub(correct, currentQuestions.length, grade);
+  document.getElementById('farewell-box').textContent=d.farewell(pct, piUser && piUser.username ? piUser.username : '');
 
   document.getElementById('correct-stat').textContent=correct+' / '+currentQuestions.length;
   document.getElementById('points-stat').textContent=String(score);
@@ -986,14 +1113,15 @@ surveyStars.forEach(s=>s.onclick=()=>{
 });
 
 function confirmAppRating(){
-  if(!selectedRating){showToast('اختر عدد النجوم لتقييم البرنامج أولاً');return}
+  const d = t();
+  if(!selectedRating){showToast(d.selectRatingToast);return}
   let ratings=[];
-  try{ratings=JSON.parse(safeGetItem('piquiz_ratings','[]'));}catch(e){}
+  try{ratings=JSON.parse(safeGetItem('shieldquest_ratings','[]'));}catch(e){}
   ratings.push({stars:selectedRating,verdict:document.getElementById('poll-verdict').value,date:new Date().toISOString()});
-  safeSetItem('piquiz_ratings',JSON.stringify(ratings));
+  safeSetItem('shieldquest_ratings',JSON.stringify(ratings));
   document.getElementById('app-stars-stat').textContent=selectedRating+' / 5';
-  showToast('تم اعتماد تقييمك ('+selectedRating+' / 5)');
-  burst('#ffd86e');
+  showToast(d.ratingSavedToast(selectedRating));
+  burst('#ffe07d');
   playCorrect();
   goToStep(3);
 }
@@ -1004,7 +1132,8 @@ document.addEventListener('pointerdown',()=>{
   }
 },{passive:true});
 
-safeSetItem('piquiz_theme','night');
+safeSetItem('shieldquest_theme','night');
+applyLanguageUI();
 initPiSdk();
 applyTheme();
 updateSound();
