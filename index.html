@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://sdk.minepi.com/pi-sdk.js"></script>
   <style>
     :root {
       --bg-main: #050d1d;
@@ -204,6 +205,31 @@
       line-height: 1.65;
       color: var(--text-muted);
       max-width: 350px;
+    }
+
+    .pi-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: var(--text-main);
+    }
+
+    .pi-status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold-start);
+    }
+
+    .pi-status-dot.connected {
+      background: var(--accent-green);
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.7);
     }
 
     .card-box {
@@ -762,6 +788,11 @@
       <h1 class="app-title">ShieldQuest</h1>
       <p class="app-subtitle" id="heroSubtitle"></p>
 
+      <div class="pi-status-pill" id="piStatusBadge">
+        <span class="pi-status-dot" id="piStatusDot"></span>
+        <span id="piStatusText"></span>
+      </div>
+
       <div class="card-box" style="width: 100%;">
         <div class="section-heading" id="choosePaceTitle"></div>
         <div class="section-sub" id="choosePaceSub"></div>
@@ -880,7 +911,7 @@
     <footer class="footer-meta">
       <div class="pi-row">
         <span>Pi:</span>
-        <strong class="ltr-inline">@Alaiadidifalah</strong>
+        <strong class="ltr-inline" id="footerPiHandle">@Alaiadidifalah</strong>
         <button type="button" class="link-action" id="refreshAppBtn"></button>
       </div>
       <div class="legal-links">
@@ -1256,18 +1287,250 @@
           explain: "الجاهزية الحقيقية تقوم على الوعي الأمني السليم والتحقق الدقيق قبل اتخاذ أي إجراء."
         },
         correct: 0
+      },
+      {
+        en: {
+          q: "What is clipboard hijacking in crypto security?",
+          options: [
+            "Malware replacing a copied wallet address with an attacker's address",
+            "A feature that speeds up copy-paste",
+            "A method to backup 2FA codes",
+            "An official browser extension"
+          ],
+          explain: "Always verify the first and last characters of a pasted address before sending funds."
+        },
+        ar: {
+          q: "ما المقصود باختراق الحافظة (Clipboard Hijacking) في أمان العملات الرقمية؟",
+          options: [
+            "برمجية تستبدل عنوان المحفظة المنسوخ بعنوان للمحتال عند اللصق",
+            "ميزة تسرّع النسخ واللصق في النظام",
+            "طريقة لحفظ رموز المصادقة الثنائية",
+            "إضافة رسمية لتحسين المتصفح"
+          ],
+          explain: "تحقق دائماً من بداية ونهاية العنوان الملصوق قبل إرسال أي عملية للتأكد من تطابقه."
+        },
+        correct: 0
+      },
+      {
+        en: {
+          q: "Why should you be cautious of QR codes sent by strangers?",
+          options: [
+            "They can redirect to phishing pages or malicious payloads",
+            "QR codes only work on printed paper",
+            "They automatically encrypt private keys",
+            "They never contain URLs"
+          ],
+          explain: "Inspect the destination link or prompt before acting on an untrusted QR code."
+        },
+        ar: {
+          q: "لماذا يجب الحذر من رموز QR المرسلة من جهات غير معروفة؟",
+          options: [
+            "لأنها قد تقود إلى صفحات تصيّد أو روابط مشبوهة",
+            "لأن رموز QR تعمل على الورق فقط",
+            "لأنها تشفّر المفاتيح الخاصة تلقائياً",
+            "لأنها لا تحتوي على روابط مطلقاً"
+          ],
+          explain: "تأكد دائماً من وجهتك قبل فتح أي رابط أو طلب ينتج عن مسح رمز QR مجهول."
+        },
+        correct: 0
+      },
+      {
+        en: {
+          q: "What does 'non-custodial' mean for a digital wallet?",
+          options: [
+            "You hold direct control of your keys/passphrase rather than a third party",
+            "A third party owns and moves your funds freely",
+            "The wallet cannot be recovered even with your passphrase",
+            "Transactions require no confirmation"
+          ],
+          explain: "Non-custodial control means personal responsibility for keeping your passphrase safe."
+        },
+        ar: {
+          q: "ماذا يعني مصطلح «غير وصائي» (Non-Custodial) للمحفظة الرقمية؟",
+          options: [
+            "أنك تحتفظ بالتحكم المباشر بمفاتيحك وعبارتك دون وسيط",
+            "أن طرفاً ثالثاً يملك أموالك ويتحكم بها",
+            "أن المحفظة لا تُستعاد أبداً",
+            "أن العمليات تتم دون أي تأكيد"
+          ],
+          explain: "السيطرة الذاتية تعني أن حماية عبارة الاسترداد مسؤوليتك المباشرة الكاملة."
+        },
+        correct: 0
+      },
+      {
+        en: {
+          q: "How can fake 'customer support' accounts trick users on social platforms?",
+          options: [
+            "By replying quickly under posts with urgent 'verification' steps",
+            "By publishing open-source audits",
+            "By never messaging users",
+            "By removing profile pictures"
+          ],
+          explain: "Scammers watch public questions and reply fast pretending to help resolve issues."
+        },
+        ar: {
+          q: "كيف يخدع منتحلو صفة «الدعم الفني» المستخدمين على المنصات الاجتماعية؟",
+          options: [
+            "بالرد السريع تحت المنشورات وطلب خطوات «تحقق» عاجلة",
+            "بنشر تقارير تدقيق مفتوحة المصدر",
+            "بعدم التواصل مع أحد إطلاقاً",
+            "بإزالة الصور الشخصية من الحسابات"
+          ],
+          explain: "يستغل المحتالون استفسارات المستخدمين العامة بالرد السريع لإيهامهم بأنهم جهة دعم رسمية."
+        },
+        correct: 0
+      },
+      {
+        en: {
+          q: "What is the purpose of a test environment (Testnet) before production?",
+          options: [
+            "Testing functionality safely without risking real production assets",
+            "Replacing all security checks permanently",
+            "Hiding bugs from developers",
+            "Bypassing HTTPS requirements"
+          ],
+          explain: "Test environments let developers validate flows and interactions safely."
+        },
+        ar: {
+          q: "ما الهدف من بيئة الاختبار (Testnet) قبل الإطلاق الكامل؟",
+          options: [
+            "اختبار الوظائف بأمان دون تعريض أصول الإنتاج الحقيقية للمخاطر",
+            "إلغاء فحوصات الأمان بشكل دائم",
+            "إخفاء الأخطاء عن المطورين",
+            "تجاوز متطلبات الاتصال الآمن"
+          ],
+          explain: "بيئة الاختبار تتيح التحقق من مسار التطبيق وتجربته بأمان قبل المرحلة الإنتاجية."
+        },
+        correct: 0
+      },
+      {
+        en: {
+          q: "Why is it safer to bookmark official apps or open them from trusted hubs?",
+          options: [
+            "It reduces the risk of clicking look-alike search or ad links",
+            "Bookmarks automatically change passwords",
+            "It disables browser security",
+            "It prevents phishing completely on its own"
+          ],
+          explain: "Using trusted entry points lowers exposure to spoofed links, alongside careful checks."
+        },
+        ar: {
+          q: "لماذا يُعد حفظ المواقع الرسمية في المفضلة أو فتحها من بوابة موثوقة أكثر أماناً؟",
+          options: [
+            "لأنه يقلل خطر الضغط على روابط مشابهة أو إعلانات مضللة",
+            "لأنه يغيّر كلمات المرور تلقائياً",
+            "لأنه يعطّل حماية المتصفح",
+            "لأنه يغني عن التفكير والانتباه تماماً"
+          ],
+          explain: "الاعتماد على نقطة دخول موثوقة يقلل احتمالية الوقوع في روابط مزيفة مشابهة للاسم."
+        },
+        correct: 0
+      },
+      {
+        en: {
+          q: "What is a red flag when someone promises 'guaranteed risk-free returns'?",
+          options: [
+            "Unrealistic guarantees are a classic scam tactic",
+            "It proves official regulatory backing",
+            "It guarantees wallet safety",
+            "It eliminates market risk"
+          ],
+          explain: "Be skeptical of unrealistic promises designed to rush your decision."
+        },
+        ar: {
+          q: "ما أبرز مؤشر خطر عند وعود «أرباح مضمونة بلا أي مخاطر»؟",
+          options: [
+            "الوعود غير الواقعية المضمونة أسلوب شائع في الاحتيال",
+            "أنها دليل على اعتماد رسمي كامل",
+            "أنها تضمن أمان المحفظة تلقائياً",
+            "أنها تلغي جميع المخاطر"
+          ],
+          explain: "الوعود المبالغ فيها والمستعجلة تُستخدم غالباً لدفع الضحية لاتخاذ قرار غير مدروس."
+        },
+        correct: 0
+      },
+      {
+        en: {
+          q: "Why should browser extensions be reviewed periodically?",
+          options: [
+            "Unused or untrusted extensions can access page data or permissions",
+            "Extensions never update",
+            "Extensions cannot read browser tabs",
+            "Reviewing extensions slows down loading"
+          ],
+          explain: "Keep only trusted, actively needed extensions and remove anything unfamiliar."
+        },
+        ar: {
+          q: "لماذا يُنصح بمراجعة إضافات المتصفح بشكل دوري؟",
+          options: [
+            "لأن الإضافات غير الموثوقة أو غير المستخدمة قد تملك صلاحيات واسعة",
+            "لأن الإضافات لا تتحدث إطلاقاً",
+            "لأن الإضافات لا تتفاعل مع المتصفح",
+            "لأن مراجعتها تبطئ التصفح"
+          ],
+          explain: "الإبقاء على الإضافات الضرورية الموثوقة فقط وحذف غير المعروف يقلل مساحات الهجوم."
+        },
+        correct: 0
+      },
+      {
+        en: {
+          q: "What role does clear user feedback play in security training apps?",
+          options: [
+            "Explaining why an action is safe or risky reinforces long-term habits",
+            "Showing only scores without explanations",
+            "Hiding mistakes from the user",
+            "Making the interface confusing"
+          ],
+          explain: "Clear explanations help users recognize similar patterns in real life."
+        },
+        ar: {
+          q: "ما الدور الذي يلعبه الشرح الواضح في تطبيقات التدريب الأمني؟",
+          options: [
+            "توضيح سبب أمان أو خطورة الإجراء يرسّخ العادات السليمة على المدى الطويل",
+            "عرض الأرقام فقط دون تفسير",
+            "إخفاء الأخطاء عن المتدرب",
+            "تعقيد الواجهة أمام المستخدم"
+          ],
+          explain: "فهم السبب وراء كل قرار يجعلك تتعرف على أنماط الخطر بسهولة في المواقف الحقيقية."
+        },
+        correct: 0
+      },
+      {
+        en: {
+          q: "What should you do if you suspect a device or account was exposed to risk?",
+          options: [
+            "Act calmly: revoke untrusted sessions/permissions and secure accounts",
+            "Panic and share credentials to 'test' access",
+            "Ignore warnings hoping they disappear",
+            "Reuse old compromised passwords"
+          ],
+          explain: "Promptly securing accounts, updating credentials, and reviewing permissions limits impact."
+        },
+        ar: {
+          q: "ماذا تفعل إذا اشتبهت في تعرض حسابك أو جهازك لمحاولة اختراق أو خطر؟",
+          options: [
+            "التصرف بهدوء: مراجعة الجلسات والصلاحيات وتأمين الحسابات فوراً",
+            "مشاركة البيانات لاختبار ما إذا كانت تعمل",
+            "تجاهل التنبيهات ظناً أنها ستزول وحدها",
+            "إعادة استخدام كلمة مرور سبق تسربها"
+          ],
+          explain: "التصرف السريع والمنظم لتأمين الحسابات ومراجعة الصلاحيات يحدّ من أي ضرر محتمل."
+        },
+        correct: 0
       }
     ];
 
     const UI_TEXT = {
       en: {
         heroSubtitle: "5-stage interactive quiz on digital security, scam defense, crypto fundamentals, and Pi ecosystem readiness.",
+        piConnectedStatus: (user) => `Pi SDK Ready • @${user}`,
+        piStandaloneStatus: "Testnet Web Mode • Pi SDK Fallback Active",
         choosePaceTitle: "Choose Challenge Pace",
         choosePaceSub: "Select the mode that fits your session:",
         quickModeTitle: "Quick Mode",
         quickModeMeta: "10 questions • Faster timer",
         fullModeTitle: "Full Mode",
-        fullModeMeta: "25 questions • Standard timer",
+        fullModeMeta: "25 unique questions • Standard timer",
         resetBestBtn: "Reset Saved Best Score",
         prevQuestionBtn: "← Back",
         nextQuestionBtn: "Next →",
@@ -1303,7 +1566,7 @@
         playAgainBtn: "Play Again",
         doneStepLabel: "Step 4/4 — Completion",
         doneTitle: "Thanks for Playing ShieldQuest",
-        doneMsg: (user, pct, pts) => `Thank you <span class="ltr-inline">${user}</span> for playing ShieldQuest. Session accuracy: <span class="ltr-inline">${pct}%</span> (${pts} pts) — review the explanations and try another round to boost your score.`,
+        doneMsg: (user, pct, pts) => `Thank you <span class="ltr-inline">@${user}</span> for playing ShieldQuest. Session accuracy: <span class="ltr-inline">${pct}%</span> (${pts} pts) — review the explanations and try another round to boost your score.`,
         startNewRoundBtn: "Start New Round",
         refreshBtn: "Refresh",
         privacyBtn: "Privacy Policy",
@@ -1316,12 +1579,14 @@
       },
       ar: {
         heroSubtitle: "اختبار تفاعلي من 5 مراحل حول الأمان الرقمي، مكافحة الاحتيال، أساسيات العملات الرقمية، وجاهزية منظومة Pi.",
+        piConnectedStatus: (user) => `مرتبط بـ Pi SDK • @${user}`,
+        piStandaloneStatus: "وضع الويب التجريبي • بديل Pi SDK نشط",
         choosePaceTitle: "اختر وتيرة التحدي",
         choosePaceSub: "حدد النمط المناسب لجلسة التدريب الحالية:",
         quickModeTitle: "النمط السريع",
         quickModeMeta: "10 أسئلة • مؤقت أسرع",
         fullModeTitle: "النمط الكامل",
-        fullModeMeta: "25 سؤالاً • مؤقت قياسي",
+        fullModeMeta: "25 سؤالاً فريداً • مؤقت قياسي",
         resetBestBtn: "تصفير أعلى نتيجة محفوظة",
         prevQuestionBtn: "رجوع →",
         nextQuestionBtn: "التالي ←",
@@ -1357,7 +1622,7 @@
         playAgainBtn: "اللعب مجدداً",
         doneStepLabel: "الخطوة 4/4 — الختام والتقدير",
         doneTitle: "شكراً لمشاركتك في ShieldQuest",
-        doneMsg: (user, pct, pts) => `شكراً لمشاركتك يا <span class="ltr-inline">${user}</span> في ShieldQuest. دقة الجولة: <span class="ltr-inline">${pct}%</span> (<span class="ltr-inline">${pts}</span> نقطة) — راجع الشروحات وجرّب جولة أخرى لتحسين نتيجتك.`,
+        doneMsg: (user, pct, pts) => `شكراً لمشاركتك يا <span class="ltr-inline">@${user}</span> في ShieldQuest. دقة الجولة: <span class="ltr-inline">${pct}%</span> (<span class="ltr-inline">${pts}</span> نقطة) — راجع الشروحات وجرّب جولة أخرى لتحسين نتيجتك.`,
         startNewRoundBtn: "بدء جولة جديدة",
         refreshBtn: "تحديث",
         privacyBtn: "سياسة الخصوصية",
@@ -1386,8 +1651,28 @@
       userRating: 0,
       ratingReasonIndex: 0,
       bestScore: loadBestScore(),
-      audioCtx: null
+      audioCtx: null,
+      piUsername: "Alaiadidifalah",
+      piSdkConnected: false
     };
+
+    async function initPiIntegration() {
+      try {
+        if (window.Pi && typeof window.Pi.init === "function") {
+          window.Pi.init({ version: "2.0", sandbox: true });
+          if (typeof window.Pi.authenticate === "function") {
+            const auth = await window.Pi.authenticate(["username"], () => {});
+            if (auth && auth.user && auth.user.username) {
+              state.piUsername = String(auth.user.username).replace(/^@+/, "");
+              state.piSdkConnected = true;
+            }
+          }
+        }
+      } catch (_) {
+        state.piSdkConnected = false;
+      }
+      renderAll();
+    }
 
     function getAudioContext() {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -1566,12 +1851,9 @@
 
     function buildQuestionsForMode(mode) {
       const count = mode === "full" ? 25 : 10;
-      const pool = shuffleCopy(QUESTION_BANK);
-      const list = [];
-      for (let i = 0; i < count; i++) {
-        list.push(pool[i % pool.length]);
-      }
-      return { count, list };
+      const shuffledPool = shuffleCopy(QUESTION_BANK);
+      const list = shuffledPool.slice(0, Math.min(count, shuffledPool.length));
+      return { count: list.length, list };
     }
 
     function startSession(mode) {
@@ -1590,6 +1872,7 @@
       state.correctCount = 0;
       state.totalPoints = 0;
       state.userRating = 0;
+      state.ratingReasonIndex = 0;
       state.timeLeft = mode === "full" ? 20 : 15;
 
       showScreen("quizScreen");
@@ -1893,7 +2176,7 @@
       document.getElementById("doneStepLabel").textContent = t.doneStepLabel;
       document.getElementById("doneTitleText").textContent = t.doneTitle;
       document.getElementById("doneMessageBox").innerHTML = t.doneMsg(
-        "@Alaiadidifalah",
+        state.piUsername,
         pct,
         state.totalPoints
       );
@@ -1925,6 +2208,12 @@
 
       const t = UI_TEXT[state.lang];
       document.getElementById("heroSubtitle").textContent = t.heroSubtitle;
+      document.getElementById("piStatusText").textContent = state.piSdkConnected
+        ? t.piConnectedStatus(state.piUsername)
+        : t.piStandaloneStatus;
+      document.getElementById("piStatusDot").classList.toggle("connected", state.piSdkConnected);
+      document.getElementById("footerPiHandle").textContent = `@${state.piUsername}`;
+
       document.getElementById("choosePaceTitle").textContent = t.choosePaceTitle;
       document.getElementById("choosePaceSub").textContent = t.choosePaceSub;
       document.getElementById("quickModeTitle").textContent = t.quickModeTitle;
@@ -2050,6 +2339,7 @@
     });
 
     renderAll();
+    initPiIntegration();
   </script>
 </body>
 </html>
