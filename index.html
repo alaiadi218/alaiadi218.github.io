@@ -438,7 +438,6 @@
       color: var(--text-muted);
     }
 
-    /* خط متوسط ومريح للعين في العربية والإنجليزية */
     .question-text {
       font-size: 17px;
       font-weight: 700;
@@ -597,6 +596,20 @@
       color: var(--text-muted);
     }
 
+    .reason-pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .reason-pill strong {
+      color: var(--text-main);
+    }
+
     .completion-banner {
       background: rgba(16, 185, 129, 0.12);
       border: 1px solid rgba(16, 185, 129, 0.3);
@@ -605,6 +618,44 @@
       text-align: center;
       font-size: 14px;
       line-height: 1.6;
+    }
+
+    .legal-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 17, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .legal-modal-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .legal-modal-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--gold-start);
+      text-align: center;
+    }
+
+    .legal-modal-body {
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--text-muted);
+      text-align: start;
     }
 
     .footer-meta {
@@ -809,6 +860,8 @@
         </div>
       </div>
 
+      <div class="reason-pill" id="sumReasonBox"></div>
+
       <button type="button" class="btn-primary-gold" id="toCompletionBtn"></button>
       <button type="button" class="btn-secondary" id="playAgainFromSummaryBtn"></button>
     </section>
@@ -837,6 +890,15 @@
       </div>
     </footer>
   </main>
+
+  <!-- Legal Modal -->
+  <div class="legal-modal-backdrop hidden" id="legalModalBackdrop" role="dialog" aria-modal="true">
+    <div class="legal-modal-card">
+      <div class="legal-modal-title" id="legalModalTitle"></div>
+      <div class="legal-modal-body" id="legalModalBody"></div>
+      <button type="button" class="btn-primary-gold" id="closeLegalModalBtn"></button>
+    </div>
+  </div>
 
   <script>
     const BEST_SCORE_STORAGE_KEY = "shieldquest_best_score_v1";
@@ -977,7 +1039,7 @@
           explain: "Once blocks are confirmed by consensus, altering historical records is computationally impractical."
         },
         ar: {
-          q: "ماذا تعني خاصية عدم القابلية للتعديل (Immutability) في سجل البلوك تشين؟",
+          q: "ماذا تعني خاصية عدم القابلية للتعديل في سجل البلوك تشين؟",
           options: [
             "أن السجلات المؤكدة مقاومة للتغيير بعد اعتمادها",
             "أن أي شخص يمكنه تعديل الكتل السابقة بحرية",
@@ -1046,7 +1108,7 @@
           explain: "Controlled emission pacing helps sustain supply over time while rewarding participation."
         },
         ar: {
-          q: "لماذا تُعد وتيرة الإصدار (Emission Pacing) مهمة في نماذج المعروض المحدود؟",
+          q: "لماذا تُعد وتيرة الإصدار مهمة في نماذج المعروض المحدود؟",
           options: [
             "لأنها توازن بين حوافز المشاركين واستدامة المعروض على المدى الطويل",
             "لأنها تمسح المحافظ غير النشطة",
@@ -1077,6 +1139,121 @@
             "تجاهل قواعد الأمان في الحسابات الحقيقية"
           ],
           explain: "فهم السبب وراء كل إجابة يحوّل التدريب إلى وعي عملي يحمي حساباتك فعلياً."
+        },
+        correct: 0
+      },
+      {
+        en: {
+          q: "How should you handle direct messages claiming to be official support?",
+          options: [
+            "Verify through official channels and never share sensitive wallet details",
+            "Follow links sent in unsolicited DMs immediately",
+            "Share screen or recovery words to prove ownership",
+            "Trust any profile with a cool avatar"
+          ],
+          explain: "Official support rarely initiates unsolicited DMs asking for sensitive wallet credentials."
+        },
+        ar: {
+          q: "كيف تتعامل مع رسائل خاصة تدّعي أنها من الدعم الرسمي؟",
+          options: [
+            "التحقق عبر القنوات الرسمية وعدم مشاركة بيانات المحفظة الحساسة",
+            "فتح الروابط المرسلة في الرسائل الخاصة فوراً",
+            "مشاركة الشاشة أو كلمات الاسترداد لإثبات الملكية",
+            "الثقة بأي حساب يضع شعاراً أو صورة جذابة"
+          ],
+          explain: "التحقق من القنوات الرسمية وحماية البيانات الحساسة يمنع معظم محاولات الاحتيال المباشر."
+        },
+        correct: 0
+      },
+      {
+        en: {
+          q: "Why is password uniqueness important across different services?",
+          options: [
+            "If one service is breached, other accounts remain protected",
+            "It makes passwords shorter and easier to guess",
+            "It prevents browser crashes",
+            "It replaces encryption"
+          ],
+          explain: "Unique passwords stop credential stuffing attacks across multiple accounts."
+        },
+        ar: {
+          q: "لماذا يُعد اختلاف كلمة المرور بين الخدمات المختلفة أمراً ضرورياً؟",
+          options: [
+            "لأنه إذا تعرضت خدمة لاختراق تبقى حساباتك الأخرى محمية",
+            "لأنه يجعل كلمات المرور أقصر وأسهل تخميناً",
+            "لأنه يمنع تعطل المتصفح",
+            "لأنه يحل محل التشفير"
+          ],
+          explain: "استخدام كلمة مرور مختلفة لكل خدمة يمنع انتقال الاختراق من حساب إلى بقية الحسابات."
+        },
+        correct: 0
+      },
+      {
+        en: {
+          q: "What is a smart practice before connecting a web app to your account?",
+          options: [
+            "Check the URL carefully and confirm only needed permissions",
+            "Click through every prompt without reading",
+            "Use public unsecured Wi-Fi for sensitive actions",
+            "Ignore session timeouts"
+          ],
+          explain: "Checking the domain and reviewing permissions reduces exposure to malicious sites."
+        },
+        ar: {
+          q: "ما الممارسة الذكية قبل ربط تطبيق ويب بحسابك؟",
+          options: [
+            "التدقيق في الرابط وتأكيد الصلاحيات المطلوبة فقط",
+            "الضغط على الموافقة في كل نافذة دون قراءة",
+            "استخدام شبكات واي فاي عامة غير آمنة للعمليات الحساسة",
+            "تجاهل تنبيهات الجلسة"
+          ],
+          explain: "مراجعة الرابط والصلاحيات خطوة أساسية لتقليل المخاطر عند استخدام تطبيقات الويب."
+        },
+        correct: 0
+      },
+      {
+        en: {
+          q: "Why is understanding consensus mechanisms helpful in blockchain literacy?",
+          options: [
+            "It explains how distributed nodes agree on valid network state",
+            "It means transactions need no verification",
+            "It removes network security",
+            "It is only used for offline calculators"
+          ],
+          explain: "Consensus rules allow decentralized participants to agree on valid transactions reliably."
+        },
+        ar: {
+          q: "لماذا يفيد فهم آليات الإجماع في وعي البلوك تشين؟",
+          options: [
+            "لأنه يوضح كيف تتفق العقد الموزعة على صحة حالة الشبكة",
+            "لأنه يعني أن العمليات لا تحتاج تحققاً",
+            "لأنه يلغي أمان الشبكة",
+            "لأنه يُستخدم في الآلات الحاسبة فقط"
+          ],
+          explain: "آليات الإجماع هي الأساس الذي يمكّن الشبكة الموزعة من الاتفاق على السجل الصحيح."
+        },
+        correct: 0
+      },
+      {
+        en: {
+          q: "What distinguishes genuine ecosystem readiness from hype?",
+          options: [
+            "Practical utility, security awareness, and clear verification habits",
+            "Chasing rumors without checking facts",
+            "Ignoring basic account safety",
+            "Relying on unverified shortcuts"
+          ],
+          explain: "Real readiness combines practical security habits, accurate knowledge, and careful verification."
+        },
+        ar: {
+          q: "ما الذي يميّز الجاهزية الحقيقية للمنظومة عن مجرد الشائعات؟",
+          options: [
+            "المنفعة العملية والوعي الأمني وعادات التحقق الواضحة",
+            "الانجراف وراء الشائعات دون تحقق",
+            "إهمال أساسيات حماية الحساب",
+            "الاعتماد على طرق مختصرة غير موثوقة"
+          ],
+          explain: "الجاهزية الحقيقية تقوم على الوعي الأمني السليم والتحقق الدقيق قبل اتخاذ أي إجراء."
         },
         correct: 0
       }
@@ -1121,6 +1298,7 @@
         sumPointsLbl: "Total Points",
         sumRatingLbl: "Your Rating",
         sumBestLbl: "Best Score (Saved)",
+        sumReasonPrefix: "Selected Highlight",
         toCompletionBtn: "Next: Wrap Up",
         playAgainBtn: "Play Again",
         doneStepLabel: "Step 4/4 — Completion",
@@ -1130,8 +1308,11 @@
         refreshBtn: "Refresh",
         privacyBtn: "Privacy Policy",
         termsBtn: "Terms & Conditions",
-        privacyAlert: "ShieldQuest stores your saved best score and local preferences in your browser storage without asking for private keys or seed phrases.",
-        termsAlert: "ShieldQuest is an educational interactive quiz on digital security and ecosystem awareness."
+        closeBtn: "Close",
+        privacyTitle: "Privacy Policy",
+        privacyBody: "ShieldQuest stores your saved best score and display preferences locally in your browser. It never requests private keys, recovery passphrases, or sensitive credentials.",
+        termsTitle: "Terms & Conditions",
+        termsBody: "ShieldQuest is an interactive educational quiz application focused on digital security awareness, scam prevention, and ecosystem readiness."
       },
       ar: {
         heroSubtitle: "اختبار تفاعلي من 5 مراحل حول الأمان الرقمي، مكافحة الاحتيال، أساسيات العملات الرقمية، وجاهزية منظومة Pi.",
@@ -1171,6 +1352,7 @@
         sumPointsLbl: "إجمالي النقاط",
         sumRatingLbl: "تقييمك المختار",
         sumBestLbl: "أعلى نتيجة محفوظة",
+        sumReasonPrefix: "أبرز ما لفت انتباهك",
         toCompletionBtn: "التالي: الختام",
         playAgainBtn: "اللعب مجدداً",
         doneStepLabel: "الخطوة 4/4 — الختام والتقدير",
@@ -1180,8 +1362,11 @@
         refreshBtn: "تحديث",
         privacyBtn: "سياسة الخصوصية",
         termsBtn: "الشروط والأحكام",
-        privacyAlert: "يحتفظ ShieldQuest بأعلى نتيجة محفوظة وتفضيلات العرض محلياً في المتصفح دون طلب مفاتيح خاصة أو عبارات استرداد.",
-        termsAlert: "ShieldQuest تطبيق اختبار تعليمي تفاعلي للتوعية بالأمان الرقمي ومفاهيم المنظومة."
+        closeBtn: "إغلاق",
+        privacyTitle: "سياسة الخصوصية",
+        privacyBody: "يحتفظ ShieldQuest بأعلى نتيجة محفوظة وتفضيلات العرض محلياً في متصفحك، ولا يطلب إطلاقاً أي مفاتيح خاصة أو عبارات استرداد أو بيانات حساسة.",
+        termsTitle: "الشروط والأحكام",
+        termsBody: "ShieldQuest تطبيق اختبار تعليمي تفاعلي يهدف إلى تعزيز الوعي بالأمان الرقمي ومكافحة الاحتيال وفهم مفاهيم المنظومة."
       }
     };
 
@@ -1199,8 +1384,22 @@
       timeLeft: 15,
       timerId: null,
       userRating: 0,
-      bestScore: loadBestScore()
+      ratingReasonIndex: 0,
+      bestScore: loadBestScore(),
+      audioCtx: null
     };
+
+    function getAudioContext() {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return null;
+      if (!state.audioCtx) {
+        state.audioCtx = new AudioCtx();
+      }
+      if (state.audioCtx.state === "suspended") {
+        state.audioCtx.resume().catch(() => {});
+      }
+      return state.audioCtx;
+    }
 
     function renderTopIcons() {
       const soundBtn = document.getElementById("soundToggleBtn");
@@ -1245,13 +1444,11 @@
     function playCue(type) {
       if (!state.soundOn) return;
       try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        const ctx = new AudioCtx();
+        const ctx = getAudioContext();
+        if (!ctx) return;
         const now = ctx.currentTime;
 
         if (type === "intro") {
-          // نغمة دخول واضحة وناعمة تلفت الانتباه بأناقة
           const introNotes = [440, 554.37, 659.25, 880];
           introNotes.forEach((freq, i) => {
             const osc = ctx.createOscillator();
@@ -1260,7 +1457,7 @@
             const tStart = now + i * 0.08;
             osc.frequency.setValueAtTime(freq, tStart);
             gain.gain.setValueAtTime(0.001, tStart);
-            gain.gain.linearRampToValueAtTime(0.075, tStart + 0.025);
+            gain.gain.linearRampToValueAtTime(0.08, tStart + 0.025);
             gain.gain.exponentialRampToValueAtTime(0.001, tStart + 0.34);
             osc.connect(gain);
             gain.connect(ctx.destination);
@@ -1268,7 +1465,6 @@
             osc.stop(tStart + 0.36);
           });
         } else if (type === "correct") {
-          // نغمة إجابة صحيحة واضحة وناعمة وملفتة بتناغم صاعد
           const winNotes = [523.25, 659.25, 783.99, 1046.5];
           winNotes.forEach((freq, idx) => {
             const osc = ctx.createOscillator();
@@ -1277,7 +1473,7 @@
             const tStart = now + idx * 0.075;
             osc.frequency.setValueAtTime(freq, tStart);
             gain.gain.setValueAtTime(0.001, tStart);
-            gain.gain.linearRampToValueAtTime(0.085, tStart + 0.02);
+            gain.gain.linearRampToValueAtTime(0.09, tStart + 0.02);
             gain.gain.exponentialRampToValueAtTime(0.001, tStart + 0.32);
             osc.connect(gain);
             gain.connect(ctx.destination);
@@ -1285,7 +1481,6 @@
             osc.stop(tStart + 0.34);
           });
         } else if (type === "wrong") {
-          // نغمة إجابة خاطئة ناعمة وملفتة بهبوط لطيف مريح للأذن
           const softWrong = [
             { f: 349.23, start: 0, dur: 0.18 },
             { f: 261.63, start: 0.16, dur: 0.28 }
@@ -1298,7 +1493,7 @@
             osc.frequency.setValueAtTime(step.f, t0);
             osc.frequency.exponentialRampToValueAtTime(step.f * 0.9, t0 + step.dur);
             gain.gain.setValueAtTime(0.001, t0);
-            gain.gain.linearRampToValueAtTime(0.08, t0 + 0.025);
+            gain.gain.linearRampToValueAtTime(0.085, t0 + 0.025);
             gain.gain.exponentialRampToValueAtTime(0.001, t0 + step.dur);
             osc.connect(gain);
             gain.connect(ctx.destination);
@@ -1358,11 +1553,23 @@
       return 5;
     }
 
+    function shuffleCopy(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
+    }
+
     function buildQuestionsForMode(mode) {
       const count = mode === "full" ? 25 : 10;
+      const pool = shuffleCopy(QUESTION_BANK);
       const list = [];
       for (let i = 0; i < count; i++) {
-        list.push(QUESTION_BANK[i % QUESTION_BANK.length]);
+        list.push(pool[i % pool.length]);
       }
       return { count, list };
     }
@@ -1578,7 +1785,6 @@
     function populateRatingSelect() {
       const t = UI_TEXT[state.lang];
       const select = document.getElementById("ratingReasonSelect");
-      const prevIdx = Math.max(0, select.selectedIndex);
       select.innerHTML = "";
       t.ratingOptions.forEach((label, idx) => {
         const opt = document.createElement("option");
@@ -1586,7 +1792,7 @@
         opt.textContent = label;
         select.appendChild(opt);
       });
-      select.selectedIndex = Math.min(prevIdx, select.options.length - 1);
+      select.selectedIndex = Math.max(0, Math.min(state.ratingReasonIndex, select.options.length - 1));
     }
 
     function updateRatingStatusUI() {
@@ -1654,6 +1860,7 @@
       const t = UI_TEXT[state.lang];
       const pct = getAccuracyPercent();
       const best = saveBestScoreIfHigher(pct);
+      const reasonText = t.ratingOptions[state.ratingReasonIndex] || t.ratingOptions[0];
 
       document.getElementById("sumStepLabel").textContent = t.sumStepLabel;
       document.getElementById("sumTitleText").textContent = t.sumTitle;
@@ -1670,6 +1877,8 @@
 
       document.getElementById("sumBestVal").textContent = `${best}%`;
       document.getElementById("sumBestLbl").textContent = t.sumBestLbl;
+
+      document.getElementById("sumReasonBox").innerHTML = `${t.sumReasonPrefix}: <strong>${reasonText}</strong>`;
 
       document.getElementById("toCompletionBtn").textContent = t.toCompletionBtn;
       document.getElementById("playAgainFromSummaryBtn").textContent = t.playAgainBtn;
@@ -1693,6 +1902,19 @@
       showScreen("completionScreen");
     }
 
+    function openLegalModal(kind) {
+      const t = UI_TEXT[state.lang];
+      const isPrivacy = kind === "privacy";
+      document.getElementById("legalModalTitle").textContent = isPrivacy ? t.privacyTitle : t.termsTitle;
+      document.getElementById("legalModalBody").textContent = isPrivacy ? t.privacyBody : t.termsBody;
+      document.getElementById("closeLegalModalBtn").textContent = t.closeBtn;
+      document.getElementById("legalModalBackdrop").classList.remove("hidden");
+    }
+
+    function closeLegalModal() {
+      document.getElementById("legalModalBackdrop").classList.add("hidden");
+    }
+
     function applyLanguageAndTheme() {
       const isAr = state.lang === "ar";
       document.documentElement.lang = isAr ? "ar" : "en";
@@ -1714,6 +1936,7 @@
       document.getElementById("refreshAppBtn").textContent = t.refreshBtn;
       document.getElementById("privacyBtn").textContent = t.privacyBtn;
       document.getElementById("termsBtn").textContent = t.termsBtn;
+      document.getElementById("closeLegalModalBtn").textContent = t.closeBtn;
     }
 
     function renderAll() {
@@ -1749,6 +1972,11 @@
       applyLanguageAndTheme();
     });
 
+    document.getElementById("ratingReasonSelect").addEventListener("change", (e) => {
+      const idx = Number(e.target.value);
+      state.ratingReasonIndex = Number.isFinite(idx) && idx >= 0 ? idx : 0;
+    });
+
     document.getElementById("quickModeBtn").addEventListener("click", () => startSession("quick"));
     document.getElementById("fullModeBtn").addEventListener("click", () => startSession("full"));
     document.getElementById("resetBestBtn").addEventListener("click", () => {
@@ -1766,6 +1994,9 @@
 
     document.getElementById("saveRatingBtn").addEventListener("click", () => {
       if (state.userRating <= 0) return;
+      const select = document.getElementById("ratingReasonSelect");
+      const idx = Number(select.value);
+      state.ratingReasonIndex = Number.isFinite(idx) && idx >= 0 ? idx : 0;
       playCue("click");
       showSummaryScreen();
     });
@@ -1798,11 +2029,24 @@
     });
 
     document.getElementById("privacyBtn").addEventListener("click", () => {
-      alert(UI_TEXT[state.lang].privacyAlert);
+      playCue("click");
+      openLegalModal("privacy");
     });
 
     document.getElementById("termsBtn").addEventListener("click", () => {
-      alert(UI_TEXT[state.lang].termsAlert);
+      playCue("click");
+      openLegalModal("terms");
+    });
+
+    document.getElementById("closeLegalModalBtn").addEventListener("click", () => {
+      playCue("click");
+      closeLegalModal();
+    });
+
+    document.getElementById("legalModalBackdrop").addEventListener("click", (e) => {
+      if (e.target === e.currentTarget) {
+        closeLegalModal();
+      }
     });
 
     renderAll();
