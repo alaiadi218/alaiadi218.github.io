@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ShieldQuest</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-main: #071226;
@@ -48,6 +51,13 @@
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
+    html[lang="ar"] body,
+    html[lang="ar"] button,
+    html[lang="ar"] select,
+    html[lang="ar"] input {
+      font-family: "Cairo", system-ui, -apple-system, sans-serif;
+    }
+
     body.light-theme {
       background: var(--bg-main);
     }
@@ -76,46 +86,42 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      padding: 2px 4px;
     }
 
     .top-left-controls {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
     }
 
-    .icon-btn,
-    .brand-pill {
-      height: 36px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--bg-surface);
+    .plain-icon-btn {
+      background: transparent;
+      border: none;
       color: var(--text-main);
+      font-size: 20px;
+      line-height: 1;
+      padding: 4px;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      cursor: pointer;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 0 12px;
       transition: transform 0.15s ease, opacity 0.15s ease;
     }
 
-    .icon-btn {
-      width: 36px;
-      padding: 0;
-      font-size: 16px;
+    .plain-icon-btn:hover {
+      transform: scale(1.08);
+      opacity: 0.9;
     }
 
-    .icon-btn:hover,
-    .brand-pill:hover {
-      transform: translateY(-1px);
-    }
-
-    .brand-pill {
+    .top-brand-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 18px;
+      font-weight: 800;
       color: var(--gold-start);
-      border-color: rgba(246, 211, 101, 0.35);
+      letter-spacing: -0.2px;
     }
 
     .hero-badge-wrap {
@@ -164,9 +170,9 @@
 
     .app-subtitle {
       font-size: 14px;
-      line-height: 1.55;
+      line-height: 1.6;
       color: var(--text-muted);
-      max-width: 340px;
+      max-width: 345px;
     }
 
     .card-box {
@@ -235,14 +241,14 @@
     .mode-meta {
       font-size: 12px;
       font-weight: 600;
-      opacity: 0.9;
+      opacity: 0.92;
     }
 
     .btn-primary-gold {
       width: 100%;
       border: none;
       border-radius: 14px;
-      padding: 14px 16px;
+      padding: 13px 16px;
       background: linear-gradient(135deg, var(--gold-start), var(--gold-end));
       color: #1d1402;
       font-size: 15px;
@@ -255,16 +261,44 @@
       transform: translateY(-1px);
     }
 
+    .btn-next-compact {
+      align-self: flex-end;
+      width: auto;
+      min-width: 124px;
+      padding: 10px 18px;
+      font-size: 14px;
+      border-radius: 12px;
+    }
+
     .btn-secondary {
       width: 100%;
       border-radius: 14px;
-      padding: 13px 16px;
+      padding: 12px 14px;
       background: transparent;
       border: 1px solid var(--border);
       color: var(--text-main);
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 700;
       cursor: pointer;
+    }
+
+    .back-link-btn {
+      align-self: flex-start;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 4px 2px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: color 0.15s ease;
+    }
+
+    .back-link-btn:hover {
+      color: var(--text-main);
     }
 
     .progress-header {
@@ -314,9 +348,14 @@
     }
 
     .question-text {
-      font-size: 19px;
+      font-size: 20px;
       font-weight: 800;
-      line-height: 1.45;
+      line-height: 1.55;
+    }
+
+    html[lang="ar"] .question-text {
+      font-size: 21px;
+      line-height: 1.6;
     }
 
     .options-list {
@@ -333,11 +372,16 @@
       border: 1px solid var(--border);
       background: var(--bg-card);
       color: var(--text-main);
-      font-size: 14px;
-      font-weight: 600;
-      line-height: 1.45;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.5;
       cursor: pointer;
       transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    html[lang="ar"] .option-btn {
+      font-size: 15.5px;
+      line-height: 1.55;
     }
 
     .option-btn:hover:not(:disabled) {
@@ -357,8 +401,8 @@
     .feedback-box {
       border-radius: 14px;
       padding: 12px 14px;
-      font-size: 13px;
-      line-height: 1.5;
+      font-size: 13.5px;
+      line-height: 1.55;
       background: rgba(56, 189, 248, 0.1);
       border: 1px solid rgba(56, 189, 248, 0.28);
       color: var(--text-main);
@@ -516,14 +560,14 @@
     <!-- Top Header -->
     <header class="top-bar">
       <div class="top-left-controls">
-        <button type="button" class="icon-btn" id="soundToggleBtn" aria-label="Sound">🔊</button>
-        <button type="button" class="icon-btn" id="langToggleBtn" aria-label="Language">🌐</button>
+        <button type="button" class="plain-icon-btn" id="soundToggleBtn" aria-label="Sound">🔊</button>
+        <button type="button" class="plain-icon-btn" id="langToggleBtn" aria-label="Language">🌐</button>
       </div>
-      <div class="brand-pill">
+      <div class="top-brand-title">
         <span>🛡️</span>
         <span>ShieldQuest</span>
       </div>
-      <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="Theme">🌙</button>
+      <button type="button" class="plain-icon-btn" id="themeToggleBtn" aria-label="Theme">🌙</button>
     </header>
 
     <!-- Screen 1: Home / Mode Selection -->
@@ -574,8 +618,8 @@
 
       <div class="feedback-box hidden" id="explanationBox"></div>
 
-      <button type="button" class="btn-primary-gold hidden" id="nextQuestionBtn"></button>
-      <button type="button" class="btn-secondary" id="quitToHomeBtn"></button>
+      <button type="button" class="btn-primary-gold btn-next-compact hidden" id="nextQuestionBtn"></button>
+      <button type="button" class="back-link-btn" id="quitToHomeBtn"></button>
     </section>
 
     <!-- Screen 3: Post-Quiz Step 1/4 - Accuracy Review -->
@@ -912,9 +956,9 @@
         fullModeTitle: "Full Mode",
         fullModeMeta: "25 questions • Standard timer",
         resetBestBtn: "Reset Saved Best Score",
-        nextQuestionBtn: "Next Question",
-        finishQuizBtn: "View Accuracy Review",
-        quitToHomeBtn: "Back to Modes",
+        nextQuestionBtn: "Next →",
+        finishQuizBtn: "Finish →",
+        quitToHomeBtn: "← Back",
         accStepLabel: "Step 1/4 — Accuracy Review",
         accGradeHigh: "Strong Security Mastery",
         accGradeMid: "Good Progress",
@@ -960,9 +1004,9 @@
         fullModeTitle: "النمط الكامل",
         fullModeMeta: "25 سؤالاً • مؤقت قياسي",
         resetBestBtn: "تصفير أعلى نتيجة محفوظة",
-        nextQuestionBtn: "السؤال التالي",
-        finishQuizBtn: "عرض مراجعة الدقة",
-        quitToHomeBtn: "العودة لاختيار النمط",
+        nextQuestionBtn: "التالي ←",
+        finishQuizBtn: "النتيجة ←",
+        quitToHomeBtn: "→ رجوع",
         accStepLabel: "الخطوة 1/4 — مراجعة الدقة",
         accGradeHigh: "إتقان أمني متقدم",
         accGradeMid: "تقدم جيد",
@@ -1297,11 +1341,12 @@
       document.getElementById("rateHeadingText").textContent = t.rateHeading;
       document.getElementById("rateSubText").textContent = t.rateSub;
       populateRatingSelect();
-      renderStarsDisplay("rateStarsRow", state.userRating, true, (picked) => {
+      const handleStarPick = (picked) => {
         state.userRating = picked;
         playCue("click");
-        renderStarsDisplay("rateStarsRow", state.userRating, true, arguments.callee);
-      });
+        renderStarsDisplay("rateStarsRow", state.userRating, true, handleStarPick);
+      };
+      renderStarsDisplay("rateStarsRow", state.userRating, true, handleStarPick);
       document.getElementById("saveRatingBtn").textContent = t.saveRatingBtn;
       document.getElementById("backToScoreBtn").textContent = t.backToScoreBtn;
 
