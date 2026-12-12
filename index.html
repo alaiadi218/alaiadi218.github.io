@@ -15,9 +15,9 @@
       --gold: #f5b942;
       --gold-soft: rgba(245, 185, 66, 0.14);
       --green: #22c55e;
-      --green-soft: rgba(34, 197, 94, 0.15);
+      --green-soft: rgba(34, 197, 94, 0.16);
       --red: #ef4444;
-      --red-soft: rgba(239, 68, 68, 0.15);
+      --red-soft: rgba(239, 68, 68, 0.16);
       --border: rgba(255, 255, 255, 0.11);
     }
 
@@ -110,27 +110,28 @@
     .screen {
       max-width: 700px;
       margin: 0 auto;
-      padding: 20px 14px calc(76px + env(safe-area-inset-bottom));
+      padding: 18px 14px calc(76px + env(safe-area-inset-bottom));
     }
 
     .hidden { display: none !important; }
 
     .hero-center {
       text-align: center;
-      padding: 24px 12px;
+      padding: 20px 12px;
     }
 
     .logo-mark {
-      width: 78px;
-      height: 78px;
+      width: 92px;
+      height: 92px;
       margin: 0 auto 14px;
-      border-radius: 22px;
-      background: var(--gold-soft);
-      border: 1.5px solid var(--gold);
+      border-radius: 24px;
+      background: linear-gradient(145deg, #0d1b2a, #172a45);
+      border: 2px solid var(--gold);
       display: flex;
       align-items: center;
       justify-content: center;
-      color: var(--gold);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+      overflow: hidden;
     }
 
     .app-title {
@@ -145,7 +146,7 @@
       font-size: 1.05rem;
       font-weight: 600;
       color: var(--gold);
-      line-height: 1.8;
+      line-height: 1.85;
     }
 
     .card {
@@ -181,8 +182,46 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
       gap: 10px;
+    }
+
+    .progress-wrap {
+      margin-bottom: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 14px;
+    }
+
+    .progress-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 7px;
+    }
+
+    .progress-pct-text {
+      color: var(--green);
+      font-weight: 800;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 11px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #16a34a, #22c55e);
+      border-radius: 999px;
+      transition: width 0.35s ease;
     }
 
     .scenario-box {
@@ -267,7 +306,41 @@
       letter-spacing: 4px;
       color: var(--gold);
       text-align: center;
-      margin: 10px 0 14px;
+      margin: 8px 0 12px;
+    }
+
+    .rate-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin: 14px 0;
+      text-align: center;
+    }
+
+    .rate-scale {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .rate-chip {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .rate-chip.active {
+      border-color: var(--green);
+      background: var(--green-soft);
+      color: var(--green);
     }
 
     .farewell-box {
@@ -276,7 +349,7 @@
       border-radius: 14px;
       padding: 14px 16px;
       margin-top: 14px;
-      line-height: 1.75;
+      line-height: 1.8;
     }
 
     .bottom-nav {
@@ -361,13 +434,15 @@
     </div>
   </header>
 
-  <!-- الصفحة 1: واجهة البداية -->
+  <!-- الصفحة 1: واجهة البداية بالشعار الدرعي والعدسة -->
   <section id="page-home" class="screen">
     <div class="hero-center">
       <div class="logo-mark" aria-hidden="true">
-        <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M12 3l7 4v5c0 5-3 8-7 9-4-1-7-4-7-9V7l7-4z"></path>
-          <path d="M9.5 12l1.8 1.8 3.4-3.6"></path>
+        <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+          <path d="M32 7L52 15V31C52 44.5 43.2 53.5 32 57.5C20.8 53.5 12 44.5 12 31V15L32 7Z" fill="#1e3a5f" stroke="#f5b942" stroke-width="2.6"/>
+          <circle cx="30" cy="30" r="9.5" fill="#0f2537" stroke="#38bdf8" stroke-width="2.4"/>
+          <path d="M26.2 30.3L28.9 33L34.2 27.6" stroke="#4ade80" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="37" y1="37" x2="44.5" y2="44.5" stroke="#f5b942" stroke-width="3.4" stroke-linecap="round"/>
         </svg>
       </div>
       <h1 class="app-title"><span class="ltr">ShieldQuest</span></h1>
@@ -418,11 +493,24 @@
     </div>
   </section>
 
-  <!-- الصفحة 3: محاكي القرار الذكي -->
+  <!-- الصفحة 3: محاكي القرار الذكي مع المؤشر الأخضر التصاعدي -->
   <section id="page-sim" class="screen hidden">
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span id="progressLabel"></span>
+        <span>
+          <span class="progress-pct-text ltr" id="progressPctText">0%</span>
+          • <strong class="ltr" id="simStepLabel">1 / 6</strong>
+        </span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFillBar"></div>
+      </div>
+    </div>
+
     <div class="page-head">
       <div class="muted" id="simTypeTitle"></div>
-      <strong id="simStepLabel" class="ltr">1 / 6</strong>
+      <span class="muted" id="simPtsMini"><span id="simPtsPrefix"></span> <strong class="ltr" id="simPtsVal">0</strong></span>
     </div>
 
     <div class="card">
@@ -445,7 +533,7 @@
     </div>
   </section>
 
-  <!-- الصفحة 4: التقييم بالنجوم ورسالة الشكر والتوديع -->
+  <!-- الصفحة 4: التقييم بالنجوم + تقييم المستخدم بنسبة + رسالة الشكر والتوديع بالاسم -->
   <section id="page-summary" class="screen hidden">
     <div class="page-head">
       <strong id="summaryTitle"></strong>
@@ -454,8 +542,15 @@
 
     <div class="card">
       <div class="stars-row" id="summaryStars" aria-label="Rating">★★★★★</div>
-      <p id="summaryVerdict" style="font-weight:700;text-align:center;margin:0 0 10px;"></p>
-      <p id="summaryAdvice" class="muted" style="line-height:1.7;text-align:center;"></p>
+      <p id="summaryVerdict" style="font-weight:700;text-align:center;margin:0 0 8px;"></p>
+      <p id="summaryAdvice" class="muted" style="line-height:1.7;text-align:center;margin:0;"></p>
+
+      <div class="rate-box">
+        <strong id="userRatePrompt"></strong>
+        <div class="rate-scale" id="userRateScale"></div>
+        <div id="userRateResult" class="muted" style="margin-top:8px;font-weight:700;"></div>
+      </div>
+
       <div class="farewell-box" id="farewellMessage"></div>
       <button type="button" class="primary-btn" id="retrySimBtn" onclick="playTone('click'); startSimulatorPage()"></button>
     </div>
@@ -530,6 +625,8 @@
         simDesc: "قرار واحد صحيح أمام خيارات مضللة في 6 مواقف واقعية",
         dailyTitle: "التحدي اليومي",
         boardTitle: "لوحة الترتيب والشارات",
+        progressLabel: "مؤشر التقدم في الأسئلة",
+        simPtsPrefix: "النقاط:",
         promptSingle: "اختر التصرف أو التفسير الصحيح الوحيد (خيار واحد فقط):",
         back: "راجع",
         next: "التالي",
@@ -546,6 +643,7 @@
         rightReasonLabel: "الإجابة الصحيحة وسبب صحتها:",
         pickFirst: "اختر خياراً واحداً أولاً قبل التحقق.",
         summaryTitle: "التقييم النهائي ورسالة الشكر",
+        userRatePrompt: "ما تقييمك للتطبيق وكم تعطيه من نسبة مئوية؟",
         retryBtn: "إعادة التدريب",
         dailyWin: "أحسنت! إجابة صحيحة — اجتزت التحدي اليومي (+100 نقطة).",
         dailyFail: "إجابة خاطئة — راجع سبب الخطأ والصواب بالأسفل.",
@@ -560,6 +658,8 @@
         simDesc: "One right decision against realistic traps across 6 scenarios",
         dailyTitle: "Daily Challenge",
         boardTitle: "Leaderboard & Badges",
+        progressLabel: "Question Progress Indicator",
+        simPtsPrefix: "Points:",
         promptSingle: "Select the single correct decision or explanation (one option only):",
         back: "Back",
         next: "Next",
@@ -576,6 +676,7 @@
         rightReasonLabel: "Correct option & why it is right:",
         pickFirst: "Select one option first before checking.",
         summaryTitle: "Final Rating & Thank You",
+        userRatePrompt: "How do you rate the app and what percentage do you give it?",
         retryBtn: "Train Again",
         dailyWin: "Great job! Correct answer — daily challenge completed (+100 pts).",
         dailyFail: "Wrong answer — check why below.",
@@ -695,15 +796,15 @@
       {
         type: { ar: "رابط خارجي شبيه بالاسم", en: "Lookalike External Domain" },
         text: {
-          ar: "تم إرسال رابط خارجي بصيغة pi-network-claim-rewards-verify.xyz يطلب تسجيل الدخول لاستلام مكافأة إضافية.",
-          en: "An external link pi-network-claim-rewards-verify.xyz asks you to sign in to claim extra rewards."
+          ar: "تم إرسال رابط خارجي بصيغة مثال-تحقق-مكافآت يطلب تسجيل الدخول لاستلام مكافأة إضافية.",
+          en: "An external link example-reward-check asks you to sign in to claim extra rewards."
         },
         options: [
           {
             id: "a",
-            label: { ar: "تسجيل الدخول سريعاً لأن الرابط يحتوي على كلمات pi-network وverify", en: "Sign in quickly because the link contains pi-network and verify" },
+            label: { ar: "تسجيل الدخول سريعاً لأن الرابط يحتوي على كلمات تشبه المكافأة والتحقق", en: "Sign in quickly because the link contains words like reward and check" },
             correct: false,
-            why: { ar: "لأن المحتالين يركبون كلمات مألوفة في نطاقات غريبة لخداع المستخدم.", en: "Because attackers combine familiar words inside unfamiliar domains to deceive users." }
+            why: { ar: "لأن المحتالين يركبون كلمات مألوفة في عناوين غريبة لخداع المستخدم.", en: "Because attackers combine familiar words inside unfamiliar addresses to deceive users." }
           },
           {
             id: "b",
@@ -754,9 +855,11 @@
     let simIdx = 0;
     let selectedOptionId = null;
     let checkedCurrent = false;
+    let completedSteps = new Set();
     let points = 0;
     let correctAnswersCount = 0;
     let answeredCount = 0;
+    let userRatingPct = null;
     let streak = 1;
     let userName = "";
     let currentPage = "home";
@@ -822,6 +925,13 @@
       } catch {}
     }
 
+    function updateGreenProgressIndicator() {
+      const pct = Math.round((completedSteps.size / SCENARIOS.length) * 100);
+      document.getElementById("progressPctText").textContent = `${pct}%`;
+      document.getElementById("progressFillBar").style.width = `${pct}%`;
+      document.getElementById("simPtsVal").textContent = points;
+    }
+
     function toggleSound() {
       soundOn = !soundOn;
       document.getElementById("soundWave1").style.display = soundOn ? "" : "none";
@@ -852,8 +962,11 @@
       document.getElementById("menuSimDesc").textContent = t.simDesc;
       document.getElementById("menuDailyTitle").textContent = t.dailyTitle;
       document.getElementById("menuBoardTitle").textContent = t.boardTitle;
+      document.getElementById("progressLabel").textContent = t.progressLabel;
+      document.getElementById("simPtsPrefix").textContent = t.simPtsPrefix;
       document.getElementById("simPromptLabel").textContent = t.promptSingle;
       document.getElementById("summaryTitle").textContent = t.summaryTitle;
+      document.getElementById("userRatePrompt").textContent = t.userRatePrompt;
       document.getElementById("retrySimBtn").textContent = t.retryBtn;
       document.getElementById("piBtn").innerHTML = userName
         ? `<span class="ltr">${userName}</span>`
@@ -880,6 +993,8 @@
       document.getElementById("thPts").textContent = t.thPts;
       document.getElementById("thAcc").textContent = t.thAcc;
 
+      updateGreenProgressIndicator();
+
       if (currentPage === "sim") renderSim();
       if (currentPage === "summary") renderSummary();
       if (currentPage === "daily") renderDaily();
@@ -904,6 +1019,7 @@
       simIdx = 0;
       selectedOptionId = null;
       checkedCurrent = false;
+      completedSteps = new Set();
       points = 0;
       correctAnswersCount = 0;
       answeredCount = 0;
@@ -963,6 +1079,7 @@
         else if (el.dataset.id === selectedOptionId && !isRight) el.classList.add("wrong-opt");
       });
 
+      completedSteps.add(simIdx);
       answeredCount += 1;
       if (isRight) {
         correctAnswersCount += 1;
@@ -971,6 +1088,8 @@
       } else {
         playTone("bad");
       }
+
+      updateGreenProgressIndicator();
 
       fb.classList.remove("hidden");
       fb.innerHTML = `
@@ -998,16 +1117,42 @@
       }
     }
 
+    function renderRateButtons() {
+      const scaleEl = document.getElementById("userRateScale");
+      const choices = [60, 75, 85, 95, 100];
+      scaleEl.innerHTML = choices.map(pct => `
+        <button type="button" class="rate-chip ${userRatingPct === pct ? "active" : ""}" onclick="selectUserRating(${pct})">
+          <span class="ltr">${pct}%</span>
+        </button>
+      `).join("");
+
+      const resEl = document.getElementById("userRateResult");
+      if (userRatingPct !== null) {
+        resEl.textContent = lang === "ar"
+          ? `تقييمك المسجل للتطبيق: ${userRatingPct}%`
+          : `Your recorded app rating: ${userRatingPct}%`;
+      } else {
+        resEl.textContent = "";
+      }
+    }
+
+    function selectUserRating(pct) {
+      playTone("ok");
+      userRatingPct = pct;
+      renderRateButtons();
+    }
+
     function renderSummary() {
-      const totalItems = Math.max(answeredCount, SCENARIOS.length);
-      const acc = totalItems > 0 ? Math.round((correctAnswersCount / totalItems) * 100) : 0;
+      const totalItems = SCENARIOS.length;
+      const acc = Math.round((correctAnswersCount / totalItems) * 100);
       const starsCount = Math.max(1, Math.min(5, Math.round((acc / 100) * 5)));
       const starsStr = "★".repeat(starsCount) + "☆".repeat(5 - starsCount);
 
       document.getElementById("summaryStars").textContent = starsStr;
       document.getElementById("summaryScoreBadge").innerHTML = `<span class="ltr">${correctAnswersCount}/${totalItems} (${acc}%) • ${starsCount}/5 ★</span>`;
 
-      const memberLabel = userName ? `<span class="ltr">${userName}</span>` : (lang === "ar" ? "مشتركنا الكريم" : "valued participant");
+      const memberName = userName || (lang === "ar" ? "مشتركنا العزيز" : "Valued Participant");
+      const memberHtml = `<span class="ltr">${memberName}</span>`;
 
       if (lang === "ar") {
         document.getElementById("summaryVerdict").textContent =
@@ -1015,15 +1160,17 @@
         document.getElementById("summaryAdvice").textContent =
           "احرص دائماً على التحقق من المصدر وتجنّب مشاركة عبارة الاسترداد أو التسرع مع الروابط العاجلة.";
         document.getElementById("farewellMessage").innerHTML =
-          `<strong>شكراً لاشتراكك في لعبة ShieldQuest: Pi Safety Academy يا ${memberLabel}!</strong><br>نقدّر مشاركتك وحرصك على نشر الوعي والأمان داخل مجتمع Pi. إلى اللقاء في جولات قادمة وأنت دائماً في أمان.`;
+          `<strong>شكراً وتقديراً لمشاركتك واشتراكك معنا يا ${memberHtml}!</strong><br>نعتز بحضورك ومشاركتك في <span class="ltr">ShieldQuest: Pi Safety Academy</span> لحماية مجتمع <span class="ltr">Pi</span>. مع خالص التقدير والوداع إلى جولات قادمة.`;
       } else {
         document.getElementById("summaryVerdict").textContent =
           acc >= 70 ? "Strong rating spotting scam traps and protecting accounts." : "Solid start — more practice will sharpen trap detection even further.";
         document.getElementById("summaryAdvice").textContent =
           "Always verify sources, never share your passphrase, and stay calm against urgent links.";
         document.getElementById("farewellMessage").innerHTML =
-          `<strong>Thank you for joining ShieldQuest: Pi Safety Academy, ${memberLabel}!</strong><br>We appreciate your participation in keeping the Pi community safer. Farewell and stay safe until next time.`;
+          `<strong>Thank you and appreciation for joining and participating with us, ${memberHtml}!</strong><br>We value your participation in <span class="ltr">ShieldQuest: Pi Safety Academy</span> to protect the <span class="ltr">Pi</span> community. Warm thanks and farewell.`;
       }
+
+      renderRateButtons();
     }
 
     function renderDaily() {
