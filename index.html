@@ -47,6 +47,7 @@
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
+      transition: background 0.2s ease, color 0.2s ease;
     }
 
     .ltr {
@@ -77,7 +78,7 @@
     .icon-only-btn {
       width: 42px;
       height: 42px;
-      border: none;
+      border: 1px solid transparent;
       background: transparent;
       color: var(--text);
       display: inline-flex;
@@ -86,12 +87,13 @@
       cursor: pointer;
       padding: 0;
       border-radius: 10px;
-      transition: transform 0.15s ease, color 0.15s ease, background 0.15s ease;
+      transition: transform 0.15s ease, color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
     }
 
     .icon-only-btn:hover {
       color: var(--gold);
       background: var(--gold-soft);
+      border-color: var(--gold);
     }
 
     .pi-btn {
@@ -105,6 +107,23 @@
       font-size: 0.85rem;
       cursor: pointer;
       white-space: nowrap;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+
+    .pi-btn:active {
+      transform: scale(0.97);
+    }
+
+    .toast-banner {
+      max-width: 700px;
+      margin: 10px auto 0;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold);
+      color: var(--text);
+      font-size: 0.88rem;
+      text-align: center;
     }
 
     .screen {
@@ -141,12 +160,29 @@
     }
 
     .hero-quote {
-      margin: 14px auto 24px;
+      margin: 14px auto 22px;
       max-width: 540px;
       font-size: 1.05rem;
       font-weight: 600;
       color: var(--gold);
       line-height: 1.85;
+    }
+
+    .stats-strip {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
     }
 
     .card {
@@ -173,9 +209,24 @@
       transition: 0.15s ease;
     }
 
+    .choice-card:last-child {
+      margin-bottom: 0;
+    }
+
     .choice-card:hover {
       border-color: var(--gold);
       background: var(--gold-soft);
+    }
+
+    .badge-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green);
+      margin-inline-start: 6px;
     }
 
     .page-head {
@@ -231,6 +282,7 @@
       padding: 14px 16px;
       margin: 10px 0 14px;
       line-height: 1.75;
+      font-weight: 500;
     }
 
     .option-card {
@@ -249,6 +301,14 @@
       margin-bottom: 10px;
       cursor: pointer;
       transition: 0.15s ease;
+    }
+
+    .option-card:hover:not(.locked) {
+      border-color: var(--gold);
+    }
+
+    .option-card.locked {
+      cursor: default;
     }
 
     .option-card.selected {
@@ -272,11 +332,22 @@
       border-radius: 50%;
       border: 2px solid var(--muted);
       flex-shrink: 0;
+      transition: 0.15s ease;
     }
 
     .option-card.selected .radio-dot {
       border-color: var(--gold);
       background: var(--gold);
+    }
+
+    .option-card.correct-opt .radio-dot {
+      border-color: var(--green);
+      background: var(--green);
+    }
+
+    .option-card.wrong-opt .radio-dot {
+      border-color: var(--red);
+      background: var(--red);
     }
 
     .primary-btn {
@@ -290,6 +361,12 @@
       font-size: 0.98rem;
       cursor: pointer;
       margin-top: 8px;
+      transition: opacity 0.15s ease;
+    }
+
+    .primary-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
     }
 
     .feedback {
@@ -384,6 +461,12 @@
       background: var(--gold-soft);
     }
 
+    .nav-action-btn.ready-next {
+      border-color: var(--green);
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
     .table-wrap { overflow-x: auto; }
 
     table {
@@ -397,6 +480,11 @@
       border-bottom: 1px solid var(--border);
       text-align: start;
       white-space: nowrap;
+    }
+
+    tr.highlight-row {
+      background: var(--gold-soft);
+      font-weight: 700;
     }
 
     .muted { color: var(--muted); font-size: 0.88rem; }
@@ -434,7 +522,9 @@
     </div>
   </header>
 
-  <!-- الصفحة 1: واجهة البداية بالشعار الدرعي والعدسة -->
+  <div id="toastBanner" class="toast-banner hidden"></div>
+
+  <!-- الصفحة 1: واجهة البداية -->
   <section id="page-home" class="screen">
     <div class="hero-center">
       <div class="logo-mark" aria-hidden="true">
@@ -448,6 +538,10 @@
       <h1 class="app-title"><span class="ltr">ShieldQuest</span></h1>
       <p class="muted" style="margin:4px 0 0;"><span class="ltr">Pi Safety Academy</span></p>
       <p class="hero-quote" id="heroTagline"></p>
+      <div class="stats-strip">
+        <span class="stat-pill"><span id="homePtsLabel"></span> <strong class="ltr" id="homePtsVal">0</strong></span>
+        <span class="stat-pill"><span id="homeStreakLabel"></span> <strong class="ltr" id="homeStreakVal">0</strong></span>
+      </div>
       <button type="button" class="primary-btn" id="startBtn" onclick="playTone('click'); goPage('menu')"></button>
     </div>
   </section>
@@ -470,7 +564,7 @@
 
       <button type="button" class="choice-card" onclick="playTone('click'); goPage('daily')">
         <div>
-          <strong id="menuDailyTitle"></strong>
+          <strong id="menuDailyTitle"></strong><span id="dailyDoneBadge" class="badge-tag hidden"></span>
           <div class="muted"><span class="ltr">Daily Shield Challenge</span></div>
         </div>
         <span id="menuArrow2">←</span>
@@ -493,7 +587,7 @@
     </div>
   </section>
 
-  <!-- الصفحة 3: محاكي القرار الذكي مع المؤشر الأخضر التصاعدي -->
+  <!-- الصفحة 3: محاكي القرار الذكي -->
   <section id="page-sim" class="screen hidden">
     <div class="progress-wrap">
       <div class="progress-meta">
@@ -526,14 +620,14 @@
         <span id="backArrowSim">→</span>
         <span id="backLabelSim"></span>
       </button>
-      <button type="button" class="nav-action-btn" onclick="playTone('click'); stepScenario()">
+      <button type="button" class="nav-action-btn" id="nextSimBtn" onclick="playTone('click'); stepScenario()">
         <span id="nextLabelSim"></span>
         <span id="nextArrowSim">←</span>
       </button>
     </div>
   </section>
 
-  <!-- الصفحة 4: التقييم بالنجوم + تقييم المستخدم بنسبة + رسالة الشكر والتوديع بالاسم -->
+  <!-- الصفحة 4: التقييم النهائي -->
   <section id="page-summary" class="screen hidden">
     <div class="page-head">
       <strong id="summaryTitle"></strong>
@@ -567,7 +661,7 @@
   <section id="page-daily" class="screen hidden">
     <div class="page-head">
       <strong id="dailyPageTitle"></strong>
-      <span class="muted"><span id="streakPrefix"></span> <strong class="ltr" id="streakVal">1</strong></span>
+      <span class="muted"><span id="streakPrefix"></span> <strong class="ltr" id="streakVal">0</strong></span>
     </div>
 
     <div class="card">
@@ -615,23 +709,27 @@
   </section>
 
   <script>
+    const STORAGE_KEY = "shieldquest_pi_v2";
+
     const I18N = {
       ar: {
         tagline: "درّب نفسك على اكتشاف الاحتيال وحماية حسابك ومحفظتك داخل مجتمع <span class=\"ltr\">Pi</span>.",
         startBtn: "ابدأ الآن",
         menuTitle: "اختر وجهتك",
-        guest: "زائر <span class=\"ltr\">PiNet</span>",
+        guest: "زائر PiNet",
         simTitle: "محاكي القرار الأمني الذكي",
         simDesc: "قرار واحد صحيح أمام خيارات مضللة في 6 مواقف واقعية",
         dailyTitle: "التحدي اليومي",
+        dailyDoneTag: "مكتمل اليوم",
         boardTitle: "لوحة الترتيب والشارات",
         progressLabel: "مؤشر التقدم في الأسئلة",
-        simPtsPrefix: "النقاط:",
+        simPtsPrefix: "إجمالي النقاط:",
         promptSingle: "اختر التصرف أو التفسير الصحيح الوحيد (خيار واحد فقط):",
         back: "راجع",
         next: "التالي",
         finish: "النتيجة",
         check: "تحقق",
+        checkedDone: "تم التحقق",
         confirm: "تأكيد التحدي",
         streakPrefix: "السلسلة:",
         ptsPrefix: "النقاط:",
@@ -642,29 +740,33 @@
         badTitle: "إجابة خاطئة — ولماذا؟ (0 نقطة)",
         rightReasonLabel: "الإجابة الصحيحة وسبب صحتها:",
         pickFirst: "اختر خياراً واحداً أولاً قبل التحقق.",
+        checkBeforeNext: "اضغط على «تحقق» أولاً لمعرفة النتيجة قبل الانتقال.",
         summaryTitle: "التقييم النهائي ورسالة الشكر",
         userRatePrompt: "ما تقييمك للتطبيق وكم تعطيه من نسبة مئوية؟",
         retryBtn: "إعادة التدريب",
         dailyWin: "أحسنت! إجابة صحيحة — اجتزت التحدي اليومي (+100 نقطة).",
-        dailyFail: "إجابة خاطئة — راجع سبب الخطأ والصواب بالأسفل.",
-        piNeedBrowser: "تعذّر إتمام تسجيل الدخول عبر Pi هنا؛ تأكد من فتح التطبيق داخل Pi Browser."
+        dailyFail: "إجابة خاطئة — راجع سبب الخطأ والصواب بالأسفل. يمكنك المحاولة غداً لتحدٍ جديد.",
+        dailyAlready: "لقد أتممت تحدي اليوم بالفعل! عد غداً لتحدٍ جديد.",
+        piNeedBrowser: "افتح التطبيق داخل Pi Browser لتسجيل الدخول بحساب Pi الرسمي."
       },
       en: {
         tagline: "Train yourself to spot scams and protect your account and wallet inside the <span class=\"ltr\">Pi</span> community.",
         startBtn: "Start Now",
         menuTitle: "Choose Your Path",
-        guest: "<span class=\"ltr\">PiNet</span> Guest",
+        guest: "PiNet Guest",
         simTitle: "Smart Security Decision Simulator",
         simDesc: "One right decision against realistic traps across 6 scenarios",
         dailyTitle: "Daily Challenge",
+        dailyDoneTag: "Done Today",
         boardTitle: "Leaderboard & Badges",
         progressLabel: "Question Progress Indicator",
-        simPtsPrefix: "Points:",
+        simPtsPrefix: "Total Points:",
         promptSingle: "Select the single correct decision or explanation (one option only):",
         back: "Back",
         next: "Next",
         finish: "Summary",
         check: "Check",
+        checkedDone: "Checked",
         confirm: "Submit Challenge",
         streakPrefix: "Streak:",
         ptsPrefix: "Points:",
@@ -675,12 +777,14 @@
         badTitle: "Wrong Answer — Why? (0 pts)",
         rightReasonLabel: "Correct option & why it is right:",
         pickFirst: "Select one option first before checking.",
+        checkBeforeNext: "Press 'Check' first to review your answer before moving on.",
         summaryTitle: "Final Rating & Thank You",
         userRatePrompt: "How do you rate the app and what percentage do you give it?",
         retryBtn: "Train Again",
         dailyWin: "Great job! Correct answer — daily challenge completed (+100 pts).",
-        dailyFail: "Wrong answer — check why below.",
-        piNeedBrowser: "Could not complete Pi login here; open the app inside Pi Browser."
+        dailyFail: "Wrong answer — check why below. Come back tomorrow for a new challenge.",
+        dailyAlready: "You already completed today's challenge! Come back tomorrow.",
+        piNeedBrowser: "Open this app inside Pi Browser to sign in with your official Pi account."
       }
     };
 
@@ -849,20 +953,145 @@
       }
     ];
 
+    const DAILY_POOL = [
+      {
+        text: {
+          ar: "تلقيت إشعاراً يفيد بفوزك بـ 500 Pi في سحب عشوائي، ويطلب دفع رسوم شحن قدرها 2 Pi إلى عنوان محفظة خارجي لاستلام الجائزة.",
+          en: "You received a notice claiming you won 500 Pi in a random draw, asking for a 2 Pi fee sent to an external wallet to claim it."
+        },
+        options: [
+          {
+            id: "d1",
+            label: { ar: "رفض الدفع وتجاهل الرسالة لأن الجوائز الحقيقية لا تطلب رسوماً مسبقة", en: "Refuse to pay and ignore it; legitimate rewards never require upfront fees" },
+            correct: true,
+            why: { ar: "لأن احتيال الرسوم المسبقة يعتمد على إغرائك بمبلغ كبير لسرقة مبلغ صغير منك.", en: "Because advance-fee scams bait you with a huge prize to steal a smaller transfer." }
+          },
+          {
+            id: "d2",
+            label: { ar: "تحويل 2 Pi لأن المبلغ بسيط مقارنة بالجائزة الكبيرة", en: "Transfer 2 Pi since it is tiny compared to the large prize" },
+            correct: false,
+            why: { ar: "لأن المحتال يستهدف آلاف الضحايا بمبالغ صغيرة ويختفي فور التحويل.", en: "Because scammers target thousands with small fees and vanish once paid." }
+          },
+          {
+            id: "d3",
+            label: { ar: "إرسال عنوان محفظتك وعبارة الاسترداد لإيداع الجائزة مباشرة", en: "Send your wallet address and passphrase for direct deposit" },
+            correct: false,
+            why: { ar: "لأن عبارة الاسترداد تمنح تحكماً كاملاً بالمحفظة ولا تُطلب لإيداع أي رصيد.", en: "Because a passphrase grants full wallet control and is never needed to receive funds." }
+          }
+        ]
+      },
+      {
+        text: {
+          ar: "شخص يعرض عليك في مجموعة تيليغرام شراء رصيدك من Pi بسعر أعلى من السوق، ويطلب منك تجربة تطبيق خارجي لإتمام التبادل.",
+          en: "Someone in a Telegram group offers to buy your Pi above market rate and asks you to install an external app to complete the trade."
+        },
+        options: [
+          {
+            id: "d1",
+            label: { ar: "تثبيت التطبيق الخارجي بسرعة للاستفادة من السعر المرتفع", en: "Install the external app quickly to get the higher rate" },
+            correct: false,
+            why: { ar: "لأن التطبيقات الخارجية غير المعتمدة قد تحتوي برمجيات تجسس تسرق بياناتك.", en: "Because unverified external apps can contain spyware that steals your credentials." }
+          },
+          {
+            id: "d2",
+            label: { ar: "الرفض التام والالتزام بالتطبيقات المعتمدة داخل منظومة Pi Browser", en: "Refuse completely and stick strictly to verified apps inside Pi Browser" },
+            correct: true,
+            why: { ar: "لأن العروض المغرية خارج المنظومة الرسمية هي أكثر مصائد سرقة الحسابات انتشاراً.", en: "Because tempting off-platform offers are the most common account-theft traps." }
+          },
+          {
+            id: "d3",
+            label: { ar: "مشاركة الشاشة معه عبر مكالمة فيديو ليتأكد من وجود الرصيد", en: "Share your screen on a video call so they can verify your balance" },
+            correct: false,
+            why: { ar: "لأن مشاركة الشاشة قد تكشف رموزاً حساسة أو إشعارات أمان خاصة بحسابك.", en: "Because screen sharing can expose sensitive codes or security notifications." }
+          }
+        ]
+      }
+    ];
+
     let lang = "ar";
+    let theme = "dark";
     let soundOn = true;
     let audioCtx = null;
+
+    // بيانات الجلسة والحفظ الدائم
     let simIdx = 0;
     let selectedOptionId = null;
     let checkedCurrent = false;
-    let completedSteps = new Set();
+    let simAnswers = {}; // { [stepIdx]: { chosenId, isRight } }
+    let currentShuffledOptions = [];
+
     let points = 0;
-    let correctAnswersCount = 0;
-    let answeredCount = 0;
+    let totalCorrectEver = 0;
+    let totalAnsweredEver = 0;
     let userRatingPct = null;
-    let streak = 1;
+    let streak = 0;
+    let lastDailyDate = "";
+    let dailySelectedId = null;
+    let dailyCheckedToday = false;
     let userName = "";
     let currentPage = "home";
+    let toastTimer = null;
+
+    function getTodayStr() {
+      return new Date().toISOString().slice(0, 10);
+    }
+
+    function getDailyItem() {
+      const dayNum = Math.floor(Date.now() / 86400000);
+      return DAILY_POOL[dayNum % DAILY_POOL.length];
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        if (data.lang) lang = data.lang;
+        if (data.theme) theme = data.theme;
+        if (typeof data.soundOn === "boolean") soundOn = data.soundOn;
+        if (typeof data.points === "number") points = data.points;
+        if (typeof data.totalCorrectEver === "number") totalCorrectEver = data.totalCorrectEver;
+        if (typeof data.totalAnsweredEver === "number") totalAnsweredEver = data.totalAnsweredEver;
+        if (typeof data.streak === "number") streak = data.streak;
+        if (data.lastDailyDate) lastDailyDate = data.lastDailyDate;
+        if (data.userRatingPct !== undefined) userRatingPct = data.userRatingPct;
+        if (data.userName) userName = data.userName;
+      } catch {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          lang,
+          theme,
+          soundOn,
+          points,
+          totalCorrectEver,
+          totalAnsweredEver,
+          streak,
+          lastDailyDate,
+          userRatingPct,
+          userName
+        }));
+      } catch {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toastBanner");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add("hidden"), 3600);
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
 
     function getAudioCtx() {
       if (!audioCtx) {
@@ -926,25 +1155,38 @@
     }
 
     function updateGreenProgressIndicator() {
-      const pct = Math.round((completedSteps.size / SCENARIOS.length) * 100);
+      const completedCount = Object.keys(simAnswers).length;
+      const pct = Math.round((completedCount / SCENARIOS.length) * 100);
       document.getElementById("progressPctText").textContent = `${pct}%`;
       document.getElementById("progressFillBar").style.width = `${pct}%`;
       document.getElementById("simPtsVal").textContent = points;
+      document.getElementById("homePtsVal").textContent = points;
+      document.getElementById("homeStreakVal").textContent = streak;
+      document.getElementById("ptsVal").textContent = points;
+    }
+
+    function syncVisualControls() {
+      document.getElementById("soundWave1").style.display = soundOn ? "" : "none";
+      document.getElementById("soundWave2").style.display = soundOn ? "" : "none";
+
+      const isLight = theme === "light";
+      document.body.classList.toggle("light-theme", isLight);
+      document.getElementById("themeIconSvg").innerHTML = isLight
+        ? '<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>'
+        : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
     }
 
     function toggleSound() {
       soundOn = !soundOn;
-      document.getElementById("soundWave1").style.display = soundOn ? "" : "none";
-      document.getElementById("soundWave2").style.display = soundOn ? "" : "none";
+      syncVisualControls();
+      saveState();
       if (soundOn) playTone("click");
     }
 
     function toggleTheme() {
-      document.body.classList.toggle("light-theme");
-      const isLight = document.body.classList.contains("light-theme");
-      document.getElementById("themeIconSvg").innerHTML = isLight
-        ? '<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>'
-        : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+      theme = theme === "dark" ? "light" : "dark";
+      syncVisualControls();
+      saveState();
       playTone("click");
     }
 
@@ -956,11 +1198,20 @@
 
       document.getElementById("heroTagline").innerHTML = t.tagline;
       document.getElementById("startBtn").textContent = t.startBtn;
+      document.getElementById("homePtsLabel").textContent = t.ptsPrefix;
+      document.getElementById("homeStreakLabel").textContent = t.streakPrefix;
+
       document.getElementById("menuTitle").textContent = t.menuTitle;
       document.getElementById("userTag").innerHTML = userName ? `<span class="ltr">${userName}</span>` : t.guest;
       document.getElementById("menuSimTitle").textContent = t.simTitle;
       document.getElementById("menuSimDesc").textContent = t.simDesc;
       document.getElementById("menuDailyTitle").textContent = t.dailyTitle;
+
+      const doneToday = lastDailyDate === getTodayStr();
+      const badge = document.getElementById("dailyDoneBadge");
+      badge.textContent = t.dailyDoneTag;
+      badge.classList.toggle("hidden", !doneToday);
+
       document.getElementById("menuBoardTitle").textContent = t.boardTitle;
       document.getElementById("progressLabel").textContent = t.progressLabel;
       document.getElementById("simPtsPrefix").textContent = t.simPtsPrefix;
@@ -984,7 +1235,7 @@
         document.getElementById(id).textContent = t.back;
       });
       document.getElementById("nextLabelSim").textContent = simIdx + 1 < SCENARIOS.length ? t.next : t.finish;
-      document.getElementById("simCheckBtn").textContent = t.check;
+      document.getElementById("simCheckBtn").textContent = checkedCurrent ? t.checkedDone : t.check;
       document.getElementById("dailyConfirmBtn").textContent = t.confirm;
       document.getElementById("dailyPageTitle").textContent = t.dailyTitle;
       document.getElementById("streakPrefix").textContent = t.streakPrefix;
@@ -1003,6 +1254,7 @@
 
     function toggleLang() {
       lang = lang === "ar" ? "en" : "ar";
+      saveState();
       applyTranslations();
       playTone("click");
     }
@@ -1017,33 +1269,56 @@
 
     function startSimulatorPage() {
       simIdx = 0;
+      simAnswers = {};
       selectedOptionId = null;
       checkedCurrent = false;
-      completedSteps = new Set();
-      points = 0;
-      correctAnswersCount = 0;
-      answeredCount = 0;
+      currentShuffledOptions = [];
       goPage("sim");
     }
 
     function renderSim() {
+      const t = I18N[lang];
       const item = SCENARIOS[simIdx];
-      selectedOptionId = null;
-      checkedCurrent = false;
+      const savedAnswer = simAnswers[simIdx];
+
+      if (!currentShuffledOptions[simIdx]) {
+        currentShuffledOptions[simIdx] = shuffleArray(item.options);
+      }
+      const opts = currentShuffledOptions[simIdx];
+
+      selectedOptionId = savedAnswer ? savedAnswer.chosenId : null;
+      checkedCurrent = Boolean(savedAnswer);
 
       document.getElementById("simStepLabel").textContent = `${simIdx + 1} / ${SCENARIOS.length}`;
       document.getElementById("simTypeTitle").textContent = item.type[lang];
       document.getElementById("simText").textContent = item.text[lang];
-      document.getElementById("simFb").classList.add("hidden");
-      document.getElementById("nextLabelSim").textContent = simIdx + 1 < SCENARIOS.length ? I18N[lang].next : I18N[lang].finish;
+      document.getElementById("nextLabelSim").textContent = simIdx + 1 < SCENARIOS.length ? t.next : t.finish;
 
+      const checkBtn = document.getElementById("simCheckBtn");
+      checkBtn.disabled = checkedCurrent;
+      checkBtn.textContent = checkedCurrent ? t.checkedDone : t.check;
+
+      const nextBtn = document.getElementById("nextSimBtn");
+      nextBtn.classList.toggle("ready-next", checkedCurrent);
+
+      const rightOpt = item.options.find(o => o.correct);
       const box = document.getElementById("simOptions");
       box.innerHTML = "";
-      item.options.forEach(opt => {
+
+      opts.forEach(opt => {
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "option-card";
         btn.dataset.id = opt.id;
+
+        if (checkedCurrent) {
+          btn.classList.add("locked");
+          if (opt.id === rightOpt.id) btn.classList.add("correct-opt");
+          else if (opt.id === selectedOptionId && !savedAnswer.isRight) btn.classList.add("wrong-opt");
+        } else if (opt.id === selectedOptionId) {
+          btn.classList.add("selected");
+        }
+
         btn.innerHTML = `<span class="radio-dot"></span><span>${opt.label[lang]}</span>`;
         btn.onclick = () => {
           if (checkedCurrent) return;
@@ -1055,11 +1330,27 @@
         };
         box.appendChild(btn);
       });
+
+      const fb = document.getElementById("simFb");
+      if (checkedCurrent) {
+        const chosenOpt = item.options.find(o => o.id === selectedOptionId);
+        const isRight = savedAnswer.isRight;
+        fb.classList.remove("hidden");
+        fb.innerHTML = `
+          <strong style="color:${isRight ? "var(--green)" : "var(--red)"};">${isRight ? t.okTitle : t.badTitle}</strong>
+          <p style="margin:8px 0 0;">${isRight ? rightOpt.why[lang] : chosenOpt.why[lang]}</p>
+          ${!isRight ? `<p style="margin:10px 0 0;color:var(--green);"><strong>${t.rightReasonLabel}</strong> ${rightOpt.label[lang]} — ${rightOpt.why[lang]}</p>` : ""}
+        `;
+      } else {
+        fb.classList.add("hidden");
+      }
     }
 
     function checkSim() {
+      if (checkedCurrent) return;
       const t = I18N[lang];
       const fb = document.getElementById("simFb");
+
       if (!selectedOptionId) {
         playTone("bad");
         fb.classList.remove("hidden");
@@ -1067,36 +1358,24 @@
         return;
       }
 
-      checkedCurrent = true;
       const item = SCENARIOS[simIdx];
       const chosenOpt = item.options.find(o => o.id === selectedOptionId);
-      const rightOpt = item.options.find(o => o.correct);
       const isRight = Boolean(chosenOpt && chosenOpt.correct);
 
-      document.querySelectorAll("#simOptions .option-card").forEach(el => {
-        el.classList.remove("selected");
-        if (el.dataset.id === rightOpt.id) el.classList.add("correct-opt");
-        else if (el.dataset.id === selectedOptionId && !isRight) el.classList.add("wrong-opt");
-      });
+      simAnswers[simIdx] = { chosenId: selectedOptionId, isRight };
+      totalAnsweredEver += 1;
 
-      completedSteps.add(simIdx);
-      answeredCount += 1;
       if (isRight) {
-        correctAnswersCount += 1;
+        totalCorrectEver += 1;
         points += 50;
         playTone("ok");
       } else {
         playTone("bad");
       }
 
+      saveState();
       updateGreenProgressIndicator();
-
-      fb.classList.remove("hidden");
-      fb.innerHTML = `
-        <strong style="color:${isRight ? "var(--green)" : "var(--red)"};">${isRight ? t.okTitle : t.badTitle}</strong>
-        <p style="margin:8px 0 0;">${isRight ? rightOpt.why[lang] : chosenOpt.why[lang]}</p>
-        ${!isRight ? `<p style="margin:10px 0 0;color:var(--green);"><strong>${t.rightReasonLabel}</strong> ${rightOpt.label[lang]} — ${rightOpt.why[lang]}</p>` : ""}
-      `;
+      renderSim();
     }
 
     function goBackSim() {
@@ -1109,6 +1388,14 @@
     }
 
     function stepScenario() {
+      if (!checkedCurrent) {
+        playTone("bad");
+        const fb = document.getElementById("simFb");
+        fb.classList.remove("hidden");
+        fb.innerHTML = `<strong style="color:var(--gold);">${I18N[lang].checkBeforeNext}</strong>`;
+        return;
+      }
+
       if (simIdx + 1 < SCENARIOS.length) {
         simIdx += 1;
         renderSim();
@@ -1139,20 +1426,22 @@
     function selectUserRating(pct) {
       playTone("ok");
       userRatingPct = pct;
+      saveState();
       renderRateButtons();
     }
 
     function renderSummary() {
       const totalItems = SCENARIOS.length;
-      const acc = Math.round((correctAnswersCount / totalItems) * 100);
+      const sessionCorrect = Object.values(simAnswers).filter(a => a.isRight).length;
+      const acc = Math.round((sessionCorrect / totalItems) * 100);
       const starsCount = Math.max(1, Math.min(5, Math.round((acc / 100) * 5)));
       const starsStr = "★".repeat(starsCount) + "☆".repeat(5 - starsCount);
 
       document.getElementById("summaryStars").textContent = starsStr;
-      document.getElementById("summaryScoreBadge").innerHTML = `<span class="ltr">${correctAnswersCount}/${totalItems} (${acc}%) • ${starsCount}/5 ★</span>`;
+      document.getElementById("summaryScoreBadge").innerHTML = `<span class="ltr">${sessionCorrect}/${totalItems} (${acc}%) • ${starsCount}/5 ★</span>`;
 
       const memberName = userName || (lang === "ar" ? "مشتركنا العزيز" : "Valued Participant");
-      const memberHtml = `<span class="ltr">${memberName}</span>`;
+      const memberHtml = userName ? `<span class="ltr">${memberName}</span>` : memberName;
 
       if (lang === "ar") {
         document.getElementById("summaryVerdict").textContent =
@@ -1174,39 +1463,82 @@
     }
 
     function renderDaily() {
-      const d = SCENARIOS[0];
+      const t = I18N[lang];
+      const d = getDailyItem();
+      const doneToday = lastDailyDate === getTodayStr();
+      dailySelectedId = null;
+
       document.getElementById("streakVal").textContent = streak;
       document.getElementById("dailyText").textContent = d.text[lang];
-      document.getElementById("dailyFb").classList.add("hidden");
+
+      const confirmBtn = document.getElementById("dailyConfirmBtn");
+      confirmBtn.disabled = doneToday || dailyCheckedToday;
+
+      const fb = document.getElementById("dailyFb");
+      if (doneToday && !dailyCheckedToday) {
+        fb.classList.remove("hidden");
+        fb.innerHTML = `<strong style="color:var(--green);">${t.dailyAlready}</strong>`;
+      } else if (!dailyCheckedToday) {
+        fb.classList.add("hidden");
+      }
+
       const box = document.getElementById("dailyOptions");
       box.innerHTML = "";
       d.options.forEach(opt => {
-        const lbl = document.createElement("label");
-        lbl.className = "option-card";
-        lbl.innerHTML = `<input type="radio" name="dailyChoice" value="${opt.id}" /> <span>${opt.label[lang]}</span>`;
-        lbl.onclick = () => playTone("click");
-        box.appendChild(lbl);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-card";
+        if (doneToday || dailyCheckedToday) btn.classList.add("locked");
+        btn.dataset.id = opt.id;
+        btn.innerHTML = `<span class="radio-dot"></span><span>${opt.label[lang]}</span>`;
+        btn.onclick = () => {
+          if (doneToday || dailyCheckedToday) return;
+          playTone("click");
+          dailySelectedId = opt.id;
+          box.querySelectorAll(".option-card").forEach(el => {
+            el.classList.toggle("selected", el.dataset.id === opt.id);
+          });
+        };
+        box.appendChild(btn);
       });
     }
 
     function submitDaily() {
       const t = I18N[lang];
-      const d = SCENARIOS[0];
+      const doneToday = lastDailyDate === getTodayStr();
+      if (doneToday || dailyCheckedToday) return;
+
+      const d = getDailyItem();
       const rightOpt = d.options.find(o => o.correct);
-      const pickedRadio = document.querySelector('input[name="dailyChoice"]:checked');
       const fb = document.getElementById("dailyFb");
       fb.classList.remove("hidden");
 
-      if (!pickedRadio) {
+      if (!dailySelectedId) {
         playTone("bad");
         fb.innerHTML = `<strong style="color:var(--gold);">${t.pickFirst}</strong>`;
         return;
       }
 
-      const opt = d.options.find(o => o.id === pickedRadio.value);
-      if (opt && opt.correct) {
+      dailyCheckedToday = true;
+      lastDailyDate = getTodayStr();
+      totalAnsweredEver += 1;
+
+      const opt = d.options.find(o => o.id === dailySelectedId);
+      const isRight = Boolean(opt && opt.correct);
+
+      document.querySelectorAll("#dailyOptions .option-card").forEach(el => {
+        el.classList.remove("selected");
+        el.classList.add("locked");
+        if (el.dataset.id === rightOpt.id) el.classList.add("correct-opt");
+        else if (el.dataset.id === dailySelectedId && !isRight) el.classList.add("wrong-opt");
+      });
+
+      document.getElementById("dailyConfirmBtn").disabled = true;
+
+      if (isRight) {
         playTone("ok");
         points += 100;
+        totalCorrectEver += 1;
         streak += 1;
         document.getElementById("streakVal").textContent = streak;
         fb.innerHTML = `<strong style="color:var(--green);">${t.dailyWin}</strong><p style="margin:6px 0 0;">${opt.why[lang]}</p>`;
@@ -1218,21 +1550,24 @@
           <p style="margin:8px 0 0;color:var(--green);"><strong>${t.rightReasonLabel}</strong> ${rightOpt.label[lang]} — ${rightOpt.why[lang]}</p>
         `;
       }
+
+      saveState();
+      updateGreenProgressIndicator();
     }
 
     function renderBoard() {
       const activeUser = userName || (lang === "ar" ? "زائر PiNet" : "PiNet Guest");
-      const acc = answeredCount > 0 ? Math.round((correctAnswersCount / answeredCount) * 100) + "%" : "0%";
+      const acc = totalAnsweredEver > 0 ? Math.round((totalCorrectEver / totalAnsweredEver) * 100) + "%" : "0%";
       const rows = [
-        { name: "Pioneer_Amina", pts: 1420, acc: "92%" },
-        { name: "Tariq_Guard", pts: 1180, acc: "86%" },
-        { name: activeUser, pts: points, acc }
+        { name: "Pioneer_Amina", pts: 1420, acc: "92%", isSelf: false },
+        { name: "Tariq_Guard", pts: 1180, acc: "86%", isSelf: false },
+        { name: activeUser, pts: points, acc, isSelf: true }
       ].sort((a, b) => b.pts - a.pts);
 
       document.getElementById("boardBody").innerHTML = rows.map((r, i) => `
-        <tr>
+        <tr class="${r.isSelf ? "highlight-row" : ""}">
           <td><span class="ltr">${i + 1}</span></td>
-          <td><span class="ltr">${r.name}</span></td>
+          <td>${r.isSelf && !userName ? r.name : `<span class="ltr">${r.name}</span>`}</td>
           <td><span class="ltr">${r.pts}</span></td>
           <td><span class="ltr">${r.acc}</span></td>
         </tr>
@@ -1249,18 +1584,21 @@
           const auth = await window.Pi.authenticate(["username"], () => {});
           if (auth && auth.user && auth.user.username) {
             userName = auth.user.username;
+            saveState();
             applyTranslations();
             return;
           }
         } catch {}
       }
-      alert(I18N[lang].piNeedBrowser);
+      showToast(I18N[lang].piNeedBrowser);
     }
 
     if (window.Pi && typeof window.Pi.init === "function") {
       try { window.Pi.init({ version: "2.0" }); } catch {}
     }
 
+    loadState();
+    syncVisualControls();
     applyTranslations();
   </script>
 </body>
