@@ -835,7 +835,7 @@
   </section>
 
   <script>
-    const STORAGE_KEY = "shieldquest_pi_v7";
+    const STORAGE_KEY = "shieldquest_pi_v8";
 
     const I18N = {
       ar: {
@@ -845,6 +845,8 @@
         supporterActiveBtn: "شارة حارس Pi الداعم مفعّلة ✓",
         supporterBadgeText: "حارس Pi داعم",
         supporterUnlockedMsg: "تم فتح شارة حارس Pi الداعم وإضافة +150 نقطة (يتطلب تأكيد خادم للإنتاج).",
+        paymentErrorMsg: "تعذّر إتمام الدفع حالياً — تحقق من إعدادات التطبيق في Pi Developer Portal أو مسار الخادم.",
+        paymentCancelledMsg: "تم إلغاء عملية الدفع.",
         menuTitle: "اختر وجهتك",
         guest: "زائر PiNet",
         simTitle: "محاكي القرار الأمني الذكي",
@@ -891,6 +893,8 @@
         supporterActiveBtn: "Pi Supporter Badge Active ✓",
         supporterBadgeText: "Pi Supporter",
         supporterUnlockedMsg: "Pi Supporter Badge unlocked (+150 pts; backend approval/completion required in production).",
+        paymentErrorMsg: "Could not complete the payment right now — check Pi Developer Portal app settings or backend flow.",
+        paymentCancelledMsg: "Payment was cancelled.",
         menuTitle: "Choose Your Path",
         guest: "PiNet Guest",
         simTitle: "Smart Security Decision Simulator",
@@ -1396,7 +1400,7 @@
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("shieldquest_pi_v6");
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("shieldquest_pi_v7");
         if (!raw) return;
         const data = JSON.parse(raw);
         if (data.lang) lang = data.lang;
@@ -2003,56 +2007,64 @@
 
     async function unlockSupporterBadge() {
       if (supporterBadge) return;
-      if (window.Pi && typeof window.Pi.createPayment === "function") {
-        try {
-          if (typeof window.Pi.init === "function") {
-            window.Pi.init({ version: "2.0" });
-          }
-          await window.Pi.createPayment(
-            {
-              amount: 1,
-              memo: "ShieldQuest Supporter Badge",
-              metadata: { badge: "supporter" }
-            },
-            {
-              onReadyForServerApproval: function () {},
-              onReadyForServerCompletion: function () {
-                supporterBadge = true;
-                points += 150;
-                playTone("ok");
-                saveState();
-                applyTranslations();
-                showToast(I18N[lang].supporterUnlockedMsg);
-              },
-              onCancel: function () {},
-              onError: function () {
-                showToast(I18N[lang].piNeedBrowser);
-              }
-            }
-          );
-          return;
-        } catch {}
+      if (!window.Pi || typeof window.Pi.createPayment !== "function") {
+        showToast(I18N[lang].piNeedBrowser);
+        return;
       }
-      showToast(I18N[lang].piNeedBrowser);
+
+      try {
+        if (typeof window.Pi.init === "function") {
+          window.Pi.init({ version: "2.0" });
+        }
+        await window.Pi.createPayment(
+          {
+            amount: 1,
+            memo: "ShieldQuest Supporter Badge",
+            metadata: { badge: "supporter" }
+          },
+          {
+            onReadyForServerApproval: function () {},
+            onReadyForServerCompletion: function () {
+              supporterBadge = true;
+              points += 150;
+              playTone("ok");
+              saveState();
+              applyTranslations();
+              showToast(I18N[lang].supporterUnlockedMsg);
+            },
+            onCancel: function () {
+              showToast(I18N[lang].paymentCancelledMsg);
+            },
+            onError: function () {
+              showToast(I18N[lang].paymentErrorMsg);
+            }
+          }
+        );
+      } catch {
+        showToast(I18N[lang].paymentErrorMsg);
+      }
     }
 
     async function signInWithPi() {
       playTone("click");
-      if (window.Pi && typeof window.Pi.authenticate === "function") {
-        try {
-          if (typeof window.Pi.init === "function") {
-            window.Pi.init({ version: "2.0" });
-          }
-          const auth = await window.Pi.authenticate(["username"], onIncompletePaymentFound);
-          if (auth && auth.user && auth.user.username) {
-            userName = auth.user.username;
-            saveState();
-            applyTranslations();
-            return;
-          }
-        } catch {}
+      if (!window.Pi || typeof window.Pi.authenticate !== "function") {
+        showToast(I18N[lang].piNeedBrowser);
+        return;
       }
-      showToast(I18N[lang].piNeedBrowser);
+
+      try {
+        if (typeof window.Pi.init === "function") {
+          window.Pi.init({ version: "2.0" });
+        }
+        const auth = await window.Pi.authenticate(["username"], onIncompletePaymentFound);
+        if (auth && auth.user && auth.user.username) {
+          userName = auth.user.username;
+          saveState();
+          applyTranslations();
+        }
+      } catch {
+        showToast(I18N[lang].paymentErrorMsg);
+      }
     }
 
     if (window.Pi && typeof window.Pi.init === "function") {
