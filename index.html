@@ -1,2345 +1,764 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ShieldQuest</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <title>ShieldQuest: Pi Safety Academy</title>
   <script src="https://sdk.minepi.com/pi-sdk.js"></script>
   <style>
     :root {
-      --bg-main: #050d1d;
-      --bg-card: #0b1933;
-      --bg-surface: #122447;
-      --text-main: #f8fafc;
-      --text-muted: #a6b7d4;
-      --gold-start: #ffd966;
-      --gold-end: #c89123;
-      --accent-blue: #38bdf8;
-      --accent-green: #10b981;
-      --danger: #ef4444;
-      --border: rgba(255, 255, 255, 0.14);
-      --star-active: #fbbf24;
-      --star-inactive: rgba(255, 255, 255, 0.18);
+      --bg: #0d1117;
+      --surface: #161b22;
+      --surface-2: #1f2630;
+      --text: #f0f6fc;
+      --muted: #9aa5b1;
+      --gold: #f5b942;
+      --gold-soft: rgba(245, 185, 66, 0.14);
+      --green: #2ea043;
+      --green-soft: rgba(46, 160, 67, 0.16);
+      --red: #f85149;
+      --red-soft: rgba(248, 81, 73, 0.16);
+      --border: #30363d;
     }
 
     body.light-theme {
-      --bg-main: #eef3fb;
-      --bg-card: #ffffff;
-      --bg-surface: #f4f7fc;
-      --text-main: #0f172a;
-      --text-muted: #475569;
-      --border: rgba(15, 23, 42, 0.14);
-      --star-inactive: rgba(15, 23, 42, 0.16);
+      --bg: #f6f8fa;
+      --surface: #ffffff;
+      --surface-2: #eef2f6;
+      --text: #111827;
+      --muted: #4b5563;
+      --gold: #b45309;
+      --gold-soft: rgba(180, 83, 9, 0.1);
+      --green: #15803d;
+      --green-soft: rgba(21, 128, 61, 0.12);
+      --red: #b91c1c;
+      --red-soft: rgba(185, 28, 28, 0.12);
+      --border: #d0d7de;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; }
 
     body {
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background:
-        radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.22), transparent 48%),
-        radial-gradient(circle at 82% 16%, rgba(255, 217, 102, 0.14), transparent 42%),
-        var(--bg-main);
-      color: var(--text-main);
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      padding: 18px 14px 36px;
-      transition: background-color 0.25s ease, color 0.25s ease;
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
     }
 
-    html[lang="ar"] body,
-    html[lang="ar"] button,
-    html[lang="ar"] select,
-    html[lang="ar"] input {
-      font-family: "Cairo", system-ui, -apple-system, sans-serif;
-    }
-
-    body.light-theme {
-      background: var(--bg-main);
-    }
-
-    .app-shell {
-      position: relative;
-      width: 100%;
-      max-width: 440px;
-      background: linear-gradient(180deg, rgba(56, 189, 248, 0.05), transparent 24%), var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 26px;
-      padding: 20px 18px 22px;
-      box-shadow:
-        0 24px 55px rgba(0, 0, 0, 0.45),
-        0 0 34px rgba(56, 189, 248, 0.12);
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      overflow: hidden;
-    }
-
-    .ltr-inline {
+    .ltr-num {
       direction: ltr;
       unicode-bidi: isolate;
       display: inline-block;
     }
 
-    .top-bar {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
+    header.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
-      padding: 2px 4px;
+      justify-content: space-between;
+      gap: 10px;
     }
 
-    .top-left-controls {
+    .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
-      justify-self: start;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.05rem;
     }
 
-    .top-right-controls {
-      display: flex;
-      align-items: center;
-      justify-self: end;
-    }
-
-    .sleek-icon-btn {
-      background: transparent;
-      border: none;
-      color: var(--text-main);
-      width: 28px;
-      height: 28px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.16s ease, color 0.16s ease, filter 0.16s ease;
-    }
-
-    .sleek-icon-btn:hover {
-      transform: scale(1.12);
-      color: var(--gold-start);
-      filter: drop-shadow(0 0 10px rgba(255, 217, 102, 0.5));
-    }
-
-    .top-brand-title {
-      justify-self: center;
-      text-align: center;
-      font-size: 18px;
-      font-weight: 800;
-      color: var(--gold-start);
-      letter-spacing: -0.2px;
-      text-shadow: 0 0 16px rgba(255, 217, 102, 0.3);
-    }
-
-    .hero-badge-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 12px;
-      margin-top: 4px;
-    }
-
-    .shield-ring {
-      position: relative;
-      width: 132px;
-      height: 132px;
-      border-radius: 50%;
-      background: conic-gradient(
-        var(--gold-start) 0deg 130deg,
-        rgba(255, 255, 255, 0.08) 130deg 220deg,
-        var(--accent-blue) 220deg 320deg,
-        rgba(255, 255, 255, 0.08) 320deg 360deg
-      );
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 6px;
-      box-shadow:
-        0 0 30px rgba(56, 189, 248, 0.26),
-        0 0 20px rgba(255, 217, 102, 0.2);
-    }
-
-    .shield-inner {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 25%, #1d3663, #071124);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border: 1px solid rgba(255, 217, 102, 0.38);
-      overflow: hidden;
-    }
-
-    .brand-logo-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 50%;
-      display: block;
-    }
-
-    .app-title {
-      width: 100%;
-      text-align: center;
-      font-size: 30px;
-      font-weight: 800;
-      letter-spacing: -0.3px;
-    }
-
-    .app-subtitle {
-      width: 100%;
-      text-align: center;
-      font-size: 14px;
-      line-height: 1.65;
-      color: var(--text-muted);
-      max-width: 350px;
-    }
-
-    .pi-status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 12px;
+    .brand-badge {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 2px 8px;
       border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      color: var(--text-main);
+      font-size: 0.78rem;
     }
 
-    .pi-status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--gold-start);
-    }
-
-    .pi-status-dot.connected {
-      background: var(--accent-green);
-      box-shadow: 0 0 8px rgba(16, 185, 129, 0.7);
-    }
-
-    .card-box {
-      position: relative;
-      background: linear-gradient(165deg, rgba(56, 189, 248, 0.05), transparent 40%), var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 16px;
+    .top-actions {
       display: flex;
-      flex-direction: column;
-      gap: 12px;
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.08),
-        0 10px 26px rgba(0, 0, 0, 0.22);
-      transition: box-shadow 0.25s ease, border-color 0.25s ease;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
     }
 
-    .correct-lights-glow {
-      animation: correctLightsAnim 0.95s ease;
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: 0.15s ease;
     }
 
-    @keyframes correctLightsAnim {
-      0% {
-        box-shadow: 0 0 0 rgba(255, 217, 102, 0);
-      }
-      38% {
-        box-shadow:
-          0 0 34px rgba(255, 217, 102, 0.62),
-          0 0 52px rgba(16, 185, 129, 0.38),
-          inset 0 0 18px rgba(255, 217, 102, 0.18);
-        border-color: var(--gold-start);
-      }
-      100% {
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 10px 26px rgba(0, 0, 0, 0.22);
-      }
+    button:hover { border-color: var(--gold); }
+
+    button.primary {
+      background: var(--gold);
+      color: #111827;
+      border-color: var(--gold);
     }
 
-    .wrong-red-glow {
-      animation: wrongRedAnim 0.8s ease;
+    button.secondary {
+      background: transparent;
     }
 
-    @keyframes wrongRedAnim {
-      0% {
-        box-shadow: 0 0 0 rgba(239, 68, 68, 0);
-      }
-      38% {
-        box-shadow:
-          0 0 36px rgba(239, 68, 68, 0.68),
-          inset 0 0 22px rgba(239, 68, 68, 0.22);
-        border-color: var(--danger);
-      }
-      100% {
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 10px 26px rgba(0, 0, 0, 0.22);
-      }
+    .container {
+      max-width: 920px;
+      margin: 20px auto;
+      padding: 0 16px 48px;
     }
 
-    .section-heading {
-      text-align: center;
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--gold-start);
-    }
-
-    .section-sub {
-      text-align: center;
-      font-size: 13px;
-      color: var(--text-muted);
-    }
-
-    .mode-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-top: 4px;
-    }
-
-    .mode-btn {
-      border: none;
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 15px 12px;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 5px;
-      text-align: center;
-      transition: transform 0.15s ease, filter 0.15s ease;
+      padding: 20px;
+      margin-bottom: 16px;
     }
 
-    .mode-btn:hover {
-      transform: translateY(-2px);
-      filter: brightness(1.05);
-    }
-
-    .mode-quick {
-      background: linear-gradient(135deg, #2dd4bf, #059669);
-      color: #041b15;
-    }
-
-    .mode-full {
-      background: linear-gradient(135deg, var(--gold-start), var(--gold-end));
-      color: #1f1603;
-    }
-
-    .mode-title {
-      font-size: 15.5px;
-      font-weight: 800;
-    }
-
-    .mode-meta {
-      font-size: 12px;
-      font-weight: 600;
-      opacity: 0.92;
-    }
-
-    .btn-primary-gold {
-      width: 100%;
-      border: none;
-      border-radius: 14px;
-      padding: 13px 16px;
-      background: linear-gradient(135deg, var(--gold-start), var(--gold-end));
-      color: #1d1402;
-      font-size: 15px;
-      font-weight: 800;
-      cursor: pointer;
-      transition: transform 0.15s ease, opacity 0.15s ease;
-    }
-
-    .btn-primary-gold:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    .btn-secondary {
-      width: 100%;
-      border-radius: 14px;
-      padding: 12px 14px;
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--text-main);
-      font-size: 13px;
+    .hero-tagline {
+      font-size: 1.15rem;
       font-weight: 700;
-      cursor: pointer;
+      color: var(--gold);
+      margin: 8px 0 14px;
     }
 
-    .nav-pair-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-top: 4px;
-    }
+    .muted { color: var(--muted); font-size: 0.92rem; }
 
-    .nav-action-btn {
-      flex: 1;
-      height: 40px;
-      border-radius: 11px;
-      font-size: 14px;
-      font-weight: 800;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: transform 0.14s ease, opacity 0.14s ease;
-    }
-
-    .nav-action-btn:hover:not(:disabled) {
-      transform: translateY(-1px);
-    }
-
-    .nav-action-btn:disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
-    }
-
-    .nav-back-btn {
-      background: var(--bg-card);
-      color: var(--text-main);
-      border: 1px solid var(--border);
-    }
-
-    .nav-next-btn {
-      background: linear-gradient(135deg, var(--gold-start), var(--gold-end));
-      color: #1d1402;
-      border: none;
-    }
-
-    .progress-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .progress-track {
-      flex: 1;
-      height: 8px;
-      border-radius: 999px;
-      background: rgba(148, 163, 184, 0.2);
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--accent-green), var(--accent-blue));
-      transition: width 0.25s ease;
-    }
-
-    .points-badge {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--accent-green);
-      min-width: 28px;
-      text-align: end;
-    }
-
-    .quiz-meta-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    .stage-label {
-      color: var(--gold-start);
-    }
-
-    .timer-label {
-      color: var(--text-muted);
-    }
-
-    .question-text {
-      font-size: 17px;
-      font-weight: 700;
-      line-height: 1.55;
-    }
-
-    html[lang="ar"] .question-text {
-      font-size: 17px;
-      line-height: 1.62;
-    }
-
-    .options-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .option-btn {
-      width: 100%;
-      text-align: start;
-      padding: 13px 14px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background: var(--bg-card);
-      color: var(--text-main);
-      font-size: 14.5px;
-      font-weight: 600;
-      line-height: 1.5;
-      cursor: pointer;
-      transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    html[lang="ar"] .option-btn {
-      font-size: 14.5px;
-      line-height: 1.56;
-    }
-
-    .option-btn:hover:not(:disabled) {
-      border-color: var(--gold-start);
-    }
-
-    .option-btn.correct {
-      border-color: var(--accent-green);
-      background: rgba(16, 185, 129, 0.2);
-      box-shadow: 0 0 18px rgba(16, 185, 129, 0.32);
-    }
-
-    .option-btn.wrong {
-      border-color: var(--danger);
-      background: rgba(239, 68, 68, 0.22);
-      box-shadow: 0 0 20px rgba(239, 68, 68, 0.4);
-    }
-
-    .feedback-box {
-      border-radius: 14px;
-      padding: 12px 14px;
-      font-size: 13.5px;
-      line-height: 1.55;
-      background: rgba(56, 189, 248, 0.1);
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      color: var(--text-main);
-    }
-
-    .step-tag {
-      text-align: center;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--gold-start);
-    }
-
-    .big-percent {
-      text-align: center;
-      font-size: 44px;
-      font-weight: 900;
-      color: var(--gold-start);
-      line-height: 1.1;
-    }
-
-    .grade-label {
-      text-align: center;
-      font-size: 17px;
-      font-weight: 800;
-      color: #f59e0b;
-    }
-
-    .stars-row {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      font-size: 28px;
-      user-select: none;
-    }
-
-    .star-item {
-      color: var(--star-inactive);
-      cursor: pointer;
-      transition: transform 0.12s ease, color 0.12s ease;
-    }
-
-    .star-item.active {
-      color: var(--star-active);
-    }
-
-    .star-item.interactive:hover {
-      transform: scale(1.12);
-    }
-
-    .rating-choice-status {
-      text-align: center;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text-muted);
-    }
-
-    .rating-select {
-      width: 100%;
-      max-width: 100%;
-      box-sizing: border-box;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--bg-card);
-      color: var(--text-main);
-      padding: 12px 14px;
-      font-size: 14px;
-      font-weight: 600;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .stats-grid {
+    .grid-2 {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
     }
 
-    .stat-tile {
-      background: var(--bg-card);
+    .stat-box {
+      background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 10px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
+      border-radius: 12px;
+      padding: 12px;
     }
 
     .stat-value {
-      font-size: 22px;
+      font-size: 1.25rem;
       font-weight: 800;
-      color: var(--gold-start);
+      color: var(--gold);
     }
 
-    .stat-title {
-      font-size: 12px;
-      color: var(--text-muted);
+    .scenario-box {
+      background: var(--surface-2);
+      border-right: 4px solid var(--gold);
+      padding: 14px 16px;
+      border-radius: 10px;
+      margin: 14px 0;
+      white-space: pre-line;
     }
 
-    .reason-pill {
-      background: var(--bg-card);
+    .clue-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px;
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 10px 12px;
-      text-align: center;
-      font-size: 13px;
-      color: var(--text-muted);
+      margin-bottom: 10px;
+      background: var(--surface);
+      cursor: pointer;
     }
 
-    .reason-pill strong {
-      color: var(--text-main);
+    .clue-item.selected {
+      border-color: var(--gold);
+      background: var(--gold-soft);
     }
 
-    .completion-banner {
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.3);
-      border-radius: 16px;
+    .clue-item.correct-flag {
+      border-color: var(--green);
+      background: var(--green-soft);
+    }
+
+    .clue-item.wrong-flag {
+      border-color: var(--red);
+      background: var(--red-soft);
+    }
+
+    .feedback-box {
+      margin-top: 16px;
       padding: 16px;
-      text-align: center;
-      font-size: 14px;
-      line-height: 1.6;
-    }
-
-    .legal-modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 6, 17, 0.72);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 50;
-    }
-
-    .legal-modal-card {
-      width: 100%;
-      max-width: 400px;
-      background: var(--bg-card);
+      border-radius: 12px;
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      background: var(--surface-2);
     }
 
-    .legal-modal-title {
-      font-size: 17px;
-      font-weight: 800;
-      color: var(--gold-start);
-      text-align: center;
-    }
-
-    .legal-modal-body {
-      font-size: 13.5px;
-      line-height: 1.65;
-      color: var(--text-muted);
-      text-align: start;
-    }
-
-    .footer-meta {
-      border-top: 1px solid var(--border);
-      padding-top: 14px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      font-size: 13px;
-    }
-
-    .pi-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-
-    .link-action {
-      color: var(--accent-green);
+    .badge-chip {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
       font-weight: 700;
-      background: none;
-      border: none;
-      cursor: pointer;
-      text-decoration: underline;
-      font-size: 13px;
+      margin: 4px;
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid var(--gold);
     }
 
-    .legal-links {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      color: var(--text-muted);
-      font-size: 12px;
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.92rem;
     }
 
-    .legal-links button {
-      background: none;
-      border: none;
-      color: var(--gold-start);
-      cursor: pointer;
-      font-size: 12px;
+    th, td {
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
     }
 
-    .hidden {
-      display: none !important;
-    }
+    .hidden { display: none; }
   </style>
 </head>
 <body>
-  <main class="app-shell" id="appRoot">
-    <!-- Top Header -->
-    <header class="top-bar">
-      <div class="top-left-controls">
-        <button type="button" class="sleek-icon-btn" id="soundToggleBtn" aria-label="Sound"></button>
-        <button type="button" class="sleek-icon-btn" id="langToggleBtn" aria-label="Language">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10"></circle>
-            <line x1="2" y1="12" x2="22" y2="12"></line>
-            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-          </svg>
-        </button>
-      </div>
+  <header class="topbar">
+    <div class="brand">
+      <span>ShieldQuest: Pi Safety Academy</span>
+      <span id="modeBadge" class="brand-badge">PiNet Preview</span>
+    </div>
+    <div class="top-actions">
+      <button type="button" onclick="navigate('home')">الرئيسية</button>
+      <button type="button" onclick="navigate('simulator')">محاكي الاحتيال</button>
+      <button type="button" onclick="navigate('daily')">التحدي اليومي</button>
+      <button type="button" onclick="navigate('leaderboard')">لوحة الترتيب</button>
+      <button type="button" class="primary" id="piLoginBtn" onclick="signInWithPi()">Sign in with Pi</button>
+      <button type="button" class="secondary" onclick="toggleLang()">EN / AR</button>
+      <button type="button" class="secondary" onclick="toggleTheme()">السمة</button>
+    </div>
+  </header>
 
-      <div class="top-brand-title">ShieldQuest</div>
+  <main class="container">
+    <!-- الشاشة الرئيسية -->
+    <section id="view-home" class="card">
+      <h1 style="margin:0;">ShieldQuest: Pi Safety Academy</h1>
+      <p class="hero-tagline">درّب نفسك على اكتشاف الاحتيال وحماية حسابك ومحفظتك داخل مجتمع Pi.</p>
+      <p class="muted">
+        منصة تدريب تفاعلية عبر سيناريوهات واقعية لمجتمع Pi. يمكنك تجربة السيناريوهات والاطلاع على الأمثلة عبر PiNet، وتسجيل الدخول بحساب Pi لحفظ تقدمك، شاراتك، وترتيبك في Pi Safety Guardians.
+      </p>
 
-      <div class="top-right-controls">
-        <button type="button" class="sleek-icon-btn" id="themeToggleBtn" aria-label="Theme"></button>
-      </div>
-    </header>
-
-    <!-- Screen 1: Home / Mode Selection -->
-    <section id="homeScreen" class="hero-badge-wrap">
-      <div class="shield-ring">
-        <div class="shield-inner">
-          <img
-            src="./logo.png"
-            alt="ShieldQuest Emblem"
-            class="brand-logo-img"
-            onerror="this.style.display='none'; document.getElementById('logoFallbackSvg').style.display='block';"
-          />
-          <svg id="logoFallbackSvg" style="display:none;" width="78" height="78" viewBox="0 0 100 100" aria-hidden="true">
-            <defs>
-              <linearGradient id="sqShieldGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#1e3a8a"></stop>
-                <stop offset="100%" stop-color="#0b152b"></stop>
-              </linearGradient>
-              <linearGradient id="sqGoldGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#ffe58f"></stop>
-                <stop offset="100%" stop-color="#c98a1c"></stop>
-              </linearGradient>
-            </defs>
-            <path d="M50 10 L84 23 V48 C84 69 69 84 50 91 C31 84 16 69 16 48 V23 Z"
-                  fill="url(#sqShieldGrad)" stroke="url(#sqGoldGrad)" stroke-width="4.5"></path>
-            <circle cx="47" cy="48" r="18" fill="rgba(14, 165, 233, 0.16)" stroke="url(#sqGoldGrad)" stroke-width="4"></circle>
-            <path d="M39 48.5 L45 54.5 L56.5 42" fill="none" stroke="#38bdf8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"></path>
-            <line x1="60" y1="61" x2="72" y2="73" stroke="url(#sqGoldGrad)" stroke-width="5" stroke-linecap="round"></line>
-          </svg>
+      <div class="grid-2">
+        <div class="stat-box">
+          <div class="muted">المستخدم الحالي</div>
+          <div class="stat-value" id="userNameDisplay">زائر PiNet</div>
+        </div>
+        <div class="stat-box">
+          <div class="muted">المستوى الأمني</div>
+          <div class="stat-value" id="userRankDisplay">Beginner Guardian</div>
+        </div>
+        <div class="stat-box">
+          <div class="muted">النقاط الإجمالية</div>
+          <div class="stat-value"><span class="ltr-num" id="userPointsDisplay">0</span></div>
+        </div>
+        <div class="stat-box">
+          <div class="muted">الدقة العامة</div>
+          <div class="stat-value"><span class="ltr-num" id="userAccuracyDisplay">0%</span></div>
         </div>
       </div>
 
-      <h1 class="app-title">ShieldQuest</h1>
-      <p class="app-subtitle" id="heroSubtitle"></p>
-
-      <div class="pi-status-pill" id="piStatusBadge">
-        <span class="pi-status-dot" id="piStatusDot"></span>
-        <span id="piStatusText"></span>
-      </div>
-
-      <div class="card-box" style="width: 100%;">
-        <div class="section-heading" id="choosePaceTitle"></div>
-        <div class="section-sub" id="choosePaceSub"></div>
-
-        <div class="mode-grid">
-          <button type="button" class="mode-btn mode-quick" id="quickModeBtn">
-            <span class="mode-title" id="quickModeTitle"></span>
-            <span class="mode-meta" id="quickModeMeta"></span>
-          </button>
-          <button type="button" class="mode-btn mode-full" id="fullModeBtn">
-            <span class="mode-title" id="fullModeTitle"></span>
-            <span class="mode-meta" id="fullModeMeta"></span>
-          </button>
-        </div>
-
-        <button type="button" class="btn-secondary" id="resetBestBtn"></button>
+      <div style="margin-top:18px; display:flex; flex-wrap:wrap; gap:10px;">
+        <button type="button" class="primary" onclick="startSimulator(false)">ابدأ محاكي الاحتيال التفاعلي</button>
+        <button type="button" onclick="navigate('daily')">التحدي اليومي (Daily Shield Challenge)</button>
+        <button type="button" onclick="startSimulator(true)">وضع التدريب (بلا مؤقت)</button>
+        <button type="button" class="secondary" onclick="resetHighScore()">إعادة ضبط أعلى نتيجة</button>
       </div>
     </section>
 
-    <!-- Screen 2: Active Quiz -->
-    <section id="quizScreen" class="card-box hidden">
-      <div class="progress-header">
-        <div class="progress-track">
-          <div class="progress-fill" id="progressFill"></div>
-        </div>
-        <div class="points-badge ltr-inline" id="livePointsText">0</div>
-      </div>
-
-      <div class="quiz-meta-row">
-        <span class="ltr-inline" id="qCounterText">1 / 10</span>
-        <span class="stage-label ltr-inline" id="stageBadgeText">Stage 1 • Foundations</span>
-        <span class="timer-label ltr-inline" id="timerText">15s</span>
-      </div>
-
-      <h2 class="question-text" id="questionText"></h2>
-
-      <div class="options-list" id="optionsContainer"></div>
-
-      <div class="feedback-box hidden" id="explanationBox"></div>
-
-      <div class="nav-pair-row">
-        <button type="button" class="nav-action-btn nav-back-btn" id="prevQuestionBtn"></button>
-        <button type="button" class="nav-action-btn nav-next-btn hidden" id="nextQuestionBtn"></button>
-      </div>
-    </section>
-
-    <!-- Screen 3: Post-Quiz Step 1/4 - Accuracy Review -->
-    <section id="accuracyScreen" class="card-box hidden">
-      <div class="step-tag ltr-inline" id="accStepLabel"></div>
-      <div class="big-percent ltr-inline" id="accPercentText">0%</div>
-      <div class="grade-label" id="accGradeText"></div>
-      <p class="section-sub" id="accDetailText"></p>
-
-      <div class="stars-row" id="accStarsRow" aria-hidden="true"></div>
-
-      <button type="button" class="btn-primary-gold" id="toRatingBtn"></button>
-    </section>
-
-    <!-- Screen 4: Post-Quiz Step 2/4 - App Rating (Manual User Selection Only) -->
-    <section id="ratingScreen" class="card-box hidden">
-      <div class="step-tag ltr-inline" id="rateStepLabel"></div>
-      <h2 class="section-heading" style="font-size: 19px;" id="rateHeadingText"></h2>
-      <p class="section-sub" id="rateSubText"></p>
-
-      <div class="stars-row" id="rateStarsRow"></div>
-      <div class="rating-choice-status" id="ratingChoiceStatus"></div>
-
-      <select class="rating-select" id="ratingReasonSelect" aria-label="Rating Reason"></select>
-
-      <button type="button" class="btn-primary-gold" id="saveRatingBtn" disabled></button>
-      <button type="button" class="btn-secondary" id="backToScoreBtn"></button>
-    </section>
-
-    <!-- Screen 5: Post-Quiz Step 3/4 - Final Summary -->
-    <section id="summaryScreen" class="card-box hidden">
-      <div class="step-tag ltr-inline" id="sumStepLabel"></div>
-      <h2 class="section-heading" style="font-size: 20px;" id="sumTitleText"></h2>
-      <p class="section-sub" id="sumSubText"></p>
-
-      <div class="stats-grid">
-        <div class="stat-tile">
-          <span class="stat-value ltr-inline" id="sumCorrectVal">0 / 10</span>
-          <span class="stat-title" id="sumCorrectLbl"></span>
-        </div>
-        <div class="stat-tile">
-          <span class="stat-value ltr-inline" id="sumPointsVal">0</span>
-          <span class="stat-title" id="sumPointsLbl"></span>
-        </div>
-        <div class="stat-tile">
-          <span class="stat-value ltr-inline" id="sumRatingVal">0 / 5</span>
-          <span class="stat-title" id="sumRatingLbl"></span>
-        </div>
-        <div class="stat-tile">
-          <span class="stat-value ltr-inline" id="sumBestVal">0%</span>
-          <span class="stat-title" id="sumBestLbl"></span>
+    <!-- محاكي الاحتيال التفاعلي -->
+    <section id="view-simulator" class="card hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <h2 style="margin:0;" id="simCategoryTitle">محاكي الاحتيال التفاعلي</h2>
+        <div>
+          <strong>الخطوة: <span class="ltr-num" id="simCounter">1 / 6</span></strong>
+          <span id="simTimerBadge" class="badge-chip" style="margin-right:8px;">وضع تدريبي</span>
         </div>
       </div>
 
-      <div class="reason-pill" id="sumReasonBox"></div>
+      <p class="muted" style="margin-top:6px;">اختر جميع العلامات المشبوهة في السيناريو التالي ثم اضغط "تحقق من اكتشافك":</p>
 
-      <button type="button" class="btn-primary-gold" id="toCompletionBtn"></button>
-      <button type="button" class="btn-secondary" id="playAgainFromSummaryBtn"></button>
+      <div class="scenario-box" id="simScenarioText"></div>
+      <div id="simCluesList"></div>
+
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
+        <button type="button" class="primary" id="checkCluesBtn" onclick="evaluateCurrentScenario()">تحقق من اكتشافك</button>
+        <button type="button" class="hidden" id="nextScenarioBtn" onclick="nextScenario()">السيناريو التالي</button>
+      </div>
+
+      <div id="simFeedback" class="feedback-box hidden"></div>
     </section>
 
-    <!-- Screen 6: Post-Quiz Step 4/4 - Completion -->
-    <section id="completionScreen" class="card-box hidden">
-      <div class="step-tag ltr-inline" id="doneStepLabel"></div>
-      <h2 class="section-heading" style="font-size: 20px;" id="doneTitleText"></h2>
-
-      <div class="completion-banner" id="doneMessageBox"></div>
-
-      <button type="button" class="btn-primary-gold" id="startNewRoundBtn"></button>
+    <!-- التقرير الأمني الشخصي -->
+    <section id="view-report" class="card hidden">
+      <h2 style="margin-top:0;">التقرير الأمني الشخصي</h2>
+      <p><strong>نتيجة الجولة:</strong> <span class="ltr-num" id="reportScore">0%</span></p>
+      <p><strong>تصنيفك الأمني:</strong> <span class="badge-chip" id="reportPersona">المبتدئ الحذر</span></p>
+      <div id="reportDetails" class="feedback-box"></div>
+      <div id="earnedBadgesList" style="margin-top:14px;"></div>
+      <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;">
+        <button type="button" class="primary" onclick="startSimulator(false)">إعادة التدريب</button>
+        <button type="button" onclick="navigate('leaderboard')">عرض لوحة الترتيب</button>
+      </div>
     </section>
 
-    <!-- Shared Footer -->
-    <footer class="footer-meta">
-      <div class="pi-row">
-        <span>Pi:</span>
-        <strong class="ltr-inline" id="footerPiHandle">@Alaiadidifalah</strong>
-        <button type="button" class="link-action" id="refreshAppBtn"></button>
+    <!-- التحدي اليومي -->
+    <section id="view-daily" class="card hidden">
+      <h2 style="margin-top:0;">Daily Shield Challenge — التحدي اليومي</h2>
+      <p class="muted">سيناريو يومي جديد • <span class="ltr-num">3</span> محاولات • سلسلة أيام متتالية: <strong class="ltr-num" id="streakCount">1</strong> يوم</p>
+      <div class="scenario-box" id="dailyScenarioText"></div>
+      <div id="dailyCluesList"></div>
+      <div style="margin-top:12px;">
+        <button type="button" class="primary" onclick="submitDailyChallenge()">إرسال إجابة التحدي اليومي</button>
       </div>
-      <div class="legal-links">
-        <button type="button" id="privacyBtn"></button>
-        <span>•</span>
-        <button type="button" id="termsBtn"></button>
-      </div>
-    </footer>
+      <div id="dailyFeedback" class="feedback-box hidden"></div>
+    </section>
+
+    <!-- لوحة الترتيب والشارات -->
+    <section id="view-leaderboard" class="card hidden">
+      <h2 style="margin-top:0;">Pi Safety Guardians — لوحة الترتيب الأسبوعية</h2>
+      <p class="muted">يتم عرض الأسماء الموثّقة عبر Pi Authentication وحفظ التقدم في ملف المستخدم.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>المستكشف</th>
+            <th>النقاط</th>
+            <th>الدقة</th>
+            <th>المستوى</th>
+          </tr>
+        </thead>
+        <tbody id="leaderboardBody"></tbody>
+      </table>
+      <h3 style="margin-top:20px;">الشارات المتاحة</h3>
+      <div id="allBadgesContainer"></div>
+    </section>
   </main>
 
-  <!-- Legal Modal -->
-  <div class="legal-modal-backdrop hidden" id="legalModalBackdrop" role="dialog" aria-modal="true">
-    <div class="legal-modal-card">
-      <div class="legal-modal-title" id="legalModalTitle"></div>
-      <div class="legal-modal-body" id="legalModalBody"></div>
-      <button type="button" class="btn-primary-gold" id="closeLegalModalBtn"></button>
-    </div>
-  </div>
-
   <script>
-    const BEST_SCORE_STORAGE_KEY = "shieldquest_best_score_v1";
+    const STORAGE_KEY = "shieldquest_pi_safety_v1";
 
-    const STAGES_META = [
-      { stage: 1, en: "Foundations", ar: "الأساسيات" },
-      { stage: 2, en: "Scam Defense", ar: "مكافحة الاحتيال" },
-      { stage: 3, en: "Blockchain", ar: "البلوك تشين" },
-      { stage: 4, en: "Pi Readiness", ar: "جاهزية منظومة Pi" },
-      { stage: 5, en: "Mastery", ar: "الإتقان الأمني" }
-    ];
-
-    const QUESTION_BANK = [
+    const SCENARIOS = [
       {
-        en: {
-          q: "What is the strongest first line of defense for your crypto wallet?",
-          options: [
-            "Keeping your 24-word passphrase offline and private",
-            "Sharing your passphrase with support agents on chat",
-            "Saving your passphrase in a public note",
-            "Disabling all device lock screens"
-          ],
-          explain: "Never share or store your recovery passphrase online; anyone with it controls the wallet."
-        },
-        ar: {
-          q: "ما أقوى خط دفاع أول لحماية محفظتك الرقمية؟",
-          options: [
-            "الاحتفاظ بعبارة الاسترداد دون اتصال وبسرية تامة",
-            "مشاركة عبارة الاسترداد مع حسابات الدعم في الدردشة",
-            "حفظ عبارة الاسترداد في ملاحظة سحابية مكشوفة",
-            "إلغاء قفل الشاشة على الهاتف"
-          ],
-          explain: "عبارة الاسترداد هي مفتاح المحفظة بالكامل ولا يجوز مشاركتها أو حفظها بشكل غير آمن."
-        },
-        correct: 0
+        id: "scam-msg-01",
+        type: "رسالة احتيالية",
+        text: "مرحبًا، نحن من فريق دعم Pi. تم تعليق حسابك مؤقتًا. اضغط هنا خلال 10 دقائق لتأكيد محفظتك.",
+        clues: [
+          { id: "urgency", label: "ضغط زمني وعاجل (خلال 10 دقائق)", isRedFlag: true, reason: "المحتالون يستعجلونك لمنعك من التحقق بهدوء." },
+          { id: "impersonation", label: "انتحال صفة فريق دعم Pi", isRedFlag: true, reason: "الدعم الرسمي لا يرسل روابط عاجلة لتأكيد المحفظة عبر رسائل مفاجئة." },
+          { id: "bad-link", label: "رابط غير موثوق لتأكيد المحفظة", isRedFlag: true, reason: "الروابط الخارجية قد تحاكي واجهة الدخول لسرقة بياناتك." },
+          { id: "greeting", label: "استخدام كلمة مرحبًا في بداية الرسالة", isRedFlag: false, reason: "التحية بحد ذاتها ليست علامة احتيال." }
+        ],
+        wrongTip: "اخترت عنصراً غير مشبوه أو أغفلت علامات الخطر: وجود شعار أو تحية لا يثبت الموثوقية؛ ركّز على الضغط الزمني وانتحال الدعم والروابط المشبوهة."
       },
       {
-        en: {
-          q: "What is a common sign of a phishing link targeting users?",
-          options: [
-            "Official domain verification in browser",
-            "Urgent reward claim with a misspelled domain",
-            "Built-in OS password manager match",
-            "HTTPS padlock with valid organization details"
-          ],
-          explain: "Scammers create urgent offers on look-alike domains to steal credentials or passphrases."
-        },
-        ar: {
-          q: "ما أبرز علامة لرابط تصيّد يستهدف المستخدمين؟",
-          options: [
-            "تطابق النطاق الرسمي في المتصفح",
-            "عرض مكافأة عاجل عبر رابط بحروف محرّفة",
-            "تعرّف مدير كلمات المرور على الموقع الأصلي",
-            "اتصال آمن واضح النطاق والهوية"
-          ],
-          explain: "يعتمد التصيّد غالباً على الاستعجال والمكافآت الوهمية عبر نطاقات مشابهة للاسم الأصلي."
-        },
-        correct: 1
+        id: "scam-shop-02",
+        type: "متجر أو إعلان مزيف",
+        text: "عرض خاص لمجتمع Pi: هاتف ذكي جديد بسعر 15 Pi فقط! أرسل المبلغ الآن مباشرة إلى محفظة البائع قبل نفاد الكمية.",
+        clues: [
+          { id: "unreal-price", label: "سعر غير منطقي ومغرٍ بشكل مبالغ فيه", isRedFlag: true, reason: "العروض شديدة الانخفاض تُستخدم غالباً لجذب الضحايا." },
+          { id: "direct-push", label: "إلحاح على التحويل الفوري دون ضمان", isRedFlag: true, reason: "الدفع المباشر لجهة غير موثوقة يعرّضك لفقدان رصيدك دون استرجاع." },
+          { id: "pi-mention", label: "ذكر عملة Pi في الإعلان", isRedFlag: false, reason: "ذكر Pi في عرض تجاري ليس دليلاً وحده على الاحتيال." }
+        ],
+        wrongTip: "الأسعار الخيالية مع الضغط للتحويل الفوري علامة تحذير قوية في المتاجر والإعلانات غير الموثوقة."
       },
       {
-        en: {
-          q: "Why is Two-Factor Authentication (2FA) valuable on accounts?",
-          options: [
-            "It eliminates the need for strong passwords",
-            "It adds a second verification step beyond a password",
-            "It makes phishing emails harmless automatically",
-            "It speeds up internet download bandwidth"
-          ],
-          explain: "2FA adds an extra verification layer so a leaked password alone is not enough."
-        },
-        ar: {
-          q: "لماذا تُعد المصادقة الثنائية (2FA) مهمة لحماية الحسابات؟",
-          options: [
-            "لأنها تلغي الحاجة إلى كلمة مرور قوية",
-            "لأنها تضيف طبقة تحقق ثانية إلى جانب كلمة المرور",
-            "لأنها تمنع وصول رسائل التصيّد للبريد",
-            "لأنها ترفع سرعة الإنترنت"
-          ],
-          explain: "المصادقة الثنائية تضيف خطوة تحقق إضافية تزيد صعوبة اختراق الحساب حتى لو تسرّبت كلمة المرور."
-        },
-        correct: 1
+        id: "scam-passphrase-03",
+        type: "محاولة سرقة عبارة المحفظة",
+        text: "تنبيه أمني: لمزامنة محفظتك مع التحديث الجديد، يرجى إدخال عبارة الاسترداد (24 كلمة) في هذه الصفحة.",
+        clues: [
+          { id: "asks-passphrase", label: "طلب عبارة الاسترداد (Passphrase)", isRedFlag: true, reason: "عبارة الاسترداد هي مفتاح محفظتك بالكامل؛ أي طلب لها يُعد محاولة سرقة." },
+          { id: "fake-update", label: "ذريعة التحديث أو المزامنة لإقناعك", isRedFlag: true, reason: "يستغل المحتالون التحديثات لإيهامك بأن الإجراء تقني ضروري." },
+          { id: "word-count", label: "الإشارة إلى أن العبارة من 24 كلمة", isRedFlag: false, reason: "طول العبارة معلومة عامة ولا يمثل خطراً بحد ذاته." }
+        ],
+        wrongTip: "لا تشارك عبارة الاسترداد تحت أي ذريعة؛ أي طلب لها في نموذج أو رسالة هو خطر مباشر على محفظتك."
       },
       {
-        en: {
-          q: "What should you do before approving a wallet transaction prompt?",
-          options: [
-            "Approve quickly before the popup closes",
-            "Verify the recipient, action, and network details",
-            "Ignore the confirmation screen details",
-            "Forward the prompt to a group chat"
-          ],
-          explain: "Always verify what permission or transfer you are signing before confirming."
-        },
-        ar: {
-          q: "ماذا يجب أن تفعل قبل الموافقة على طلب تأكيد في المحفظة؟",
-          options: [
-            "الموافقة السريعة قبل اختفاء النافذة",
-            "التحقق من الجهة والعملية وتفاصيل الشبكة",
-            "تجاهل قراءة تفاصيل نافذة التأكيد",
-            "إرسال لقطة الطلب إلى مجموعة عامة"
-          ],
-          explain: "مراجعة تفاصيل العملية والجهة قبل التوقيع تحميك من الموافقة على عمليات غير مقصودة."
-        },
-        correct: 1
+        id: "scam-support-04",
+        type: "حساب دعم مزيف",
+        text: "حساب باسم @Pi_Official_Help يراسلك على الخاص ويعرض حل مشكلة تأخر التحويل مقابل مشاركة لقطة شاشة لرصيدك.",
+        clues: [
+          { id: "dm-support", label: "تواصل مفاجئ من حساب يدّعي الدعم الخاص", isRedFlag: true, reason: "كثيراً ما ينتحل المحتالون أسماء شبيهة بالدعم للتواصل الخاص." },
+          { id: "balance-info", label: "طلب معلومات أو لقطات حساسة عن حسابك", isRedFlag: true, reason: "مشاركة تفاصيل الحساب والرصيد قد تُستغل في استهدافك لاحقاً." },
+          { id: "mentions-transfer", label: "الحديث عن تأخر التحويل", isRedFlag: false, reason: "تأخر المعاملات قد يحدث أحياناً، لكن طريقة الطلب هي موضع الحذر." }
+        ],
+        wrongTip: "تحقّق دائماً من هوية الحساب والقنوات الرسمية، ولا تسلّم بيانات أو لقطات حساسة لحسابات تدّعي الدعم."
       },
       {
-        en: {
-          q: "What is the key difference between symmetric and asymmetric cryptography?",
-          options: [
-            "They only compress images",
-            "Asymmetric uses no keys",
-            "Symmetric only runs on smartwatches",
-            "Asymmetric uses a public/private key pair; symmetric uses a shared secret"
-          ],
-          explain: "Asymmetric cryptography uses public/private key pairs, while symmetric uses a shared key."
-        },
-        ar: {
-          q: "ما الفرق الجوهري بين التشفير المتماثل وغير المتماثل؟",
-          options: [
-            "يستخدمان لضغط الصور فقط",
-            "التشفير غير المتماثل لا يستخدم مفاتيح",
-            "التشفير المتماثل يعمل على الساعات الذكية فقط",
-            "غير المتماثل يستخدم زوج مفاتيح (عام/خاص) والمتماثل يستخدم مفتاحاً مشتركاً"
-          ],
-          explain: "التشفير غير المتماثل يعتمد على مفتاح عام وخاص، بينما يعتمد التشفير المتماثل على مفتاح مشترك."
-        },
-        correct: 3
+        id: "scam-link-05",
+        type: "رابط أو تطبيق ينتحل اسم Pi",
+        text: "تم إرسال رابط خارجي بصيغة pi-network-claim-rewards-verify.xyz يطلب تسجيل الدخول بحسابك لاستلام مكافأة إضافية.",
+        clues: [
+          { id: "lookalike-domain", label: "نطاق ويب غريب يقلّد اسم Pi مع كلمات إضافية", isRedFlag: true, reason: "النطاقات المشابهة أو الطويلة المصطنعة شائعة في صفحات التصيد." },
+          { id: "reward-bait", label: "إغراء بمكافأة مقابل تسجيل الدخول عبر الرابط", isRedFlag: true, reason: "الوعود بمكافآت فورية تُستخدم لدفعك لفتح صفحات مزورة." },
+          { id: "login-term", label: "وجود كلمة تسجيل الدخول", isRedFlag: false, reason: "تسجيل الدخول موجود في الخدمات الشرعية أيضاً، المهم هو صحة الرابط والمنصة." }
+        ],
+        wrongTip: "انتبه لعناوين الروابط والصفحات التي تقلّد الأسماء المعروفة وتعد بمكافآت مقابل إدخال بياناتك."
       },
       {
-        en: {
-          q: "What does immutability mean on a public blockchain ledger?",
-          options: [
-            "Confirmed records are resistant to alteration once finalized",
-            "Anyone can edit past blocks freely",
-            "Transactions disappear after one hour",
-            "Nodes never verify blocks"
-          ],
-          explain: "Once blocks are confirmed by consensus, altering historical records is computationally impractical."
-        },
-        ar: {
-          q: "ماذا تعني خاصية عدم القابلية للتعديل في سجل البلوك تشين؟",
-          options: [
-            "أن السجلات المؤكدة مقاومة للتغيير بعد اعتمادها",
-            "أن أي شخص يمكنه تعديل الكتل السابقة بحرية",
-            "أن العمليات تختفي بعد ساعة واحدة",
-            "أن العقد لا تتحقق من الكتل"
-          ],
-          explain: "بعد تأكيد الكتل عبر الشبكة يصبح تعديل السجلات السابقة بالغ الصعوبة وغير عملي."
-        },
-        correct: 0
-      },
-      {
-        en: {
-          q: "Why should you verify official announcements before trusting a giveaway?",
-          options: [
-            "Fake giveaways commonly impersonate projects",
-            "Official channels never post updates",
-            "Giveaways always require private keys",
-            "Announcements are always wrong"
-          ],
-          explain: "Impersonation accounts frequently run fake reward campaigns to deceive users."
-        },
-        ar: {
-          q: "لماذا يجب التحقق من المصادر الرسمية قبل تصديق عروض التوزيع المجاني؟",
-          options: [
-            "لأن الحسابات المزيفة تنتحل صفة المشاريع لكسب الثقة",
-            "لأن القنوات الرسمية لا تنشر تحديثات",
-            "لأن التوزيع يتطلب إدخال المفتاح الخاص",
-            "لأن الإعلانات دائماً خاطئة"
-          ],
-          explain: "انتحال الهوية وسيلة شائعة لدى المحتالين لجذب الضحايا عبر عروض تبدو مغرية."
-        },
-        correct: 0
-      },
-      {
-        en: {
-          q: "What helps keep your device safe when testing Web3 apps?",
-          options: [
-            "Keeping OS and browser updated and avoiding unknown APKs/files",
-            "Granting unlimited permissions to every unknown file",
-            "Disabling security warnings",
-            "Reusing the exact same password everywhere"
-          ],
-          explain: "Updated software and avoiding untrusted files greatly reduce malware risk."
-        },
-        ar: {
-          q: "ما الذي يساعد على إبقاء جهازك آمناً عند تجربة تطبيقات الويب؟",
-          options: [
-            "تحديث النظام والمتصفح وتجنب الملفات والتطبيقات غير الموثوقة",
-            "منح صلاحيات غير محدودة لأي ملف مجهول",
-            "إيقاف تنبيهات الأمان",
-            "تكرار كلمة المرور نفسها في كل مكان"
-          ],
-          explain: "تحديث النظام والمتصفح وتجنب الملفات المشبوهة يقلل بشكل كبير من احتمالية الإصابة بالبرمجيات الضارة."
-        },
-        correct: 0
-      },
-      {
-        en: {
-          q: "Why is emission pacing important in capped-supply models?",
-          options: [
-            "Balances participant incentives with long-term supply sustainability",
-            "Wipes inactive wallets",
-            "Creates infinite supply on low activity",
-            "Fixes price mathematically without demand"
-          ],
-          explain: "Controlled emission pacing helps sustain supply over time while rewarding participation."
-        },
-        ar: {
-          q: "لماذا تُعد وتيرة الإصدار مهمة في نماذج المعروض المحدود؟",
-          options: [
-            "لأنها توازن بين حوافز المشاركين واستدامة المعروض على المدى الطويل",
-            "لأنها تمسح المحافظ غير النشطة",
-            "لأنها تخلق معروضاً غير محدود عند قلة النشاط",
-            "لأنها تثبّت السعر رياضياً دون طلب"
-          ],
-          explain: "ضبط وتيرة الإصدار يساعد على الحفاظ على استدامة المعروض مع تحفيز المشاركة."
-        },
-        correct: 0
-      },
-      {
-        en: {
-          q: "What is the best habit when learning digital security through quizzes?",
-          options: [
-            "Review why each answer is right or wrong and apply it in daily habits",
-            "Guess randomly without reading the explanation",
-            "Stop after one low-accuracy run",
-            "Ignore security rules in real accounts"
-          ],
-          explain: "Understanding the reasoning behind each answer turns quiz practice into real protection."
-        },
-        ar: {
-          q: "ما أفضل عادة عند تعلم الأمان الرقمي عبر الاختبارات التفاعلية؟",
-          options: [
-            "فهم سبب صحة أو خطأ كل إجابة وتطبيقه في الممارسة اليومية",
-            "التخمين العشوائي دون قراءة الشرح",
-            "التوقف بعد أول محاولة منخفضة النتيجة",
-            "تجاهل قواعد الأمان في الحسابات الحقيقية"
-          ],
-          explain: "فهم السبب وراء كل إجابة يحوّل التدريب إلى وعي عملي يحمي حساباتك فعلياً."
-        },
-        correct: 0
-      },
-      {
-        en: {
-          q: "How should you handle direct messages claiming to be official support?",
-          options: [
-            "Verify through official channels and never share sensitive wallet details",
-            "Follow links sent in unsolicited DMs immediately",
-            "Share screen or recovery words to prove ownership",
-            "Trust any profile with a cool avatar"
-          ],
-          explain: "Official support rarely initiates unsolicited DMs asking for sensitive wallet credentials."
-        },
-        ar: {
-          q: "كيف تتعامل مع رسائل خاصة تدّعي أنها من الدعم الرسمي؟",
-          options: [
-            "التحقق عبر القنوات الرسمية وعدم مشاركة بيانات المحفظة الحساسة",
-            "فتح الروابط المرسلة في الرسائل الخاصة فوراً",
-            "مشاركة الشاشة أو كلمات الاسترداد لإثبات الملكية",
-            "الثقة بأي حساب يضع شعاراً أو صورة جذابة"
-          ],
-          explain: "التحقق من القنوات الرسمية وحماية البيانات الحساسة يمنع معظم محاولات الاحتيال المباشر."
-        },
-        correct: 0
-      },
-      {
-        en: {
-          q: "Why is password uniqueness important across different services?",
-          options: [
-            "If one service is breached, other accounts remain protected",
-            "It makes passwords shorter and easier to guess",
-            "It prevents browser crashes",
-            "It replaces encryption"
-          ],
-          explain: "Unique passwords stop credential stuffing attacks across multiple accounts."
-        },
-        ar: {
-          q: "لماذا يُعد اختلاف كلمة المرور بين الخدمات المختلفة أمراً ضرورياً؟",
-          options: [
-            "لأنه إذا تعرضت خدمة لاختراق تبقى حساباتك الأخرى محمية",
-            "لأنه يجعل كلمات المرور أقصر وأسهل تخميناً",
-            "لأنه يمنع تعطل المتصفح",
-            "لأنه يحل محل التشفير"
-          ],
-          explain: "استخدام كلمة مرور مختلفة لكل خدمة يمنع انتقال الاختراق من حساب إلى بقية الحسابات."
-        },
-        correct: 0
-      },
-      {
-        en: {
-          q: "What is a smart practice before connecting a web app to your account?",
-          options: [
-            "Check the URL carefully and confirm only needed permissions",
-            "Click through every prompt without reading",
-            "Use public unsecured Wi-Fi for sensitive actions",
-            "Ignore session timeouts"
-          ],
-          explain: "Checking the domain and reviewing permissions reduces exposure to malicious sites."
-        },
-        ar: {
-          q: "ما الممارسة الذكية قبل ربط تطبيق ويب بحسابك؟",
-          options: [
-            "التدقيق في الرابط وتأكيد الصلاحيات المطلوبة فقط",
-            "الضغط على الموافقة في كل نافذة دون قراءة",
-            "استخدام شبكات واي فاي عامة غير آمنة للعمليات الحساسة",
-            "تجاهل تنبيهات الجلسة"
-          ],
-          explain: "مراجعة الرابط والصلاحيات خطوة أساسية لتقليل المخاطر عند استخدام تطبيقات الويب."
-        },
-        correct: 0
-      },
-      {
-        en: {
-          q: "Why is understanding consensus mechanisms helpful in blockchain literacy?",
-          options: [
-            "It explains how distributed nodes agree on valid network state",
-            "It means transactions need no verification",
-            "It removes network security",
-            "It is only used for offline calculators"
-          ],
-          explain: "Consensus rules allow decentralized participants to agree on valid transactions reliably."
-        },
-        ar: {
-          q: "لماذا يفيد فهم آليات الإجماع في وعي البلوك تشين؟",
-          options: [
-            "لأنه يوضح كيف تتفق العقد الموزعة على صحة حالة الشبكة",
-            "لأنه يعني أن العمليات لا تحتاج تحققاً",
-            "لأنه يلغي أمان الشبكة",
-            "لأنه يُستخدم في الآلات الحاسبة فقط"
-          ],
-          explain: "آليات الإجماع هي الأساس الذي يمكّن الشبكة الموزعة من الاتفاق على السجل الصحيح."
-        },
-        correct: 0
-      },
-      {
-        en: {
-          q: "What distinguishes genuine ecosystem readiness from hype?",
-          options: [
-            "Practical utility, security awareness, and clear verification habits",
-            "Chasing rumors without checking facts",
-            "Ignoring basic account safety",
-            "Relying on unverified shortcuts"
-          ],
-          explain: "Real readiness combines practical security habits, accurate knowledge, and careful verification."
-        },
-        ar: {
-          q: "ما الذي يميّز الجاهزية الحقيقية للمنظومة عن مجرد الشائعات؟",
-          options: [
-            "المنفعة العملية والوعي الأمني وعادات التحقق الواضحة",
-            "الانجراف وراء الشائعات دون تحقق",
-            "إهمال أساسيات حماية الحساب",
-            "الاعتماد على طرق مختصرة غير موثوقة"
-          ],
-          explain: "الجاهزية الحقيقية تقوم على الوعي الأمني السليم والتحقق الدقيق قبل اتخاذ أي إجراء."
-        },
-        correct: 0
-      },
-      {
-        en: {
-          q: "What is clipboard hijacking in crypto security?",
-          options: [
-            "Malware replacing a copied wallet address with an attacker's address",
-            "A feature that speeds up copy-paste",
-            "A method to backup 2FA codes",
-            "An official browser extension"
-          ],
-          explain: "Always verify the first and last characters of a pasted address before sending funds."
-        },
-        ar: {
-          q: "ما المقصود باختراق الحافظة (Clipboard Hijacking) في أمان العملات الرقمية؟",
-          options: [
-            "برمجية تستبدل عنوان المحفظة المنسوخ بعنوان للمحتال عند اللصق",
-            "ميزة تسرّع النسخ واللصق في النظام",
-            "طريقة لحفظ رموز المصادقة الثنائية",
-            "إضافة رسمية لتحسين المتصفح"
-          ],
-          explain: "تحقق دائماً من بداية ونهاية العنوان الملصوق قبل إرسال أي عملية للتأكد من تطابقه."
-        },
-        correct: 0
-      },
-      {
-        en: {
-          q: "Why should you be cautious of QR codes sent by strangers?",
-          options: [
-            "They can redirect to phishing pages or malicious payloads",
-            "QR codes only work on printed paper",
-            "They automatically encrypt private keys",
-            "They never contain URLs"
-          ],
-          explain: "Inspect the destination link or prompt before acting on an untrusted QR code."
-        },
-        ar: {
-          q: "لماذا يجب الحذر من رموز QR المرسلة من جهات غير معروفة؟",
-          options: [
-            "لأنها قد تقود إلى صفحات تصيّد أو روابط مشبوهة",
-            "لأن رموز QR تعمل على الورق فقط",
-            "لأنها تشفّر المفاتيح الخاصة تلقائياً",
-            "لأنها لا تحتوي على روابط مطلقاً"
-          ],
-          explain: "تأكد دائماً من وجهتك قبل فتح أي رابط أو طلب ينتج عن مسح رمز QR مجهول."
-        },
-        correct: 0
-      },
-      {
-        en: {
-          q: "What does 'non-custodial' mean for a digital wallet?",
-          options: [
-            "You hold direct control of your keys/passphrase rather than a third party",
-            "A third party owns and moves your funds freely",
-            "The wallet cannot be recovered even with your passphrase",
-            "Transactions require no confirmation"
-          ],
-          explain: "Non-custodial control means personal responsibility for keeping your passphrase safe."
-        },
-        ar: {
-          q: "ماذا يعني مصطلح «غير وصائي» (Non-Custodial) للمحفظة الرقمية؟",
-          options: [
-            "أنك تحتفظ بالتحكم المباشر بمفاتيحك وعبارتك دون وسيط",
-            "أن طرفاً ثالثاً يملك أموالك ويتحكم بها",
-            "أن المحفظة لا تُستعاد أبداً",
-            "أن العمليات تتم دون أي تأكيد"
-          ],
-          explain: "السيطرة الذاتية تعني أن حماية عبارة الاسترداد مسؤوليتك المباشرة الكاملة."
-        },
-        correct: 0
-      },
-      {
-        en: {
-          q: "How can fake 'customer support' accounts trick users on social platforms?",
-          options: [
-            "By replying quickly under posts with urgent 'verification' steps",
-            "By publishing open-source audits",
-            "By never messaging users",
-            "By removing profile pictures"
-          ],
-          explain: "Scammers watch public questions and reply fast pretending to help resolve issues."
-        },
-        ar: {
-          q: "كيف يخدع منتحلو صفة «الدعم الفني» المستخدمين على المنصات الاجتماعية؟",
-          options: [
-            "بالرد السريع تحت المنشورات وطلب خطوات «تحقق» عاجلة",
-            "بنشر تقارير تدقيق مفتوحة المصدر",
-            "بعدم التواصل مع أحد إطلاقاً",
-            "بإزالة الصور الشخصية من الحسابات"
-          ],
-          explain: "يستغل المحتالون استفسارات المستخدمين العامة بالرد السريع لإيهامهم بأنهم جهة دعم رسمية."
-        },
-        correct: 0
-      },
-      {
-        en: {
-          q: "What is the purpose of a test environment (Testnet) before production?",
-          options: [
-            "Testing functionality safely without risking real production assets",
-            "Replacing all security checks permanently",
-            "Hiding bugs from developers",
-            "Bypassing HTTPS requirements"
-          ],
-          explain: "Test environments let developers validate flows and interactions safely."
-        },
-        ar: {
-          q: "ما الهدف من بيئة الاختبار (Testnet) قبل الإطلاق الكامل؟",
-          options: [
-            "اختبار الوظائف بأمان دون تعريض أصول الإنتاج الحقيقية للمخاطر",
-            "إلغاء فحوصات الأمان بشكل دائم",
-            "إخفاء الأخطاء عن المطورين",
-            "تجاوز متطلبات الاتصال الآمن"
-          ],
-          explain: "بيئة الاختبار تتيح التحقق من مسار التطبيق وتجربته بأمان قبل المرحلة الإنتاجية."
-        },
-        correct: 0
-      },
-      {
-        en: {
-          q: "Why is it safer to bookmark official apps or open them from trusted hubs?",
-          options: [
-            "It reduces the risk of clicking look-alike search or ad links",
-            "Bookmarks automatically change passwords",
-            "It disables browser security",
-            "It prevents phishing completely on its own"
-          ],
-          explain: "Using trusted entry points lowers exposure to spoofed links, alongside careful checks."
-        },
-        ar: {
-          q: "لماذا يُعد حفظ المواقع الرسمية في المفضلة أو فتحها من بوابة موثوقة أكثر أماناً؟",
-          options: [
-            "لأنه يقلل خطر الضغط على روابط مشابهة أو إعلانات مضللة",
-            "لأنه يغيّر كلمات المرور تلقائياً",
-            "لأنه يعطّل حماية المتصفح",
-            "لأنه يغني عن التفكير والانتباه تماماً"
-          ],
-          explain: "الاعتماد على نقطة دخول موثوقة يقلل احتمالية الوقوع في روابط مزيفة مشابهة للاسم."
-        },
-        correct: 0
-      },
-      {
-        en: {
-          q: "What is a red flag when someone promises 'guaranteed risk-free returns'?",
-          options: [
-            "Unrealistic guarantees are a classic scam tactic",
-            "It proves official regulatory backing",
-            "It guarantees wallet safety",
-            "It eliminates market risk"
-          ],
-          explain: "Be skeptical of unrealistic promises designed to rush your decision."
-        },
-        ar: {
-          q: "ما أبرز مؤشر خطر عند وعود «أرباح مضمونة بلا أي مخاطر»؟",
-          options: [
-            "الوعود غير الواقعية المضمونة أسلوب شائع في الاحتيال",
-            "أنها دليل على اعتماد رسمي كامل",
-            "أنها تضمن أمان المحفظة تلقائياً",
-            "أنها تلغي جميع المخاطر"
-          ],
-          explain: "الوعود المبالغ فيها والمستعجلة تُستخدم غالباً لدفع الضحية لاتخاذ قرار غير مدروس."
-        },
-        correct: 0
-      },
-      {
-        en: {
-          q: "Why should browser extensions be reviewed periodically?",
-          options: [
-            "Unused or untrusted extensions can access page data or permissions",
-            "Extensions never update",
-            "Extensions cannot read browser tabs",
-            "Reviewing extensions slows down loading"
-          ],
-          explain: "Keep only trusted, actively needed extensions and remove anything unfamiliar."
-        },
-        ar: {
-          q: "لماذا يُنصح بمراجعة إضافات المتصفح بشكل دوري؟",
-          options: [
-            "لأن الإضافات غير الموثوقة أو غير المستخدمة قد تملك صلاحيات واسعة",
-            "لأن الإضافات لا تتحدث إطلاقاً",
-            "لأن الإضافات لا تتفاعل مع المتصفح",
-            "لأن مراجعتها تبطئ التصفح"
-          ],
-          explain: "الإبقاء على الإضافات الضرورية الموثوقة فقط وحذف غير المعروف يقلل مساحات الهجوم."
-        },
-        correct: 0
-      },
-      {
-        en: {
-          q: "What role does clear user feedback play in security training apps?",
-          options: [
-            "Explaining why an action is safe or risky reinforces long-term habits",
-            "Showing only scores without explanations",
-            "Hiding mistakes from the user",
-            "Making the interface confusing"
-          ],
-          explain: "Clear explanations help users recognize similar patterns in real life."
-        },
-        ar: {
-          q: "ما الدور الذي يلعبه الشرح الواضح في تطبيقات التدريب الأمني؟",
-          options: [
-            "توضيح سبب أمان أو خطورة الإجراء يرسّخ العادات السليمة على المدى الطويل",
-            "عرض الأرقام فقط دون تفسير",
-            "إخفاء الأخطاء عن المتدرب",
-            "تعقيد الواجهة أمام المستخدم"
-          ],
-          explain: "فهم السبب وراء كل قرار يجعلك تتعرف على أنماط الخطر بسهولة في المواقف الحقيقية."
-        },
-        correct: 0
-      },
-      {
-        en: {
-          q: "What should you do if you suspect a device or account was exposed to risk?",
-          options: [
-            "Act calmly: revoke untrusted sessions/permissions and secure accounts",
-            "Panic and share credentials to 'test' access",
-            "Ignore warnings hoping they disappear",
-            "Reuse old compromised passwords"
-          ],
-          explain: "Promptly securing accounts, updating credentials, and reviewing permissions limits impact."
-        },
-        ar: {
-          q: "ماذا تفعل إذا اشتبهت في تعرض حسابك أو جهازك لمحاولة اختراق أو خطر؟",
-          options: [
-            "التصرف بهدوء: مراجعة الجلسات والصلاحيات وتأمين الحسابات فوراً",
-            "مشاركة البيانات لاختبار ما إذا كانت تعمل",
-            "تجاهل التنبيهات ظناً أنها ستزول وحدها",
-            "إعادة استخدام كلمة مرور سبق تسربها"
-          ],
-          explain: "التصرف السريع والمنظم لتأمين الحسابات ومراجعة الصلاحيات يحدّ من أي ضرر محتمل."
-        },
-        correct: 0
+        id: "scam-trade-06",
+        type: "عملية بيع وشراء مشبوهة",
+        text: "مشتري يطلب منك تسليم السلعة أو إرسال الرمز أولاً ويعدك بتحويل المبلغ لاحقاً لأن حسابه يواجه مشكلة مؤقتة.",
+        clues: [
+          { id: "pay-later-excuse", label: "طلب التسليم المسبق مع أعذار لتأجيل الدفع", isRedFlag: true, reason: "الأعذار المتكررة لتأجيل الدفع قبل الاستلام ترفع احتمال الاحتيال." },
+          { id: "no-guarantee", label: "غياب آلية ثقة أو تأكيد واضح قبل التسليم", isRedFlag: true, reason: "إتمام الالتزام دون تحقق موثوق يعرّضك للخسارة." },
+          { id: "buyer-role", label: "أن الطرف الآخر يقدّم نفسه كمشتٍر", isRedFlag: false, reason: "كون الطرف مشترياً ليس علامة خطر بحد ذاته." }
+        ],
+        wrongTip: "في البيع والشراء، احذر من الأعذار التي تطلب منك التنازل عن حقك أو التسليم دون تحقق واضح."
       }
     ];
 
-    const UI_TEXT = {
-      en: {
-        heroSubtitle: "5-stage interactive quiz on digital security, scam defense, crypto fundamentals, and Pi ecosystem readiness.",
-        piConnectedStatus: (user) => `Pi SDK Ready • @${user}`,
-        piStandaloneStatus: "Testnet Web Mode • Pi SDK Fallback Active",
-        choosePaceTitle: "Choose Challenge Pace",
-        choosePaceSub: "Select the mode that fits your session:",
-        quickModeTitle: "Quick Mode",
-        quickModeMeta: "10 questions • Faster timer",
-        fullModeTitle: "Full Mode",
-        fullModeMeta: "25 unique questions • Standard timer",
-        resetBestBtn: "Reset Saved Best Score",
-        prevQuestionBtn: "← Back",
-        nextQuestionBtn: "Next →",
-        finishQuizBtn: "Finish →",
-        accStepLabel: "Step 1/4 — Accuracy Review",
-        accGradeHigh: "Strong Security Mastery",
-        accGradeMid: "Good Progress",
-        accGradeLow: "Needs Practice",
-        accDetail: (c, t, pct) => `You answered ${c} of ${t} questions correctly (${pct}%) — Grade: ${pct >= 75 ? "Strong Security Mastery" : pct >= 45 ? "Good Progress" : "Needs Practice"}.`,
-        toRatingBtn: "Next: Your Rating",
-        rateStepLabel: "Step 2/4 — Your Rating",
-        rateHeading: "Tap stars to set your rating",
-        rateSub: "You choose your own star rating (0 to 5):",
-        ratingNotSelected: "No rating selected yet — tap a star above",
-        ratingSelected: (r) => `Your selected rating: ${r} of 5 stars`,
-        ratingOptions: [
-          "Helpful wallet & scam awareness",
-          "Clear 5-stage learning flow",
-          "Smooth & fast interface",
-          "Needs more practice questions"
-        ],
-        saveRatingBtn: "Confirm My Rating",
-        backToScoreBtn: "Back to Score",
-        sumStepLabel: "Step 3/4 — Final Summary",
-        sumTitle: "Session Summary",
-        sumSub: "Your performance and your chosen rating:",
-        sumCorrectLbl: "Correct Answers",
-        sumPointsLbl: "Total Points",
-        sumRatingLbl: "Your Rating",
-        sumBestLbl: "Best Score (Saved)",
-        sumReasonPrefix: "Selected Highlight",
-        toCompletionBtn: "Next: Wrap Up",
-        playAgainBtn: "Play Again",
-        doneStepLabel: "Step 4/4 — Completion",
-        doneTitle: "Thanks for Playing ShieldQuest",
-        doneMsg: (user, pct, pts) => `Thank you <span class="ltr-inline">@${user}</span> for playing ShieldQuest. Session accuracy: <span class="ltr-inline">${pct}%</span> (${pts} pts) — review the explanations and try another round to boost your score.`,
-        startNewRoundBtn: "Start New Round",
-        refreshBtn: "Refresh",
-        privacyBtn: "Privacy Policy",
-        termsBtn: "Terms & Conditions",
-        closeBtn: "Close",
-        privacyTitle: "Privacy Policy",
-        privacyBody: "ShieldQuest stores your saved best score and display preferences locally in your browser. It never requests private keys, recovery passphrases, or sensitive credentials.",
-        termsTitle: "Terms & Conditions",
-        termsBody: "ShieldQuest is an interactive educational quiz application focused on digital security awareness, scam prevention, and ecosystem readiness."
-      },
-      ar: {
-        heroSubtitle: "اختبار تفاعلي من 5 مراحل حول الأمان الرقمي، مكافحة الاحتيال، أساسيات العملات الرقمية، وجاهزية منظومة Pi.",
-        piConnectedStatus: (user) => `مرتبط بـ Pi SDK • @${user}`,
-        piStandaloneStatus: "وضع الويب التجريبي • بديل Pi SDK نشط",
-        choosePaceTitle: "اختر وتيرة التحدي",
-        choosePaceSub: "حدد النمط المناسب لجلسة التدريب الحالية:",
-        quickModeTitle: "النمط السريع",
-        quickModeMeta: "10 أسئلة • مؤقت أسرع",
-        fullModeTitle: "النمط الكامل",
-        fullModeMeta: "25 سؤالاً فريداً • مؤقت قياسي",
-        resetBestBtn: "تصفير أعلى نتيجة محفوظة",
-        prevQuestionBtn: "رجوع →",
-        nextQuestionBtn: "التالي ←",
-        finishQuizBtn: "النتيجة ←",
-        accStepLabel: "الخطوة 1/4 — مراجعة الدقة",
-        accGradeHigh: "إتقان أمني متقدم",
-        accGradeMid: "تقدم جيد",
-        accGradeLow: "يحتاج إلى تدريب إضافي",
-        accDetail: (c, t, pct) => `أجبت عن <span class="ltr-inline">${c}</span> من <span class="ltr-inline">${t}</span> أسئلة بشكل صحيح (<span class="ltr-inline">${pct}%</span>) — التقدير: ${pct >= 75 ? "إتقان أمني متقدم" : pct >= 45 ? "تقدم جيد" : "يحتاج إلى تدريب إضافي"}.`,
-        toRatingBtn: "التالي: تقييمك أنت",
-        rateStepLabel: "الخطوة 2/4 — تقييمك أنت",
-        rateHeading: "اضغط على النجوم لتحديد تقييمك",
-        rateSub: "أنت من يختار التقييم بنفسك (من 0 إلى 5 نجوم):",
-        ratingNotSelected: "لم تختر تقييماً بعد — اضغط على أي نجمة بالأعلى",
-        ratingSelected: (r) => `التقييم الذي اخترته: ${r} من 5 نجوم`,
-        ratingOptions: [
-          "توعية مفيدة بالمحافظ ومكافحة الاحتيال",
-          "تسلسل تعليمي واضح عبر 5 مراحل",
-          "واجهة سلسة وسريعة الاستجابة",
-          "يستفيد من إضافة أسئلة تدريبية أكثر"
-        ],
-        saveRatingBtn: "تأكيد تقييمي والمتابعة",
-        backToScoreBtn: "العودة إلى النتيجة",
-        sumStepLabel: "الخطوة 3/4 — الملخص النهائي",
-        sumTitle: "ملخص الجلسة",
-        sumSub: "ملخص الأداء والتقييم الذي اخترته:",
-        sumCorrectLbl: "الإجابات الصحيحة",
-        sumPointsLbl: "إجمالي النقاط",
-        sumRatingLbl: "تقييمك المختار",
-        sumBestLbl: "أعلى نتيجة محفوظة",
-        sumReasonPrefix: "أبرز ما لفت انتباهك",
-        toCompletionBtn: "التالي: الختام",
-        playAgainBtn: "اللعب مجدداً",
-        doneStepLabel: "الخطوة 4/4 — الختام والتقدير",
-        doneTitle: "شكراً لمشاركتك في ShieldQuest",
-        doneMsg: (user, pct, pts) => `شكراً لمشاركتك يا <span class="ltr-inline">@${user}</span> في ShieldQuest. دقة الجولة: <span class="ltr-inline">${pct}%</span> (<span class="ltr-inline">${pts}</span> نقطة) — راجع الشروحات وجرّب جولة أخرى لتحسين نتيجتك.`,
-        startNewRoundBtn: "بدء جولة جديدة",
-        refreshBtn: "تحديث",
-        privacyBtn: "سياسة الخصوصية",
-        termsBtn: "الشروط والأحكام",
-        closeBtn: "إغلاق",
-        privacyTitle: "سياسة الخصوصية",
-        privacyBody: "يحتفظ ShieldQuest بأعلى نتيجة محفوظة وتفضيلات العرض محلياً في متصفحك، ولا يطلب إطلاقاً أي مفاتيح خاصة أو عبارات استرداد أو بيانات حساسة.",
-        termsTitle: "الشروط والأحكام",
-        termsBody: "ShieldQuest تطبيق اختبار تعليمي تفاعلي يهدف إلى تعزيز الوعي بالأمان الرقمي ومكافحة الاحتيال وفهم مفاهيم المنظومة."
-      }
-    };
+    const BADGES = [
+      { id: "beginner-guardian", name: "Beginner Guardian", desc: "إكمال أول جولة تدريبية في ShieldQuest." },
+      { id: "scam-spotter", name: "Scam Spotter", desc: "اكتشاف علامات الاحتيال بدقة 70% أو أكثر." },
+      { id: "wallet-protector", name: "Wallet Protector", desc: "اجتياز سيناريو حماية عبارة المحفظة بنجاح." },
+      { id: "phishing-hunter", name: "Phishing Hunter", desc: "اجتياز سيناريو الروابط والرسائل الاحتيالية بنجاح." },
+      { id: "pi-safety-master", name: "Pi Safety Master", desc: "تحقيق دقة 90% أو أكثر في الجولة." }
+    ];
 
-    const state = {
-      lang: "en",
-      soundOn: true,
-      lightTheme: false,
-      mode: "quick",
-      totalQuestions: 10,
-      questions: [],
-      answersHistory: [],
-      currentIndex: 0,
-      correctCount: 0,
-      totalPoints: 0,
-      timeLeft: 15,
-      timerId: null,
-      userRating: 0,
-      ratingReasonIndex: 0,
-      bestScore: loadBestScore(),
-      audioCtx: null,
-      piUsername: "Alaiadidifalah",
-      piSdkConnected: false
-    };
-
-    async function initPiIntegration() {
-      try {
-        if (window.Pi && typeof window.Pi.init === "function") {
-          window.Pi.init({ version: "2.0", sandbox: true });
-          if (typeof window.Pi.authenticate === "function") {
-            const auth = await window.Pi.authenticate(["username"], () => {});
-            if (auth && auth.user && auth.user.username) {
-              state.piUsername = String(auth.user.username).replace(/^@+/, "");
-              state.piSdkConnected = true;
-            }
-          }
-        }
-      } catch (_) {
-        state.piSdkConnected = false;
-      }
-      renderAll();
-    }
-
-    function getAudioContext() {
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (!AudioCtx) return null;
-      if (!state.audioCtx) {
-        state.audioCtx = new AudioCtx();
-      }
-      if (state.audioCtx.state === "suspended") {
-        state.audioCtx.resume().catch(() => {});
-      }
-      return state.audioCtx;
-    }
-
-    function renderTopIcons() {
-      const soundBtn = document.getElementById("soundToggleBtn");
-      soundBtn.innerHTML = state.soundOn
-        ? `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>`
-        : `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>`;
-
-      const themeBtn = document.getElementById("themeToggleBtn");
-      themeBtn.innerHTML = state.lightTheme
-        ? `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>`
-        : `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
-    }
-
-    function loadBestScore() {
-      const raw = localStorage.getItem(BEST_SCORE_STORAGE_KEY);
-      const parsed = raw !== null ? Number(raw) : 0;
-      return Number.isFinite(parsed) && parsed >= 0 ? Math.min(100, Math.round(parsed)) : 0;
-    }
-
-    function saveBestScoreIfHigher(accuracyPercent) {
-      const safePct = Math.max(0, Math.min(100, Math.round(accuracyPercent)));
-      if (safePct > state.bestScore) {
-        state.bestScore = safePct;
-      }
-      localStorage.setItem(BEST_SCORE_STORAGE_KEY, String(state.bestScore));
-      return state.bestScore;
-    }
-
-    function resetSavedBestScore() {
-      state.bestScore = 0;
-      localStorage.setItem(BEST_SCORE_STORAGE_KEY, "0");
-      renderAll();
-    }
-
-    function triggerAnswerGlow(isCorrect) {
-      const quizCard = document.getElementById("quizScreen");
-      quizCard.classList.remove("correct-lights-glow", "wrong-red-glow");
-      void quizCard.offsetWidth;
-      quizCard.classList.add(isCorrect ? "correct-lights-glow" : "wrong-red-glow");
-    }
-
-    function playCue(type) {
-      if (!state.soundOn) return;
-      try {
-        const ctx = getAudioContext();
-        if (!ctx) return;
-        const now = ctx.currentTime;
-
-        if (type === "intro") {
-          const introNotes = [440, 554.37, 659.25, 880];
-          introNotes.forEach((freq, i) => {
-            const osc = ctx.createOscillator();
-            const gain = ctx.createGain();
-            osc.type = "sine";
-            const tStart = now + i * 0.08;
-            osc.frequency.setValueAtTime(freq, tStart);
-            gain.gain.setValueAtTime(0.001, tStart);
-            gain.gain.linearRampToValueAtTime(0.08, tStart + 0.025);
-            gain.gain.exponentialRampToValueAtTime(0.001, tStart + 0.34);
-            osc.connect(gain);
-            gain.connect(ctx.destination);
-            osc.start(tStart);
-            osc.stop(tStart + 0.36);
-          });
-        } else if (type === "correct") {
-          const winNotes = [523.25, 659.25, 783.99, 1046.5];
-          winNotes.forEach((freq, idx) => {
-            const osc = ctx.createOscillator();
-            const gain = ctx.createGain();
-            osc.type = "triangle";
-            const tStart = now + idx * 0.075;
-            osc.frequency.setValueAtTime(freq, tStart);
-            gain.gain.setValueAtTime(0.001, tStart);
-            gain.gain.linearRampToValueAtTime(0.09, tStart + 0.02);
-            gain.gain.exponentialRampToValueAtTime(0.001, tStart + 0.32);
-            osc.connect(gain);
-            gain.connect(ctx.destination);
-            osc.start(tStart);
-            osc.stop(tStart + 0.34);
-          });
-        } else if (type === "wrong") {
-          const softWrong = [
-            { f: 349.23, start: 0, dur: 0.18 },
-            { f: 261.63, start: 0.16, dur: 0.28 }
-          ];
-          softWrong.forEach((step) => {
-            const osc = ctx.createOscillator();
-            const gain = ctx.createGain();
-            osc.type = "sine";
-            const t0 = now + step.start;
-            osc.frequency.setValueAtTime(step.f, t0);
-            osc.frequency.exponentialRampToValueAtTime(step.f * 0.9, t0 + step.dur);
-            gain.gain.setValueAtTime(0.001, t0);
-            gain.gain.linearRampToValueAtTime(0.085, t0 + 0.025);
-            gain.gain.exponentialRampToValueAtTime(0.001, t0 + step.dur);
-            osc.connect(gain);
-            gain.connect(ctx.destination);
-            osc.start(t0);
-            osc.stop(t0 + step.dur + 0.02);
-          });
-        } else {
-          const clickOsc = ctx.createOscillator();
-          const clickGain = ctx.createGain();
-          clickOsc.type = "sine";
-          clickOsc.frequency.setValueAtTime(580, now);
-          clickGain.gain.setValueAtTime(0.04, now);
-          clickGain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
-          clickOsc.connect(clickGain);
-          clickGain.connect(ctx.destination);
-          clickOsc.start(now);
-          clickOsc.stop(now + 0.08);
-        }
-      } catch (_) {}
-    }
-
-    function recalculateScoreFromHistory() {
-      let correct = 0;
-      let points = 0;
-      state.answersHistory.forEach((entry) => {
-        if (entry && entry.answered && entry.isCorrect) {
-          correct += 1;
-          points += entry.earnedPoints || 4;
-        }
-      });
-      state.correctCount = correct;
-      state.totalPoints = points;
-    }
-
-    function getStageForQuestion(questionNumberOneBased, totalCount) {
-      const clamped = Math.max(1, Math.min(totalCount, questionNumberOneBased));
-      const idx = Math.min(
-        STAGES_META.length - 1,
-        Math.floor(((clamped - 1) / totalCount) * STAGES_META.length)
-      );
-      const item = STAGES_META[idx];
-      const stageName = state.lang === "ar" ? item.ar : item.en;
-      return `Stage ${item.stage} • ${stageName}`;
-    }
-
-    function getAccuracyPercent() {
-      if (!state.totalQuestions) return 0;
-      return Math.round((state.correctCount / state.totalQuestions) * 100);
-    }
-
-    function getStarsCountFromAccuracy(pct) {
-      if (pct <= 0) return 0;
-      if (pct <= 20) return 1;
-      if (pct <= 40) return 2;
-      if (pct <= 60) return 3;
-      if (pct <= 80) return 4;
-      return 5;
-    }
-
-    function shuffleCopy(arr) {
-      const copy = arr.slice();
-      for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        const tmp = copy[i];
-        copy[i] = copy[j];
-        copy[j] = tmp;
-      }
-      return copy;
-    }
-
-    function buildQuestionsForMode(mode) {
-      const count = mode === "full" ? 25 : 10;
-      const shuffledPool = shuffleCopy(QUESTION_BANK);
-      const list = shuffledPool.slice(0, Math.min(count, shuffledPool.length));
-      return { count: list.length, list };
-    }
-
-    function startSession(mode) {
-      clearInterval(state.timerId);
-      const built = buildQuestionsForMode(mode);
-      state.mode = mode;
-      state.totalQuestions = built.count;
-      state.questions = built.list;
-      state.answersHistory = Array.from({ length: built.count }, () => ({
-        answered: false,
-        selectedIndex: null,
-        isCorrect: false,
-        earnedPoints: 0
-      }));
-      state.currentIndex = 0;
-      state.correctCount = 0;
-      state.totalPoints = 0;
-      state.userRating = 0;
-      state.ratingReasonIndex = 0;
-      state.timeLeft = mode === "full" ? 20 : 15;
-
-      showScreen("quizScreen");
-      renderQuestion();
-      playCue("intro");
-    }
-
-    function startTimerForCurrent() {
-      clearInterval(state.timerId);
-      const currentEntry = state.answersHistory[state.currentIndex];
-      if (currentEntry && currentEntry.answered) {
-        updateTimerLabel();
-        return;
-      }
-      updateTimerLabel();
-      state.timerId = setInterval(() => {
-        const entry = state.answersHistory[state.currentIndex];
-        if (!entry || entry.answered) {
-          clearInterval(state.timerId);
-          return;
-        }
-        state.timeLeft -= 1;
-        updateTimerLabel();
-        if (state.timeLeft <= 0) {
-          clearInterval(state.timerId);
-          handleOptionSelect(-1);
-        }
-      }, 1000);
-    }
-
-    function updateTimerLabel() {
-      document.getElementById("timerText").textContent = `${Math.max(0, state.timeLeft)}s`;
-    }
-
-    function renderQuestion() {
-      const t = UI_TEXT[state.lang];
-      const qObj = state.questions[state.currentIndex];
-      const entry = state.answersHistory[state.currentIndex];
-      const content = state.lang === "ar" ? qObj.ar : qObj.en;
-      const questionNum = state.currentIndex + 1;
-
-      if (!entry.answered) {
-        state.timeLeft = state.mode === "full" ? 20 : 15;
-      }
-
-      const pctProgress = (questionNum / state.totalQuestions) * 100;
-      document.getElementById("progressFill").style.width = `${pctProgress}%`;
-      document.getElementById("livePointsText").textContent = String(state.totalPoints);
-      document.getElementById("qCounterText").textContent = `${questionNum} / ${state.totalQuestions}`;
-      document.getElementById("stageBadgeText").textContent = getStageForQuestion(questionNum, state.totalQuestions);
-      updateTimerLabel();
-
-      document.getElementById("questionText").textContent = content.q;
-
-      const optionsContainer = document.getElementById("optionsContainer");
-      optionsContainer.innerHTML = "";
-      content.options.forEach((optText, idx) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "option-btn";
-        btn.textContent = optText;
-
-        if (entry.answered) {
-          btn.disabled = true;
-          if (idx === qObj.correct) {
-            btn.classList.add("correct");
-          } else if (idx === entry.selectedIndex) {
-            btn.classList.add("wrong");
-          }
-        } else {
-          btn.addEventListener("click", () => handleOptionSelect(idx));
-        }
-
-        optionsContainer.appendChild(btn);
-      });
-
-      const expBox = document.getElementById("explanationBox");
-      const nextBtn = document.getElementById("nextQuestionBtn");
-      const prevBtn = document.getElementById("prevQuestionBtn");
-
-      prevBtn.textContent = t.prevQuestionBtn;
-      prevBtn.disabled = state.currentIndex === 0;
-
-      if (entry.answered) {
-        expBox.textContent = content.explain;
-        expBox.classList.remove("hidden");
-        nextBtn.textContent =
-          questionNum === state.totalQuestions ? t.finishQuizBtn : t.nextQuestionBtn;
-        nextBtn.classList.remove("hidden");
-      } else {
-        expBox.classList.add("hidden");
-        expBox.textContent = "";
-        nextBtn.classList.add("hidden");
-        startTimerForCurrent();
-      }
-    }
-
-    function handleOptionSelect(selectedIndex) {
-      const entry = state.answersHistory[state.currentIndex];
-      if (!entry || entry.answered) return;
-
-      clearInterval(state.timerId);
-      const qObj = state.questions[state.currentIndex];
-      const content = state.lang === "ar" ? qObj.ar : qObj.en;
-      const isCorrect = selectedIndex === qObj.correct;
-      const earnedPoints = isCorrect ? 4 + Math.max(0, Math.floor(state.timeLeft / 5)) : 0;
-
-      state.answersHistory[state.currentIndex] = {
-        answered: true,
-        selectedIndex,
-        isCorrect,
-        earnedPoints
+    function loadState() {
+      const defaults = {
+        user: { username: "زائر PiNet", authenticated: false },
+        points: 0,
+        correctFlags: 0,
+        totalFlagChecks: 0,
+        streak: 1,
+        dailyAttempts: 3,
+        badges: [],
+        leaderboard: [
+          { username: "Pioneer_Amina", points: 1420, accuracy: "92%", rank: "Pi Safety Master" },
+          { username: "Tariq_Guard", points: 1180, accuracy: "86%", rank: "Wallet Protector" },
+          { username: "Nour_Pi", points: 940, accuracy: "81%", rank: "Scam Spotter" }
+        ]
       };
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        return saved ? { ...defaults, ...saved, user: { ...defaults.user, ...(saved.user || {}) } } : defaults;
+      } catch {
+        return defaults;
+      }
+    }
 
-      recalculateScoreFromHistory();
+    let state = loadState();
+    let sessionList = [];
+    let currentIndex = 0;
+    let selectedClueIds = new Set();
+    let practiceMode = false;
+    let sessionStats = { correct: 0, total: 0, walletOk: false, phishingOk: false };
 
-      const buttons = Array.from(document.querySelectorAll(".option-btn"));
-      buttons.forEach((btn, idx) => {
-        btn.disabled = true;
-        if (idx === qObj.correct) {
-          btn.classList.add("correct");
-        } else if (idx === selectedIndex) {
-          btn.classList.add("wrong");
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderHeaderAndHome();
+    }
+
+    function computeRank(points) {
+      if (points >= 1200) return "Pi Safety Master";
+      if (points >= 700) return "Wallet Protector";
+      if (points >= 300) return "Scam Spotter";
+      return "Beginner Guardian";
+    }
+
+    function renderHeaderAndHome() {
+      const acc = state.totalFlagChecks > 0
+        ? Math.round((state.correctFlags / state.totalFlagChecks) * 100) + "%"
+        : "0%";
+      document.getElementById("userNameDisplay").textContent = state.user.username;
+      document.getElementById("userRankDisplay").textContent = computeRank(state.points);
+      document.getElementById("userPointsDisplay").textContent = state.points;
+      document.getElementById("userAccuracyDisplay").textContent = acc;
+      document.getElementById("streakCount").textContent = state.streak;
+      document.getElementById("modeBadge").textContent = state.user.authenticated ? "Pi Authenticated" : "PiNet Preview";
+      document.getElementById("piLoginBtn").textContent = state.user.authenticated
+        ? `Pi: ${state.user.username}`
+        : "Sign in with Pi";
+    }
+
+    function navigate(viewName) {
+      ["home", "simulator", "report", "daily", "leaderboard"].forEach(v => {
+        document.getElementById("view-" + v).classList.toggle("hidden", v !== viewName);
+      });
+      if (viewName === "daily") renderDaily();
+      if (viewName === "leaderboard") renderLeaderboard();
+      renderHeaderAndHome();
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle("light-theme");
+    }
+
+    function toggleLang() {
+      const isEn = document.documentElement.lang === "en";
+      document.documentElement.lang = isEn ? "ar" : "en";
+      document.documentElement.dir = isEn ? "rtl" : "ltr";
+    }
+
+    async function signInWithPi() {
+      try {
+        if (window.Pi && typeof window.Pi.authenticate === "function") {
+          const scopes = ["username"];
+          const auth = await window.Pi.authenticate(scopes, () => {});
+          const piUser = auth?.user?.username || "Pi_Pioneer";
+          state.user = { username: piUser, authenticated: true };
+          saveState();
+          alert(`تم تسجيل الدخول عبر Pi: ${piUser}`);
+        } else {
+          const demoName = prompt("أدخل اسم مستخدم Pi للمعاينة (أو اتركه كما هو):", "Ayyad_Pi") || "Ayyad_Pi";
+          state.user = { username: demoName, authenticated: true };
+          saveState();
+        }
+      } catch {
+        alert("تعذّر إتمام تسجيل الدخول عبر Pi في هذه البيئة؛ يمكنك المتابعة في وضع PiNet.");
+      }
+    }
+
+    function startSimulator(isPractice) {
+      practiceMode = Boolean(isPractice);
+      sessionList = [...SCENARIOS]; // قائمة ثابتة الطول من 6 سيناريوهات بدون قفزات
+      currentIndex = 0;
+      sessionStats = { correct: 0, total: 0, walletOk: false, phishingOk: false };
+      document.getElementById("simTimerBadge").textContent = practiceMode ? "وضع تدريبي (بلا مؤقت)" : "تحدي السيناريوهات";
+      navigate("simulator");
+      renderScenario();
+    }
+
+    function renderScenario() {
+      const item = sessionList[currentIndex];
+      selectedClueIds = new Set();
+
+      document.getElementById("simCategoryTitle").textContent = `محاكي الاحتيال — ${item.type}`;
+      document.getElementById("simCounter").textContent = `${currentIndex + 1} / ${sessionList.length}`;
+      document.getElementById("simScenarioText").textContent = item.text;
+      document.getElementById("checkCluesBtn").classList.remove("hidden");
+      document.getElementById("nextScenarioBtn").classList.add("hidden");
+
+      const fb = document.getElementById("simFeedback");
+      fb.classList.add("hidden");
+      fb.innerHTML = "";
+
+      const listEl = document.getElementById("simCluesList");
+      listEl.innerHTML = "";
+      item.clues.forEach(clue => {
+        const div = document.createElement("div");
+        div.className = "clue-item";
+        div.dataset.id = clue.id;
+        div.innerHTML = `<input type="checkbox" /> <span>${clue.label}</span>`;
+        div.onclick = () => {
+          if (div.dataset.locked === "1") return;
+          if (selectedClueIds.has(clue.id)) {
+            selectedClueIds.delete(clue.id);
+            div.classList.remove("selected");
+            div.querySelector("input").checked = false;
+          } else {
+            selectedClueIds.add(clue.id);
+            div.classList.add("selected");
+            div.querySelector("input").checked = true;
+          }
+        };
+        listEl.appendChild(div);
+      });
+    }
+
+    function evaluateCurrentScenario() {
+      const item = sessionList[currentIndex];
+      let stepCorrect = 0;
+      let stepTotal = item.clues.length;
+
+      document.querySelectorAll("#simCluesList .clue-item").forEach(div => {
+        div.dataset.locked = "1";
+        const clue = item.clues.find(c => c.id === div.dataset.id);
+        const picked = selectedClueIds.has(clue.id);
+        const isRightDecision = picked === clue.isRedFlag;
+        if (isRightDecision) stepCorrect++;
+
+        div.classList.remove("selected");
+        if (clue.isRedFlag) {
+          div.classList.add("correct-flag");
+        } else if (picked && !clue.isRedFlag) {
+          div.classList.add("wrong-flag");
         }
       });
 
-      document.getElementById("livePointsText").textContent = String(state.totalPoints);
+      sessionStats.correct += stepCorrect;
+      sessionStats.total += stepTotal;
+      state.correctFlags += stepCorrect;
+      state.totalFlagChecks += stepTotal;
+      state.points += stepCorrect * 25;
 
-      triggerAnswerGlow(isCorrect);
-      playCue(isCorrect ? "correct" : "wrong");
+      const allFlagsCaught = item.clues.filter(c => c.isRedFlag).every(c => selectedClueIds.has(c.id));
+      const noFalseFlags = item.clues.filter(c => !c.isRedFlag).every(c => !selectedClueIds.has(c.id));
+      if (item.id === "scam-passphrase-03" && allFlagsCaught && noFalseFlags) sessionStats.walletOk = true;
+      if ((item.id === "scam-msg-01" || item.id === "scam-link-05") && allFlagsCaught && noFalseFlags) sessionStats.phishingOk = true;
 
-      const expBox = document.getElementById("explanationBox");
-      expBox.textContent = content.explain;
-      expBox.classList.remove("hidden");
+      const reasonsHtml = item.clues
+        .filter(c => c.isRedFlag)
+        .map(c => `<li><strong>${c.label}:</strong> ${c.reason}</li>`)
+        .join("");
 
-      const t = UI_TEXT[state.lang];
-      const nextBtn = document.getElementById("nextQuestionBtn");
-      nextBtn.textContent =
-        state.currentIndex + 1 === state.totalQuestions ? t.finishQuizBtn : t.nextQuestionBtn;
+      const fb = document.getElementById("simFeedback");
+      fb.classList.remove("hidden");
+      fb.innerHTML = `
+        <div><strong>نتيجة هذه الخطوة:</strong> <span class="ltr-num">${stepCorrect} / ${stepTotal}</span></div>
+        ${!(allFlagsCaught && noFalseFlags) ? `<p style="color:var(--red); margin:8px 0;">${item.wrongTip}</p>` : `<p style="color:var(--green); margin:8px 0;">أحسنت! حددت العلامات بدقة.</p>`}
+        <div><strong>شرح العلامات المشبوهة:</strong><ul>${reasonsHtml}</ul></div>
+      `;
+
+      document.getElementById("checkCluesBtn").classList.add("hidden");
+      const nextBtn = document.getElementById("nextScenarioBtn");
       nextBtn.classList.remove("hidden");
+      nextBtn.textContent = currentIndex + 1 < sessionList.length ? "السيناريو التالي" : "عرض التقرير الأمني";
+      saveState();
     }
 
-    function handlePrevQuestion() {
-      if (state.currentIndex <= 0) return;
-      clearInterval(state.timerId);
-      playCue("click");
-      state.currentIndex -= 1;
-      renderQuestion();
-    }
-
-    function handleNextQuestion() {
-      clearInterval(state.timerId);
-      playCue("click");
-      if (state.currentIndex + 1 < state.totalQuestions) {
-        state.currentIndex += 1;
-        renderQuestion();
+    function nextScenario() {
+      if (currentIndex + 1 < sessionList.length) {
+        currentIndex += 1;
+        renderScenario();
       } else {
-        recalculateScoreFromHistory();
-        const acc = getAccuracyPercent();
-        saveBestScoreIfHigher(acc);
-        showAccuracyScreen();
+        showReport();
       }
     }
 
-    function showScreen(screenId) {
-      const screens = [
-        "homeScreen",
-        "quizScreen",
-        "accuracyScreen",
-        "ratingScreen",
-        "summaryScreen",
-        "completionScreen"
-      ];
-      screens.forEach((id) => {
-        document.getElementById(id).classList.toggle("hidden", id !== screenId);
-      });
+    function awardBadge(badgeId) {
+      if (!state.badges.includes(badgeId)) state.badges.push(badgeId);
     }
 
-    function renderStarsDisplay(containerId, count, isInteractive, onPick) {
-      const container = document.getElementById(containerId);
+    function showReport() {
+      const pct = sessionStats.total > 0
+        ? Math.round((sessionStats.correct / sessionStats.total) * 100)
+        : 0;
+
+      awardBadge("beginner-guardian");
+      if (pct >= 70) awardBadge("scam-spotter");
+      if (sessionStats.walletOk) awardBadge("wallet-protector");
+      if (sessionStats.phishingOk) awardBadge("phishing-hunter");
+      if (pct >= 90) awardBadge("pi-safety-master");
+
+      const persona = pct >= 90 ? "حارس محفظة متمرس" : pct >= 70 ? "صياد تصيد يقظ" : "المبتدئ الحذر — يحتاج إلى تدريب إضافي";
+      const recommendation = pct >= 80
+        ? "أداؤك قوي؛ واصل التحدي اليومي للحفاظ على جاهزيتك أمام أساليب الاحتيال المتجددة."
+        : "ننصحك بمراجعة سيناريوهات عبارة الاسترداد والروابط المشبوهة، وتجنّب التسرع عند رسائل الطوارئ.";
+
+      if (state.user.authenticated) {
+        const existingIdx = state.leaderboard.findIndex(r => r.username === state.user.username);
+        const entry = {
+          username: state.user.username,
+          points: state.points,
+          accuracy: `${pct}%`,
+          rank: computeRank(state.points)
+        };
+        if (existingIdx >= 0) state.leaderboard[existingIdx] = entry;
+        else state.leaderboard.push(entry);
+      }
+
+      saveState();
+
+      document.getElementById("reportScore").textContent = `${pct}%`;
+      document.getElementById("reportPersona").textContent = persona;
+      document.getElementById("reportDetails").innerHTML = `
+        <p><strong>ملفك الأمني:</strong></p>
+        <ul>
+          <li>الدقة في هذه الجولة: <span class="ltr-num">${pct}%</span></li>
+          <li>حماية عبارة المحفظة: ${sessionStats.walletOk ? "جيدة" : "تحتاج إلى تركيز أكبر"}</li>
+          <li>كشف رسائل وروابط التصيد: ${sessionStats.phishingOk ? "جيد" : "يحتاج إلى مراجعة"}</li>
+          <li>التوصية: ${recommendation}</li>
+        </ul>
+      `;
+
+      document.getElementById("earnedBadgesList").innerHTML =
+        "<strong>الشارات المحققة:</strong><br>" +
+        state.badges.map(id => {
+          const b = BADGES.find(x => x.id === id);
+          return `<span class="badge-chip">${b ? b.name : id}</span>`;
+        }).join("");
+
+      navigate("report");
+    }
+
+    function renderDaily() {
+      const dailyItem = SCENARIOS[0];
+      document.getElementById("dailyScenarioText").textContent = dailyItem.text;
+      document.getElementById("dailyFeedback").classList.add("hidden");
+      const container = document.getElementById("dailyCluesList");
       container.innerHTML = "";
-      for (let i = 1; i <= 5; i++) {
-        const span = document.createElement("span");
-        span.className = `star-item ${i <= count ? "active" : ""} ${isInteractive ? "interactive" : ""}`;
-        span.textContent = "★";
-        if (isInteractive && typeof onPick === "function") {
-          span.addEventListener("click", () => onPick(i));
-        }
-        container.appendChild(span);
-      }
-    }
-
-    function populateRatingSelect() {
-      const t = UI_TEXT[state.lang];
-      const select = document.getElementById("ratingReasonSelect");
-      select.innerHTML = "";
-      t.ratingOptions.forEach((label, idx) => {
-        const opt = document.createElement("option");
-        opt.value = String(idx);
-        opt.textContent = label;
-        select.appendChild(opt);
+      dailyItem.clues.forEach(c => {
+        const label = document.createElement("label");
+        label.className = "clue-item";
+        label.innerHTML = `<input type="checkbox" value="${c.id}" /> <span>${c.label}</span>`;
+        container.appendChild(label);
       });
-      select.selectedIndex = Math.max(0, Math.min(state.ratingReasonIndex, select.options.length - 1));
     }
 
-    function updateRatingStatusUI() {
-      const t = UI_TEXT[state.lang];
-      const statusEl = document.getElementById("ratingChoiceStatus");
-      const saveBtn = document.getElementById("saveRatingBtn");
+    function submitDailyChallenge() {
+      const dailyItem = SCENARIOS[0];
+      const chosen = Array.from(document.querySelectorAll("#dailyCluesList input:checked")).map(i => i.value);
+      const expected = dailyItem.clues.filter(c => c.isRedFlag).map(c => c.id);
+      const isWin = chosen.length === expected.length && expected.every(id => chosen.includes(id));
 
-      if (state.userRating > 0) {
-        statusEl.textContent = t.ratingSelected(state.userRating);
-        saveBtn.disabled = false;
+      const fb = document.getElementById("dailyFeedback");
+      fb.classList.remove("hidden");
+      if (isWin) {
+        state.points += 100;
+        state.streak += 1;
+        saveState();
+        fb.innerHTML = `<strong style="color:var(--green);">ممتاز! أكملت التحدي اليومي بنجاح (+100 نقطة).</strong>`;
       } else {
-        statusEl.textContent = t.ratingNotSelected;
-        saveBtn.disabled = true;
+        fb.innerHTML = `<strong style="color:var(--red);">ليست كل العلامات مكتملة بعد.</strong><p>${dailyItem.wrongTip}</p>`;
       }
     }
 
-    function showAccuracyScreen() {
-      const t = UI_TEXT[state.lang];
-      const pct = getAccuracyPercent();
-      const stars = getStarsCountFromAccuracy(pct);
+    function renderLeaderboard() {
+      const sorted = [...state.leaderboard].sort((a, b) => b.points - a.points);
+      document.getElementById("leaderboardBody").innerHTML = sorted.map((row, idx) => `
+        <tr>
+          <td><span class="ltr-num">${idx + 1}</span></td>
+          <td>${row.username}</td>
+          <td><span class="ltr-num">${row.points}</span></td>
+          <td><span class="ltr-num">${row.accuracy}</span></td>
+          <td>${row.rank}</td>
+        </tr>
+      `).join("");
 
-      document.getElementById("accStepLabel").textContent = t.accStepLabel;
-      document.getElementById("accPercentText").textContent = `${pct}%`;
-
-      let gradeText = t.accGradeLow;
-      if (pct >= 75) gradeText = t.accGradeHigh;
-      else if (pct >= 45) gradeText = t.accGradeMid;
-
-      document.getElementById("accGradeText").textContent = gradeText;
-      document.getElementById("accDetailText").innerHTML = t.accDetail(
-        state.correctCount,
-        state.totalQuestions,
-        pct
-      );
-      renderStarsDisplay("accStarsRow", stars, false, null);
-      document.getElementById("toRatingBtn").textContent = t.toRatingBtn;
-
-      showScreen("accuracyScreen");
+      document.getElementById("allBadgesContainer").innerHTML = BADGES.map(b => {
+        const unlocked = state.badges.includes(b.id);
+        return `<div class="stat-box" style="margin-top:8px; opacity:${unlocked ? "1" : "0.65"};">
+          <strong>${b.name}</strong> ${unlocked ? '<span class="badge-chip">مفتوحة</span>' : '<span class="muted">(مقفلة)</span>'}
+          <div class="muted">${b.desc}</div>
+        </div>`;
+      }).join("");
     }
 
-    function showRatingScreen() {
-      const t = UI_TEXT[state.lang];
-      document.getElementById("rateStepLabel").textContent = t.rateStepLabel;
-      document.getElementById("rateHeadingText").textContent = t.rateHeading;
-      document.getElementById("rateSubText").textContent = t.rateSub;
-      populateRatingSelect();
-
-      const handleStarPick = (picked) => {
-        state.userRating = picked;
-        playCue("click");
-        renderStarsDisplay("rateStarsRow", state.userRating, true, handleStarPick);
-        updateRatingStatusUI();
-      };
-
-      renderStarsDisplay("rateStarsRow", state.userRating, true, handleStarPick);
-      updateRatingStatusUI();
-
-      document.getElementById("saveRatingBtn").textContent = t.saveRatingBtn;
-      document.getElementById("backToScoreBtn").textContent = t.backToScoreBtn;
-
-      showScreen("ratingScreen");
+    function resetHighScore() {
+      state.points = 0;
+      state.correctFlags = 0;
+      state.totalFlagChecks = 0;
+      state.badges = [];
+      saveState();
+      alert("تمت إعادة ضبط النقاط والشارات المحفوظة.");
     }
 
-    function showSummaryScreen() {
-      const t = UI_TEXT[state.lang];
-      const pct = getAccuracyPercent();
-      const best = saveBestScoreIfHigher(pct);
-      const reasonText = t.ratingOptions[state.ratingReasonIndex] || t.ratingOptions[0];
-
-      document.getElementById("sumStepLabel").textContent = t.sumStepLabel;
-      document.getElementById("sumTitleText").textContent = t.sumTitle;
-      document.getElementById("sumSubText").textContent = t.sumSub;
-
-      document.getElementById("sumCorrectVal").textContent = `${state.correctCount} / ${state.totalQuestions}`;
-      document.getElementById("sumCorrectLbl").textContent = t.sumCorrectLbl;
-
-      document.getElementById("sumPointsVal").textContent = String(state.totalPoints);
-      document.getElementById("sumPointsLbl").textContent = t.sumPointsLbl;
-
-      document.getElementById("sumRatingVal").textContent = `${state.userRating} / 5`;
-      document.getElementById("sumRatingLbl").textContent = t.sumRatingLbl;
-
-      document.getElementById("sumBestVal").textContent = `${best}%`;
-      document.getElementById("sumBestLbl").textContent = t.sumBestLbl;
-
-      document.getElementById("sumReasonBox").innerHTML = `${t.sumReasonPrefix}: <strong>${reasonText}</strong>`;
-
-      document.getElementById("toCompletionBtn").textContent = t.toCompletionBtn;
-      document.getElementById("playAgainFromSummaryBtn").textContent = t.playAgainBtn;
-
-      showScreen("summaryScreen");
+    if (window.Pi && typeof window.Pi.init === "function") {
+      try {
+        window.Pi.init({ version: "2.0", sandbox: true });
+      } catch {}
     }
 
-    function showCompletionScreen() {
-      const t = UI_TEXT[state.lang];
-      const pct = getAccuracyPercent();
-
-      document.getElementById("doneStepLabel").textContent = t.doneStepLabel;
-      document.getElementById("doneTitleText").textContent = t.doneTitle;
-      document.getElementById("doneMessageBox").innerHTML = t.doneMsg(
-        state.piUsername,
-        pct,
-        state.totalPoints
-      );
-      document.getElementById("startNewRoundBtn").textContent = t.startNewRoundBtn;
-
-      showScreen("completionScreen");
-    }
-
-    function openLegalModal(kind) {
-      const t = UI_TEXT[state.lang];
-      const isPrivacy = kind === "privacy";
-      document.getElementById("legalModalTitle").textContent = isPrivacy ? t.privacyTitle : t.termsTitle;
-      document.getElementById("legalModalBody").textContent = isPrivacy ? t.privacyBody : t.termsBody;
-      document.getElementById("closeLegalModalBtn").textContent = t.closeBtn;
-      document.getElementById("legalModalBackdrop").classList.remove("hidden");
-    }
-
-    function closeLegalModal() {
-      document.getElementById("legalModalBackdrop").classList.add("hidden");
-    }
-
-    function applyLanguageAndTheme() {
-      const isAr = state.lang === "ar";
-      document.documentElement.lang = isAr ? "ar" : "en";
-      document.documentElement.dir = isAr ? "rtl" : "ltr";
-      document.body.classList.toggle("light-theme", state.lightTheme);
-
-      renderTopIcons();
-
-      const t = UI_TEXT[state.lang];
-      document.getElementById("heroSubtitle").textContent = t.heroSubtitle;
-      document.getElementById("piStatusText").textContent = state.piSdkConnected
-        ? t.piConnectedStatus(state.piUsername)
-        : t.piStandaloneStatus;
-      document.getElementById("piStatusDot").classList.toggle("connected", state.piSdkConnected);
-      document.getElementById("footerPiHandle").textContent = `@${state.piUsername}`;
-
-      document.getElementById("choosePaceTitle").textContent = t.choosePaceTitle;
-      document.getElementById("choosePaceSub").textContent = t.choosePaceSub;
-      document.getElementById("quickModeTitle").textContent = t.quickModeTitle;
-      document.getElementById("quickModeMeta").textContent = t.quickModeMeta;
-      document.getElementById("fullModeTitle").textContent = t.fullModeTitle;
-      document.getElementById("fullModeMeta").textContent = t.fullModeMeta;
-      document.getElementById("resetBestBtn").textContent = `${t.resetBestBtn} (${state.bestScore}%)`;
-
-      document.getElementById("refreshAppBtn").textContent = t.refreshBtn;
-      document.getElementById("privacyBtn").textContent = t.privacyBtn;
-      document.getElementById("termsBtn").textContent = t.termsBtn;
-      document.getElementById("closeLegalModalBtn").textContent = t.closeBtn;
-    }
-
-    function renderAll() {
-      applyLanguageAndTheme();
-      if (!document.getElementById("quizScreen").classList.contains("hidden")) {
-        renderQuestion();
-      } else if (!document.getElementById("accuracyScreen").classList.contains("hidden")) {
-        showAccuracyScreen();
-      } else if (!document.getElementById("ratingScreen").classList.contains("hidden")) {
-        showRatingScreen();
-      } else if (!document.getElementById("summaryScreen").classList.contains("hidden")) {
-        showSummaryScreen();
-      } else if (!document.getElementById("completionScreen").classList.contains("hidden")) {
-        showCompletionScreen();
-      }
-    }
-
-    document.getElementById("soundToggleBtn").addEventListener("click", () => {
-      state.soundOn = !state.soundOn;
-      playCue("click");
-      applyLanguageAndTheme();
-    });
-
-    document.getElementById("langToggleBtn").addEventListener("click", () => {
-      state.lang = state.lang === "en" ? "ar" : "en";
-      playCue("click");
-      renderAll();
-    });
-
-    document.getElementById("themeToggleBtn").addEventListener("click", () => {
-      state.lightTheme = !state.lightTheme;
-      playCue("click");
-      applyLanguageAndTheme();
-    });
-
-    document.getElementById("ratingReasonSelect").addEventListener("change", (e) => {
-      const idx = Number(e.target.value);
-      state.ratingReasonIndex = Number.isFinite(idx) && idx >= 0 ? idx : 0;
-    });
-
-    document.getElementById("quickModeBtn").addEventListener("click", () => startSession("quick"));
-    document.getElementById("fullModeBtn").addEventListener("click", () => startSession("full"));
-    document.getElementById("resetBestBtn").addEventListener("click", () => {
-      playCue("click");
-      resetSavedBestScore();
-    });
-
-    document.getElementById("prevQuestionBtn").addEventListener("click", handlePrevQuestion);
-    document.getElementById("nextQuestionBtn").addEventListener("click", handleNextQuestion);
-
-    document.getElementById("toRatingBtn").addEventListener("click", () => {
-      playCue("click");
-      showRatingScreen();
-    });
-
-    document.getElementById("saveRatingBtn").addEventListener("click", () => {
-      if (state.userRating <= 0) return;
-      const select = document.getElementById("ratingReasonSelect");
-      const idx = Number(select.value);
-      state.ratingReasonIndex = Number.isFinite(idx) && idx >= 0 ? idx : 0;
-      playCue("click");
-      showSummaryScreen();
-    });
-
-    document.getElementById("backToScoreBtn").addEventListener("click", () => {
-      playCue("click");
-      showAccuracyScreen();
-    });
-
-    document.getElementById("toCompletionBtn").addEventListener("click", () => {
-      playCue("click");
-      showCompletionScreen();
-    });
-
-    document.getElementById("playAgainFromSummaryBtn").addEventListener("click", () => {
-      startSession(state.mode);
-    });
-
-    document.getElementById("startNewRoundBtn").addEventListener("click", () => {
-      playCue("click");
-      showScreen("homeScreen");
-      renderAll();
-    });
-
-    document.getElementById("refreshAppBtn").addEventListener("click", () => {
-      clearInterval(state.timerId);
-      playCue("click");
-      showScreen("homeScreen");
-      renderAll();
-    });
-
-    document.getElementById("privacyBtn").addEventListener("click", () => {
-      playCue("click");
-      openLegalModal("privacy");
-    });
-
-    document.getElementById("termsBtn").addEventListener("click", () => {
-      playCue("click");
-      openLegalModal("terms");
-    });
-
-    document.getElementById("closeLegalModalBtn").addEventListener("click", () => {
-      playCue("click");
-      closeLegalModal();
-    });
-
-    document.getElementById("legalModalBackdrop").addEventListener("click", (e) => {
-      if (e.target === e.currentTarget) {
-        closeLegalModal();
-      }
-    });
-
-    renderAll();
-    initPiIntegration();
+    renderHeaderAndHome();
   </script>
 </body>
 </html>
