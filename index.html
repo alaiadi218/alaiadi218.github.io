@@ -873,7 +873,7 @@
   </section>
 
   <script>
-    const STORAGE_KEY = "shieldquest_pi_v12";
+    const STORAGE_KEY = "shieldquest_pi_v13";
     const BACKEND_URL = (window.SHIELDQUEST_BACKEND_URL || "").replace(/\/+$/, "");
 
     const I18N = {
@@ -881,10 +881,11 @@
         tagline: "درّب نفسك على اكتشاف الاحتيال وحماية حسابك ومحفظتك داخل مجتمع <span class=\"ltr\">Pi</span>.",
         startBtn: "ابدأ التحدي الآن",
         supporterBtn: "فتح شارة حارس Pi الداعم (1 Pi)",
+        supporterProcessingBtn: "جاري التحضير للدفع...",
         supporterActiveBtn: "شارة حارس Pi الداعم مفعّلة ✓",
         supporterBadgeText: "حارس Pi داعم",
         supporterUnlockedMsg: "تم فتح شارة حارس Pi الداعم وإضافة +150 نقطة بنجاح.",
-        paymentErrorMsg: "تعذّر إتمام الدفع حالياً — تحقق من إعدادات التطبيق في Pi Developer Portal أو مسار الخادم.",
+        paymentErrorMsg: "تعذّر إتمام الدفع — يتطلب تأكيد الموافقة والإكمال من الخادم (Backend) وإعدادات Pi Developer Portal.",
         paymentCancelledMsg: "تم إلغاء عملية الدفع.",
         authErrorMsg: "تعذّر تسجيل الدخول عبر Pi حالياً — تأكد من فتح التطبيق داخل Pi Browser.",
         menuTitle: "اختر وجهتك",
@@ -932,10 +933,11 @@
         tagline: "Train yourself to spot scams and protect your account and wallet inside the <span class=\"ltr\">Pi</span> community.",
         startBtn: "Start Challenge Now",
         supporterBtn: "Unlock Pi Supporter Badge (1 Pi)",
+        supporterProcessingBtn: "Preparing payment...",
         supporterActiveBtn: "Pi Supporter Badge Active ✓",
         supporterBadgeText: "Pi Supporter",
         supporterUnlockedMsg: "Pi Supporter Badge unlocked (+150 pts).",
-        paymentErrorMsg: "Could not complete the payment right now — check Pi Developer Portal app settings or backend flow.",
+        paymentErrorMsg: "Could not complete payment — requires backend server approval/completion and Pi Developer Portal setup.",
         paymentCancelledMsg: "Payment was cancelled.",
         authErrorMsg: "Could not sign in with Pi right now — make sure you are inside Pi Browser.",
         menuTitle: "Choose Your Path",
@@ -1409,6 +1411,7 @@
     let dailyCheckedToday = false;
     let userName = "";
     let supporterBadge = false;
+    let paymentBusy = false;
     let currentPage = "home";
     let toastTimer = null;
 
@@ -1451,6 +1454,7 @@
       try {
         const raw =
           localStorage.getItem(STORAGE_KEY) ||
+          localStorage.getItem("shieldquest_pi_v12") ||
           localStorage.getItem("shieldquest_pi_v11") ||
           localStorage.getItem("shieldquest_pi_v10") ||
           localStorage.getItem("shieldquest_pi_v9") ||
@@ -1506,6 +1510,7 @@
       dailyCheckedToday = false;
       userName = "";
       supporterBadge = false;
+      paymentBusy = false;
       simAnswers = {};
       saveState();
       showToast(I18N[lang].resetDoneMsg);
@@ -1606,8 +1611,16 @@
       supPill.classList.toggle("hidden", !supporterBadge);
 
       const supBtn = document.getElementById("supporterBtn");
-      supBtn.textContent = supporterBadge ? I18N[lang].supporterActiveBtn : I18N[lang].supporterBtn;
-      supBtn.disabled = supporterBadge;
+      if (supporterBadge) {
+        supBtn.textContent = I18N[lang].supporterActiveBtn;
+        supBtn.disabled = true;
+      } else if (paymentBusy) {
+        supBtn.textContent = I18N[lang].supporterProcessingBtn;
+        supBtn.disabled = true;
+      } else {
+        supBtn.textContent = I18N[lang].supporterBtn;
+        supBtn.disabled = false;
+      }
     }
 
     function syncVisualControls() {
@@ -1890,7 +1903,7 @@
     }
 
     function revealAppreciationList() {
-      if (!userStars) return;
+      if (typeof userStars !== "number") return;
       playTone("ok");
       showThankCard = true;
       renderSummary();
@@ -2072,7 +2085,9 @@
     }
 
     async function callPiBackend(path, payload) {
-      if (!BACKEND_URL) return null;
+      if (!BACKEND_URL) {
+        throw new Error(I18N[lang].paymentErrorMsg);
+      }
       const res = await fetch(`${BACKEND_URL}${path}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -2108,11 +2123,14 @@
     }
 
     async function unlockSupporterBadge() {
-      if (supporterBadge) return;
+      if (supporterBadge || paymentBusy) return;
       if (!window.Pi || typeof window.Pi.createPayment !== "function") {
         showToast(I18N[lang].piNeedBrowser);
         return;
       }
+
+      paymentBusy = true;
+      updateGreenProgressIndicator();
 
       try {
         if (typeof window.Pi.init === "function") {
@@ -2136,25 +2154,27 @@
           },
           {
             onReadyForServerApproval: async function (paymentId) {
-              if (BACKEND_URL) {
-                await callPiBackend("/api/pi/approve", { paymentId });
-              }
+              await callPiBackend("/api/pi/approve", { paymentId });
             },
             onReadyForServerCompletion: async function (paymentId, txid) {
-              if (BACKEND_URL) {
-                await callPiBackend("/api/pi/complete", { paymentId, txid });
-              }
+              await callPiBackend("/api/pi/complete", { paymentId, txid });
               completeBadgeReward();
             },
             onCancel: function () {
+              paymentBusy = false;
+              updateGreenProgressIndicator();
               showToast(I18N[lang].paymentCancelledMsg);
             },
             onError: function () {
+              paymentBusy = false;
+              updateGreenProgressIndicator();
               showToast(I18N[lang].paymentErrorMsg);
             }
           }
         );
       } catch {
+        paymentBusy = false;
+        updateGreenProgressIndicator();
         showToast(I18N[lang].paymentErrorMsg);
       }
     }
