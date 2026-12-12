@@ -15,10 +15,10 @@
       --gold: #f5b942;
       --gold-soft: rgba(245, 185, 66, 0.14);
       --green: #22c55e;
-      --green-soft: rgba(34, 197, 94, 0.14);
+      --green-soft: rgba(34, 197, 94, 0.15);
       --red: #ef4444;
-      --red-soft: rgba(239, 68, 68, 0.14);
-      --border: rgba(255, 255, 255, 0.1);
+      --red-soft: rgba(239, 68, 68, 0.15);
+      --border: rgba(255, 255, 255, 0.11);
     }
 
     body.light-theme {
@@ -56,12 +56,13 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 16px;
+      padding: 12px 14px;
       border-bottom: 1px solid var(--border);
       background: var(--surface);
       position: sticky;
       top: 0;
       z-index: 20;
+      gap: 8px;
     }
 
     .icon-group {
@@ -70,60 +71,56 @@
       gap: 8px;
     }
 
-    .icon-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
+    .icon-only-btn {
+      width: 40px;
+      height: 40px;
+      border: none;
+      background: transparent;
       color: var(--text);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      font-size: 1rem;
-      transition: 0.15s ease;
+      padding: 0;
+      border-radius: 10px;
+      transition: transform 0.15s ease, color 0.15s ease, background 0.15s ease;
     }
 
-    .icon-btn:hover {
-      border-color: var(--gold);
+    .icon-only-btn:hover {
+      color: var(--gold);
+      background: var(--gold-soft);
       transform: translateY(-1px);
     }
 
-    .pill-btn {
+    .pi-btn {
       height: 38px;
-      padding: 0 12px;
+      padding: 0 14px;
       border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      font-weight: 700;
-      font-size: 0.82rem;
-      cursor: pointer;
-    }
-
-    .pill-btn.gold {
+      border: none;
       background: var(--gold);
       color: #0b0f17;
-      border-color: var(--gold);
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      white-space: nowrap;
     }
 
     .screen {
-      max-width: 720px;
+      max-width: 700px;
       margin: 0 auto;
-      padding: 24px 16px 48px;
+      padding: 22px 14px 56px;
     }
 
     .hidden { display: none !important; }
 
     .hero-center {
       text-align: center;
-      padding: 28px 16px;
+      padding: 24px 12px;
     }
 
     .logo-mark {
-      width: 76px;
-      height: 76px;
+      width: 78px;
+      height: 78px;
       margin: 0 auto 14px;
       border-radius: 22px;
       background: var(--gold-soft);
@@ -136,37 +133,37 @@
 
     .app-title {
       margin: 0;
-      font-size: 1.65rem;
+      font-size: 1.7rem;
       font-weight: 800;
-      letter-spacing: -0.02em;
     }
 
     .hero-quote {
       margin: 14px auto 24px;
-      max-width: 540px;
-      font-size: 1.05rem;
+      max-width: 520px;
+      font-size: 1.06rem;
       font-weight: 600;
       color: var(--gold);
+      line-height: 1.75;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 20px;
+      padding: 18px;
     }
 
     .choice-card {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
       width: 100%;
-      text-align: right;
+      text-align: start;
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 16px;
+      padding: 15px 16px;
       color: var(--text);
       cursor: pointer;
       margin-bottom: 12px;
@@ -178,37 +175,21 @@
       background: var(--gold-soft);
     }
 
-    .nav-bar {
+    .page-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
+      gap: 10px;
     }
-
-    .arrow-btn {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      font-size: 1.15rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .arrow-btn:hover { border-color: var(--gold); }
 
     .scenario-box {
       background: var(--surface-2);
       border-inline-start: 4px solid var(--gold);
       border-radius: 12px;
       padding: 14px 16px;
-      margin: 14px 0;
-      line-height: 1.7;
+      margin: 12px 0 14px;
+      line-height: 1.75;
     }
 
     .clue-row {
@@ -221,6 +202,13 @@
       background: var(--surface-2);
       margin-bottom: 10px;
       cursor: pointer;
+    }
+
+    .clue-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--gold);
+      flex-shrink: 0;
     }
 
     .clue-row.selected {
@@ -259,6 +247,37 @@
       border: 1px solid var(--border);
     }
 
+    .bottom-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .nav-action-btn {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .nav-action-btn:hover {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+    }
+
     .table-wrap { overflow-x: auto; }
 
     table {
@@ -274,22 +293,45 @@
       white-space: nowrap;
     }
 
-    .muted { color: var(--muted); font-size: 0.9rem; }
+    .muted { color: var(--muted); font-size: 0.88rem; }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="icon-group">
-      <button type="button" class="icon-btn" id="soundBtn" title="الصوت" onclick="toggleSound()">🔊</button>
-      <button type="button" class="icon-btn" id="themeBtn" title="الوضع الليلي / النهاري" onclick="toggleTheme()">🌙</button>
-      <button type="button" class="pill-btn" onclick="toggleLang()"><span class="ltr">AR / EN</span></button>
+      <!-- أيقونة الصوت -->
+      <button type="button" class="icon-only-btn" id="soundBtn" aria-label="Sound" onclick="toggleSound()">
+        <svg id="soundIconSvg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path id="soundWave1" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path id="soundWave2" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+      </button>
+
+      <!-- أيقونة الوضع الليلي / النهاري -->
+      <button type="button" class="icon-only-btn" id="themeBtn" aria-label="Theme" onclick="toggleTheme()">
+        <svg id="themeIconSvg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+
+      <!-- أيقونة اللغة بدون نص أو دائرة -->
+      <button type="button" class="icon-only-btn" id="langBtn" aria-label="Language" onclick="toggleLang()">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="9"></circle>
+          <path d="M3 12h18"></path>
+          <path d="M12 3a14 14 0 0 1 0 18"></path>
+          <path d="M12 3a14 14 0 0 0 0 18"></path>
+        </svg>
+      </button>
     </div>
+
     <div class="icon-group">
-      <button type="button" class="pill-btn gold" id="piBtn" onclick="signInWithPi()"><span class="ltr">Sign in with Pi</span></button>
+      <button type="button" class="pi-btn" id="piBtn" onclick="signInWithPi()"><span class="ltr">Sign in with Pi</span></button>
     </div>
   </header>
 
-  <!-- الصفحة 1: واجهة البداية الحديثة -->
+  <!-- الصفحة 1: واجهة البداية -->
   <section id="page-home" class="screen">
     <div class="hero-center">
       <div class="logo-mark" aria-hidden="true">
@@ -300,85 +342,105 @@
       </div>
       <h1 class="app-title"><span class="ltr">ShieldQuest</span></h1>
       <p class="muted" style="margin:4px 0 0;"><span class="ltr">Pi Safety Academy</span></p>
-      <p class="hero-quote">درّب نفسك على اكتشاف الاحتيال وحماية حسابك ومحفظتك داخل مجتمع <span class="ltr">Pi</span>.</p>
-      <button type="button" class="primary-btn" onclick="playTone('click'); goPage('menu')">ابدأ الآن ←</button>
+      <p class="hero-quote" id="heroTagline"></p>
+      <button type="button" class="primary-btn" id="startBtn" onclick="playTone('click'); goPage('menu')"></button>
     </div>
   </section>
 
-  <!-- الصفحة 2: اختيار المسار صفحة بصفحة -->
+  <!-- الصفحة 2: اختيار المسار -->
   <section id="page-menu" class="screen hidden">
-    <div class="nav-bar">
-      <button type="button" class="arrow-btn" title="رجوع" onclick="playTone('click'); goPage('home')">→</button>
-      <strong>اختر وجهتك</strong>
-      <span class="muted" id="userTag">زائر <span class="ltr">PiNet</span></span>
+    <div class="page-head">
+      <strong id="menuTitle"></strong>
+      <span class="muted" id="userTag"></span>
     </div>
 
     <div class="card">
       <button type="button" class="choice-card" onclick="playTone('click'); startSimulatorPage()">
         <div>
-          <strong>محاكي الاحتيال التفاعلي</strong>
-          <div class="muted">اكتشف علامات الاحتيال في 6 سيناريوهات واقعية</div>
+          <strong id="menuSimTitle"></strong>
+          <div class="muted" id="menuSimDesc"></div>
         </div>
-        <span>←</span>
+        <span id="menuArrow1">←</span>
       </button>
 
       <button type="button" class="choice-card" onclick="playTone('click'); goPage('daily')">
         <div>
-          <strong>التحدي اليومي</strong>
+          <strong id="menuDailyTitle"></strong>
           <div class="muted"><span class="ltr">Daily Shield Challenge</span></div>
         </div>
-        <span>←</span>
+        <span id="menuArrow2">←</span>
       </button>
 
       <button type="button" class="choice-card" onclick="playTone('click'); goPage('board')">
         <div>
-          <strong>لوحة الترتيب والشارات</strong>
+          <strong id="menuBoardTitle"></strong>
           <div class="muted"><span class="ltr">Pi Safety Guardians</span></div>
         </div>
-        <span>←</span>
+        <span id="menuArrow3">←</span>
+      </button>
+    </div>
+
+    <div class="bottom-nav">
+      <button type="button" class="nav-action-btn" onclick="playTone('click'); goPage('home')">
+        <span id="backArrowMenu">→</span>
+        <span id="backLabelMenu"></span>
       </button>
     </div>
   </section>
 
   <!-- الصفحة 3: محاكي الاحتيال -->
   <section id="page-sim" class="screen hidden">
-    <div class="nav-bar">
-      <button type="button" class="arrow-btn" title="رجوع" onclick="playTone('click'); goPage('menu')">→</button>
+    <div class="page-head">
+      <div class="muted" id="simTypeTitle"></div>
       <strong id="simStepLabel" class="ltr">1 / 6</strong>
-      <button type="button" class="arrow-btn" title="التالي" onclick="playTone('click'); stepScenario()">←</button>
     </div>
 
     <div class="card">
-      <div class="muted" id="simTypeTitle"></div>
       <div class="scenario-box" id="simText"></div>
       <div id="simClues"></div>
-      <button type="button" class="primary-btn" id="simCheckBtn" onclick="checkSim()">تحقق</button>
+      <button type="button" class="primary-btn" id="simCheckBtn" onclick="checkSim()"></button>
       <div id="simFb" class="feedback hidden"></div>
+    </div>
+
+    <div class="bottom-nav">
+      <button type="button" class="nav-action-btn" onclick="playTone('click'); goPage('menu')">
+        <span id="backArrowSim">→</span>
+        <span id="backLabelSim"></span>
+      </button>
+      <button type="button" class="nav-action-btn" onclick="playTone('click'); stepScenario()">
+        <span id="nextLabelSim"></span>
+        <span id="nextArrowSim">←</span>
+      </button>
     </div>
   </section>
 
   <!-- الصفحة 4: التحدي اليومي -->
   <section id="page-daily" class="screen hidden">
-    <div class="nav-bar">
-      <button type="button" class="arrow-btn" title="رجوع" onclick="playTone('click'); goPage('menu')">→</button>
-      <strong>التحدي اليومي</strong>
-      <span class="muted">سلسلة: <strong class="ltr" id="streakVal">1</strong></span>
+    <div class="page-head">
+      <strong id="dailyPageTitle"></strong>
+      <span class="muted"><span id="streakPrefix"></span> <strong class="ltr" id="streakVal">1</strong></span>
     </div>
 
     <div class="card">
       <div class="scenario-box" id="dailyText"></div>
       <div id="dailyClues"></div>
-      <button type="button" class="primary-btn" onclick="submitDaily()">تأكيد التحدي</button>
+      <button type="button" class="primary-btn" id="dailyConfirmBtn" onclick="submitDaily()"></button>
       <div id="dailyFb" class="feedback hidden"></div>
+    </div>
+
+    <div class="bottom-nav">
+      <button type="button" class="nav-action-btn" onclick="playTone('click'); goPage('menu')">
+        <span id="backArrowDaily">→</span>
+        <span id="backLabelDaily"></span>
+      </button>
     </div>
   </section>
 
   <!-- الصفحة 5: لوحة الترتيب -->
   <section id="page-board" class="screen hidden">
-    <div class="nav-bar">
-      <button type="button" class="arrow-btn" title="رجوع" onclick="playTone('click'); goPage('menu')">→</button>
+    <div class="page-head">
       <strong><span class="ltr">Pi Safety Guardians</span></strong>
-      <span class="muted">النقاط: <strong class="ltr" id="ptsVal">0</strong></span>
+      <span class="muted"><span id="ptsPrefix"></span> <strong class="ltr" id="ptsVal">0</strong></span>
     </div>
 
     <div class="card table-wrap">
@@ -386,131 +448,315 @@
         <thead>
           <tr>
             <th>#</th>
-            <th>الاسم</th>
-            <th>النقاط</th>
-            <th>الدقة</th>
+            <th id="thName"></th>
+            <th id="thPts"></th>
+            <th id="thAcc"></th>
           </tr>
         </thead>
         <tbody id="boardBody"></tbody>
       </table>
     </div>
+
+    <div class="bottom-nav">
+      <button type="button" class="nav-action-btn" onclick="playTone('click'); goPage('menu')">
+        <span id="backArrowBoard">→</span>
+        <span id="backLabelBoard"></span>
+      </button>
+    </div>
   </section>
 
   <script>
+    const I18N = {
+      ar: {
+        tagline: "درّب نفسك على اكتشاف الاحتيال وحماية حسابك ومحفظتك داخل مجتمع <span class=\"ltr\">Pi</span>.",
+        startBtn: "ابدأ الآن",
+        menuTitle: "اختر وجهتك",
+        guest: "زائر <span class=\"ltr\">PiNet</span>",
+        simTitle: "محاكي الاحتيال التفاعلي",
+        simDesc: "اكتشف علامات الاحتيال في 6 سيناريوهات واقعية",
+        dailyTitle: "التحدي اليومي",
+        boardTitle: "لوحة الترتيب والشارات",
+        back: "راجع",
+        next: "التالي",
+        check: "تحقق",
+        confirm: "تأكيد التحدي",
+        streakPrefix: "السلسلة:",
+        ptsPrefix: "النقاط:",
+        thName: "الاسم",
+        thPts: "النقاط",
+        thAcc: "الدقة",
+        accLabel: "الدقة:",
+        okMsg: "إجابة صحيحة ودقيقة.",
+        badMsg: "إجابة خاطئة أو غير مكتملة.",
+        dailyWin: "أحسنت! تم إنجاز التحدي اليومي.",
+        dailyFail: "راجع العلامات المشبوهة."
+      },
+      en: {
+        tagline: "Train yourself to spot scams and protect your account and wallet inside the <span class=\"ltr\">Pi</span> community.",
+        startBtn: "Start Now",
+        menuTitle: "Choose Your Path",
+        guest: "<span class=\"ltr\">PiNet</span> Guest",
+        simTitle: "Interactive Scam Simulator",
+        simDesc: "Spot scam signals across 6 real-world scenarios",
+        dailyTitle: "Daily Challenge",
+        boardTitle: "Leaderboard & Badges",
+        back: "Back",
+        next: "Next",
+        check: "Check",
+        confirm: "Submit Challenge",
+        streakPrefix: "Streak:",
+        ptsPrefix: "Points:",
+        thName: "User",
+        thPts: "Points",
+        thAcc: "Accuracy",
+        accLabel: "Accuracy:",
+        okMsg: "Correct and accurate.",
+        badMsg: "Incorrect or incomplete.",
+        dailyWin: "Great job! Daily challenge completed.",
+        dailyFail: "Review the suspicious clues."
+      }
+    };
+
     const SCENARIOS = [
       {
-        type: "رسالة احتيالية",
-        text: "مرحبًا، نحن من فريق دعم Pi. تم تعليق حسابك مؤقتًا. اضغط هنا خلال 10 دقائق لتأكيد محفظتك.",
+        type: { ar: "رسالة احتيالية", en: "Scam Message" },
+        text: {
+          ar: "مرحبًا، نحن من فريق دعم Pi. تم تعليق حسابك مؤقتًا. اضغط هنا خلال 10 دقائق لتأكيد محفظتك.",
+          en: "Hello, we are from Pi Support. Your account was temporarily suspended. Click here within 10 minutes to verify your wallet."
+        },
         clues: [
-          { id: "u", label: "ضغط زمني خلال 10 دقائق", bad: true, why: "استعجال المستخدم لمنعه من التحقق." },
-          { id: "s", label: "انتحال صفة فريق الدعم", bad: true, why: "الدعم الرسمي لا يرسل روابط عاجلة لتأكيد المحفظة عبر رسائل مفاجئة." },
-          { id: "l", label: "رابط غير موثوق", bad: true, why: "الروابط الخارجية قد تسرق بيانات الحساب." },
-          { id: "g", label: "كلمة مرحبًا في البداية", bad: false, why: "التحية بحد ذاتها ليست علامة احتيال." }
+          { id: "u", label: { ar: "ضغط زمني خلال 10 دقائق", en: "10-minute urgency pressure" }, bad: true, why: { ar: "استعجال المستخدم لمنعه من التحقق.", en: "Rushing users prevents careful verification." } },
+          { id: "s", label: { ar: "انتحال صفة فريق الدعم", en: "Impersonating Pi Support" }, bad: true, why: { ar: "الدعم الرسمي لا يرسل روابط عاجلة لتأكيد المحفظة عبر رسائل مفاجئة.", en: "Official support does not send urgent wallet links via surprise messages." } },
+          { id: "l", label: { ar: "رابط غير موثوق", en: "Untrusted link" }, bad: true, why: { ar: "الروابط الخارجية قد تسرق بيانات الحساب.", en: "External links may steal account credentials." } },
+          { id: "g", label: { ar: "كلمة مرحبًا في البداية", en: "Greeting word at the start" }, bad: false, why: { ar: "التحية بحد ذاتها ليست علامة احتيال.", en: "A greeting alone is not a scam sign." } }
         ],
-        tip: "ركّز على الضغط الزمني وانتحال الدعم والروابط المشبوهة، ولا تعتمد على التحية أو وجود اسم Pi وحده."
+        tip: {
+          ar: "ركّز على الضغط الزمني وانتحال الدعم والروابط المشبوهة، ولا تعتمد على التحية أو وجود اسم Pi وحده.",
+          en: "Focus on urgency, support impersonation, and untrusted links rather than greetings or the Pi name alone."
+        }
       },
       {
-        type: "متجر مزيف",
-        text: "عرض خاص لمجتمع Pi: هاتف ذكي جديد بسعر 15 Pi فقط! أرسل المبلغ الآن مباشرة إلى محفظة البائع.",
+        type: { ar: "متجر مزيف", en: "Fake Storefront" },
+        text: {
+          ar: "عرض خاص لمجتمع Pi: هاتف ذكي جديد بسعر 15 Pi فقط! أرسل المبلغ الآن مباشرة إلى محفظة البائع.",
+          en: "Special Pi community offer: brand-new smartphone for only 15 Pi! Send funds directly to the seller wallet now."
+        },
         clues: [
-          { id: "p", label: "سعر غير منطقي ومغرٍ للغاية", bad: true, why: "الأسعار المنخفضة بشكل مبالغ فيه تُستخدم لجذب الضحايا." },
-          { id: "d", label: "إلحاح على التحويل الفوري المباشر", bad: true, why: "الدفع المباشر دون ضمان يعرّضك لفقدان الرصيد." },
-          { id: "m", label: "ذكر عملة Pi في العرض", bad: false, why: "ذكر Pi في عرض تجاري ليس دليلاً وحده على الاحتيال." }
+          { id: "p", label: { ar: "سعر غير منطقي ومغرٍ للغاية", en: "Unrealistically cheap price" }, bad: true, why: { ar: "الأسعار المنخفضة بشكل مبالغ فيه تُستخدم لجذب الضحايا.", en: "Extreme discounts are often bait to lure victims." } },
+          { id: "d", label: { ar: "إلحاح على التحويل الفوري المباشر", en: "Pressure for direct immediate transfer" }, bad: true, why: { ar: "الدفع المباشر دون ضمان يعرّضك لفقدان الرصيد.", en: "Direct transfer without protection risks losing funds." } },
+          { id: "m", label: { ar: "ذكر عملة Pi في العرض", en: "Mentioning Pi in the offer" }, bad: false, why: { ar: "ذكر Pi في عرض تجاري ليس دليلاً وحده على الاحتيال.", en: "Mentioning Pi in a listing is not a scam sign by itself." } }
         ],
-        tip: "احذر من العروض الخيالية التي تطلب تحويلاً فورياً دون تحقق أو ضمان."
+        tip: {
+          ar: "احذر من العروض الخيالية التي تطلب تحويلاً فورياً دون تحقق أو ضمان.",
+          en: "Watch out for unrealistic deals pushing instant transfers without verification."
+        }
       },
       {
-        type: "سرقة عبارة المحفظة",
-        text: "تنبيه أمني: لمزامنة محفظتك مع التحديث الجديد، يرجى إدخال عبارة الاسترداد (24 كلمة) في هذه الصفحة.",
+        type: { ar: "سرقة عبارة المحفظة", en: "Passphrase Theft" },
+        text: {
+          ar: "تنبيه أمني: لمزامنة محفظتك مع التحديث الجديد، يرجى إدخال عبارة الاسترداد (24 كلمة) في هذه الصفحة.",
+          en: "Security alert: to sync your wallet with the new update, enter your 24-word passphrase on this page."
+        },
         clues: [
-          { id: "k", label: "طلب عبارة الاسترداد (Passphrase)", bad: true, why: "عبارة الاسترداد هي مفتاح المحفظة بالكامل ولا تُدخل في صفحات أو نماذج." },
-          { id: "f", label: "ذريعة التحديث أو المزامنة", bad: true, why: "يستغل المحتالون التحديثات لإيهامك بأن الإجراء ضروري." },
-          { id: "w", label: "ذكر أن العبارة 24 كلمة", bad: false, why: "طول العبارة معلومة عامة وليس علامة خطر." }
+          { id: "k", label: { ar: "طلب عبارة الاسترداد (Passphrase)", en: "Requesting the 24-word passphrase" }, bad: true, why: { ar: "عبارة الاسترداد هي مفتاح المحفظة بالكامل ولا تُدخل في صفحات أو نماذج.", en: "Your passphrase controls the full wallet and should never be entered on web forms." } },
+          { id: "f", label: { ar: "ذريعة التحديث أو المزامنة", en: "Update or sync pretext" }, bad: true, why: { ar: "يستغل المحتالون التحديثات لإيهامك بأن الإجراء ضروري.", en: "Scammers exploit updates to make requests look technical." } },
+          { id: "w", label: { ar: "ذكر أن العبارة 24 كلمة", en: "Stating the passphrase has 24 words" }, bad: false, why: { ar: "طول العبارة معلومة عامة وليس علامة خطر.", en: "Passphrase length is a general fact, not a threat sign." } }
         ],
-        tip: "لا تشارك عبارة الاسترداد أبداً تحت أي ذريعة."
+        tip: {
+          ar: "لا تشارك عبارة الاسترداد أبداً تحت أي ذريعة.",
+          en: "Never share your passphrase under any circumstances."
+        }
       },
       {
-        type: "حساب دعم مزيف",
-        text: "حساب باسم @Pi_Official_Help يراسلك على الخاص ويعرض حل مشكلة تأخر التحويل مقابل مشاركة لقطة شاشة لرصيدك.",
+        type: { ar: "حساب دعم مزيف", en: "Fake Support Account" },
+        text: {
+          ar: "حساب باسم @Pi_Official_Help يراسلك على الخاص ويعرض حل مشكلة تأخر التحويل مقابل مشاركة لقطة شاشة لرصيدك.",
+          en: "An account named @Pi_Official_Help DMs you offering to fix a delayed transfer if you share a screenshot of your balance."
+        },
         clues: [
-          { id: "dm", label: "تواصل مفاجئ بدعوى الدعم الخاص", bad: true, why: "كثيراً ما تُنتحل أسماء شبيهة بالدعم للتواصل الخاص." },
-          { id: "sc", label: "طلب لقطة شاشة أو تفاصيل حساسة", bad: true, why: "مشاركة تفاصيل الحساب قد تُستغل لاحقاً." },
-          { id: "tr", label: "ذكر تأخر التحويل", bad: false, why: "تأخر التحويل قد يرد، لكن طريقة الطلب هي موضع الحذر." }
+          { id: "dm", label: { ar: "تواصل مفاجئ بدعوى الدعم الخاص", en: "Unsolicited DM claiming private support" }, bad: true, why: { ar: "كثيراً ما تُنتحل أسماء شبيهة بالدعم للتواصل الخاص.", en: "Lookalike support handles frequently reach out via direct messages." } },
+          { id: "sc", label: { ar: "طلب لقطة شاشة أو تفاصيل حساسة", en: "Asking for balance screenshot or sensitive details" }, bad: true, why: { ar: "مشاركة تفاصيل الحساب قد تُستغل لاحقاً.", en: "Sharing account details can expose you to further targeting." } },
+          { id: "tr", label: { ar: "ذكر تأخر التحويل", en: "Mentioning a delayed transfer" }, bad: false, why: { ar: "تأخر التحويل قد يرد، لكن طريقة الطلب هي موضع الحذر.", en: "Delays can occur, so focus on how the request is made." } }
         ],
-        tip: "تحقّق من القنوات الرسمية ولا تسلّم تفاصيل حساسة لحسابات تدّعي الدعم."
+        tip: {
+          ar: "تحقّق من القنوات الرسمية ولا تسلّم تفاصيل حساسة لحسابات تدّعي الدعم.",
+          en: "Verify official channels and never share sensitive details with DM support claims."
+        }
       },
       {
-        type: "رابط ينتحل اسم Pi",
-        text: "رابط خارجي بصيغة pi-network-claim-rewards-verify.xyz يطلب تسجيل الدخول لاستلام مكافأة إضافية.",
+        type: { ar: "رابط ينتحل اسم Pi", en: "Lookalike Pi Link" },
+        text: {
+          ar: "رابط خارجي بصيغة pi-network-claim-rewards-verify.xyz يطلب تسجيل الدخول لاستلام مكافأة إضافية.",
+          en: "An external link pi-network-claim-rewards-verify.xyz asks you to sign in to claim extra rewards."
+        },
         clues: [
-          { id: "dom", label: "نطاق غريب يقلّد اسم Pi مع كلمات إضافية", bad: true, why: "النطاقات المشابهة المصطنعة شائعة في صفحات التصيد." },
-          { id: "rew", label: "إغراء بمكافأة مقابل تسجيل الدخول", bad: true, why: "الوعود بمكافآت تُستخدم لدفعك لفتح صفحات مزورة." },
-          { id: "log", label: "وجود عبارة تسجيل الدخول", bad: false, why: "تسجيل الدخول موجود في الخدمات الشرعية أيضاً." }
+          { id: "dom", label: { ar: "نطاق غريب يقلّد اسم Pi مع كلمات إضافية", en: "Suspicious domain mimicking Pi with extra words" }, bad: true, why: { ar: "النطاقات المشابهة المصطنعة شائعة في صفحات التصيد.", en: "Extra-word lookalike domains are common in phishing." } },
+          { id: "rew", label: { ar: "إغراء بمكافأة مقابل تسجيل الدخول", en: "Reward bait for signing in" }, bad: true, why: { ar: "الوعود بمكافآت تُستخدم لدفعك لفتح صفحات مزورة.", en: "Bonus promises are used to push users onto fake login pages." } },
+          { id: "log", label: { ar: "وجود عبارة تسجيل الدخول", en: "Presence of sign-in wording" }, bad: false, why: { ar: "تسجيل الدخول موجود في الخدمات الشرعية أيضاً.", en: "Sign-in exists in legitimate flows too." } }
         ],
-        tip: "افحص صحة الرابط والمنصة دائماً قبل إدخال أي بيانات."
+        tip: {
+          ar: "افحص صحة الرابط والمنصة دائماً قبل إدخال أي بيانات.",
+          en: "Always inspect the domain and environment before entering credentials."
+        }
       },
       {
-        type: "بيع وشراء مشبوه",
-        text: "مشتري يطلب منك تسليم السلعة أو إرسال الرمز أولاً ويعدك بتحويل المبلغ لاحقاً بسبب مشكلة مؤقتة.",
+        type: { ar: "بيع وشراء مشبوه", en: "Suspicious Trade" },
+        text: {
+          ar: "مشتري يطلب منك تسليم السلعة أو إرسال الرمز أولاً ويعدك بتحويل المبلغ لاحقاً بسبب مشكلة مؤقتة.",
+          en: "A buyer asks you to deliver the item or code first and promises to pay later due to a temporary issue."
+        },
         clues: [
-          { id: "del", label: "طلب التسليم المسبق مع أعذار لتأجيل الدفع", bad: true, why: "الأعذار المتكررة لتأجيل الدفع قبل الاستلام ترفع خطر الاحتيال." },
-          { id: "nog", label: "غياب تأكيد واضح قبل التسليم", bad: true, why: "إتمام التسليم دون تحقق موثوق يعرّضك للخسارة." },
-          { id: "buy", label: "أن الطرف الآخر مشتٍر", bad: false, why: "كون الطرف مشترياً ليس علامة خطر بحد ذاته." }
+          { id: "del", label: { ar: "طلب التسليم المسبق مع أعذار لتأجيل الدفع", en: "Asking early delivery with payment-delay excuses" }, bad: true, why: { ar: "الأعذار المتكررة لتأجيل الدفع قبل الاستلام ترفع خطر الاحتيال.", en: "Repeated payment-delay excuses before delivery raise scam risk." } },
+          { id: "nog", label: { ar: "غياب تأكيد واضح قبل التسليم", en: "No clear verification before delivery" }, bad: true, why: { ar: "إتمام التسليم دون تحقق موثوق يعرّضك للخسارة.", en: "Completing delivery without trusted confirmation risks loss." } },
+          { id: "buy", label: { ar: "أن الطرف الآخر مشتٍر", en: "Being a buyer role" }, bad: false, why: { ar: "كون الطرف مشترياً ليس علامة خطر بحد ذاته.", en: "Being a buyer is not a red flag by itself." } }
         ],
-        tip: "لا تسلّم قبل تحقق واضح وموثوق."
+        tip: {
+          ar: "لا تسلّم قبل تحقق واضح وموثوق.",
+          en: "Do not deliver before clear, verified settlement."
+        }
       }
     ];
 
+    let lang = "ar";
     let soundOn = true;
+    let audioCtx = null;
     let simIdx = 0;
     let picked = new Set();
     let points = 0;
     let streak = 1;
-    let userName = "زائر PiNet";
+    let userName = "";
+    let currentPage = "home";
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
 
     function playTone(type) {
       if (!soundOn) return;
       try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.type = type === "ok" ? "triangle" : "sine";
-        osc.frequency.value = type === "ok" ? 660 : type === "bad" ? 240 : 440;
-        gain.gain.value = 0.06;
-        osc.start();
-        osc.stop(ctx.currentTime + 0.12);
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+
+        if (type === "ok") {
+          [587.33, 880].forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(freq, now + idx * 0.11);
+            gain.gain.setValueAtTime(0.001, now + idx * 0.11);
+            gain.gain.exponentialRampToValueAtTime(0.14, now + idx * 0.11 + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.11 + 0.18);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + idx * 0.11);
+            osc.stop(now + idx * 0.11 + 0.19);
+          });
+        } else if (type === "bad") {
+          [311.13, 220].forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "sawtooth";
+            osc.frequency.setValueAtTime(freq, now + idx * 0.13);
+            gain.gain.setValueAtTime(0.001, now + idx * 0.13);
+            gain.gain.exponentialRampToValueAtTime(0.12, now + idx * 0.13 + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.13 + 0.22);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + idx * 0.13);
+            osc.stop(now + idx * 0.13 + 0.23);
+          });
+        } else {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(480, now);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.09);
+        }
       } catch {}
     }
 
     function toggleSound() {
       soundOn = !soundOn;
-      document.getElementById("soundBtn").textContent = soundOn ? "🔊" : "🔇";
+      document.getElementById("soundWave1").style.display = soundOn ? "" : "none";
+      document.getElementById("soundWave2").style.display = soundOn ? "" : "none";
       if (soundOn) playTone("click");
     }
 
     function toggleTheme() {
       document.body.classList.toggle("light-theme");
       const isLight = document.body.classList.contains("light-theme");
-      document.getElementById("themeBtn").textContent = isLight ? "☀️" : "🌙";
+      document.getElementById("themeIconSvg").innerHTML = isLight
+        ? '<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>'
+        : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
       playTone("click");
     }
 
+    function applyTranslations() {
+      const t = I18N[lang];
+      const isAr = lang === "ar";
+      document.documentElement.lang = lang;
+      document.documentElement.dir = isAr ? "rtl" : "ltr";
+
+      document.getElementById("heroTagline").innerHTML = t.tagline;
+      document.getElementById("startBtn").textContent = t.startBtn;
+      document.getElementById("menuTitle").textContent = t.menuTitle;
+      document.getElementById("userTag").innerHTML = userName ? `<span class="ltr">${userName}</span>` : t.guest;
+      document.getElementById("menuSimTitle").textContent = t.simTitle;
+      document.getElementById("menuSimDesc").textContent = t.simDesc;
+      document.getElementById("menuDailyTitle").textContent = t.dailyTitle;
+      document.getElementById("menuBoardTitle").textContent = t.boardTitle;
+
+      const fwdArrow = isAr ? "←" : "→";
+      const bwdArrow = isAr ? "→" : "←";
+      ["menuArrow1", "menuArrow2", "menuArrow3", "nextArrowSim"].forEach(id => {
+        document.getElementById(id).textContent = fwdArrow;
+      });
+      ["backArrowMenu", "backArrowSim", "backArrowDaily", "backArrowBoard"].forEach(id => {
+        document.getElementById(id).textContent = bwdArrow;
+      });
+      ["backLabelMenu", "backLabelSim", "backLabelDaily", "backLabelBoard"].forEach(id => {
+        document.getElementById(id).textContent = t.back;
+      });
+      document.getElementById("nextLabelSim").textContent = t.next;
+      document.getElementById("simCheckBtn").textContent = t.check;
+      document.getElementById("dailyConfirmBtn").textContent = t.confirm;
+      document.getElementById("dailyPageTitle").textContent = t.dailyTitle;
+      document.getElementById("streakPrefix").textContent = t.streakPrefix;
+      document.getElementById("ptsPrefix").textContent = t.ptsPrefix;
+      document.getElementById("thName").textContent = t.thName;
+      document.getElementById("thPts").textContent = t.thPts;
+      document.getElementById("thAcc").textContent = t.thAcc;
+
+      if (currentPage === "sim") renderSim();
+      if (currentPage === "daily") renderDaily();
+      if (currentPage === "board") renderBoard();
+    }
+
     function toggleLang() {
-      const en = document.documentElement.lang === "en";
-      document.documentElement.lang = en ? "ar" : "en";
-      document.documentElement.dir = en ? "rtl" : "ltr";
+      lang = lang === "ar" ? "en" : "ar";
+      applyTranslations();
       playTone("click");
     }
 
     function goPage(id) {
+      currentPage = id;
       ["page-home", "page-menu", "page-sim", "page-daily", "page-board"].forEach(p => {
         document.getElementById(p).classList.toggle("hidden", p !== "page-" + id);
       });
-      if (id === "sim") renderSim();
-      if (id === "daily") renderDaily();
-      if (id === "board") renderBoard();
+      applyTranslations();
     }
 
     function startSimulatorPage() {
@@ -522,8 +768,8 @@
       const item = SCENARIOS[simIdx];
       picked = new Set();
       document.getElementById("simStepLabel").textContent = `${simIdx + 1} / ${SCENARIOS.length}`;
-      document.getElementById("simTypeTitle").textContent = item.type;
-      document.getElementById("simText").textContent = item.text;
+      document.getElementById("simTypeTitle").textContent = item.type[lang];
+      document.getElementById("simText").textContent = item.text[lang];
       document.getElementById("simFb").classList.add("hidden");
 
       const box = document.getElementById("simClues");
@@ -532,7 +778,7 @@
         const row = document.createElement("div");
         row.className = "clue-row";
         row.dataset.id = c.id;
-        row.innerHTML = `<input type="checkbox" /> <span>${c.label}</span>`;
+        row.innerHTML = `<input type="checkbox" /> <span>${c.label[lang]}</span>`;
         row.onclick = () => {
           if (row.dataset.done === "1") return;
           playTone("click");
@@ -552,8 +798,10 @@
     }
 
     function checkSim() {
+      const t = I18N[lang];
       const item = SCENARIOS[simIdx];
       let rightCount = 0;
+
       document.querySelectorAll("#simClues .clue-row").forEach(row => {
         row.dataset.done = "1";
         row.classList.remove("selected");
@@ -569,12 +817,18 @@
       points += rightCount * 20;
       document.getElementById("ptsVal").textContent = points;
 
-      const reasons = item.clues.filter(x => x.bad).map(x => `<li><strong>${x.label}:</strong> ${x.why}</li>`).join("");
+      const reasons = item.clues
+        .filter(x => x.bad)
+        .map(x => `<li><strong>${x.label[lang]}:</strong> ${x.why[lang]}</li>`)
+        .join("");
+
       const fb = document.getElementById("simFb");
       fb.classList.remove("hidden");
       fb.innerHTML = `
-        <div><strong>الدقة:</strong> <span class="ltr">${Math.round((rightCount / item.clues.length) * 100)}%</span></div>
-        ${!allRight ? `<p style="color:var(--red);margin:8px 0;">${item.tip}</p>` : `<p style="color:var(--green);margin:8px 0;">إجابة دقيقة.</p>`}
+        <div><strong>${t.accLabel}</strong> <span class="ltr">${Math.round((rightCount / item.clues.length) * 100)}%</span></div>
+        <p style="color:${allRight ? "var(--green)" : "var(--red)"};margin:8px 0;">
+          <strong>${allRight ? t.okMsg : t.badMsg}</strong> ${!allRight ? item.tip[lang] : ""}
+        </p>
         <ul style="margin:6px 0 0;padding-inline-start:18px;">${reasons}</ul>
       `;
     }
@@ -587,19 +841,20 @@
     function renderDaily() {
       const d = SCENARIOS[0];
       document.getElementById("streakVal").textContent = streak;
-      document.getElementById("dailyText").textContent = d.text;
+      document.getElementById("dailyText").textContent = d.text[lang];
       document.getElementById("dailyFb").classList.add("hidden");
       const box = document.getElementById("dailyClues");
       box.innerHTML = "";
       d.clues.forEach(c => {
         const lbl = document.createElement("label");
         lbl.className = "clue-row";
-        lbl.innerHTML = `<input type="checkbox" value="${c.id}" /> <span>${c.label}</span>`;
+        lbl.innerHTML = `<input type="checkbox" value="${c.id}" /> <span>${c.label[lang]}</span>`;
         box.appendChild(lbl);
       });
     }
 
     function submitDaily() {
+      const t = I18N[lang];
       const d = SCENARIOS[0];
       const chosen = Array.from(document.querySelectorAll("#dailyClues input:checked")).map(i => i.value);
       const expected = d.clues.filter(c => c.bad).map(c => c.id);
@@ -612,24 +867,25 @@
         streak += 1;
         document.getElementById("streakVal").textContent = streak;
         document.getElementById("ptsVal").textContent = points;
-        fb.innerHTML = `<strong style="color:var(--green);">أحسنت! تم إنجاز التحدي اليومي.</strong>`;
+        fb.innerHTML = `<strong style="color:var(--green);">${t.dailyWin}</strong>`;
       } else {
         playTone("bad");
-        fb.innerHTML = `<strong style="color:var(--red);">راجع العلامات المشبوهة.</strong><p style="margin:6px 0 0;">${d.tip}</p>`;
+        fb.innerHTML = `<strong style="color:var(--red);">${t.dailyFail}</strong><p style="margin:6px 0 0;">${d.tip[lang]}</p>`;
       }
     }
 
     function renderBoard() {
+      const activeUser = userName || (lang === "ar" ? "زائر PiNet" : "PiNet Guest");
       const rows = [
         { name: "Pioneer_Amina", pts: 1420, acc: "92%" },
         { name: "Tariq_Guard", pts: 1180, acc: "86%" },
-        { name: userName, pts: points, acc: points > 0 ? "85%" : "0%" }
+        { name: activeUser, pts: points, acc: points > 0 ? "85%" : "0%" }
       ].sort((a, b) => b.pts - a.pts);
 
       document.getElementById("boardBody").innerHTML = rows.map((r, i) => `
         <tr>
           <td><span class="ltr">${i + 1}</span></td>
-          <td>${r.name}</td>
+          <td><span class="ltr">${r.name}</span></td>
           <td><span class="ltr">${r.pts}</span></td>
           <td><span class="ltr">${r.acc}</span></td>
         </tr>
@@ -643,13 +899,13 @@
           const auth = await window.Pi.authenticate(["username"], () => {});
           if (auth?.user?.username) {
             userName = auth.user.username;
-            document.getElementById("userTag").textContent = userName;
+            applyTranslations();
           }
         } else {
-          const name = prompt("اسم مستخدم Pi للمعاينة:", "Pioneer_Pi");
+          const name = prompt(lang === "ar" ? "اسم مستخدم Pi للمعاينة:" : "Pi username for preview:", "Pioneer_Pi");
           if (name && name.trim()) {
             userName = name.trim();
-            document.getElementById("userTag").textContent = userName;
+            applyTranslations();
           }
         }
       } catch {}
@@ -658,6 +914,8 @@
     if (window.Pi && typeof window.Pi.init === "function") {
       try { window.Pi.init({ version: "2.0", sandbox: true }); } catch {}
     }
+
+    applyTranslations();
   </script>
 </body>
 </html>
