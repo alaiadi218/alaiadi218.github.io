@@ -130,26 +130,26 @@
 
     .hero-center {
       text-align: center;
-      padding: 14px 10px;
+      padding: 12px 10px;
     }
 
     .logo-mark {
-      width: 80px;
-      height: 80px;
-      margin: 0 auto 10px;
-      border-radius: 20px;
-      background: linear-gradient(145deg, #0d1b2a, #172a45);
-      border: 2px solid var(--gold);
+      width: 132px;
+      height: 132px;
+      margin: 0 auto 12px;
+      border-radius: 30px;
+      background: radial-gradient(circle at 30% 25%, #1f3b5c, #0c1726 75%);
+      border: 2.5px solid var(--gold);
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35), 0 0 22px rgba(245, 185, 66, 0.18);
       overflow: hidden;
     }
 
     .app-title {
       margin: 0;
-      font-size: 1.5rem;
+      font-size: 1.55rem;
       font-weight: 800;
     }
 
@@ -361,12 +361,31 @@
       font-size: 0.88rem;
       cursor: pointer;
       margin-top: 8px;
-      transition: opacity 0.15s ease;
+      transition: opacity 0.15s ease, transform 0.15s ease;
     }
 
     .primary-btn:disabled {
       opacity: 0.55;
       cursor: not-allowed;
+    }
+
+    .close-btn {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--gold);
+      background: transparent;
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .close-btn:hover {
+      background: var(--gold);
+      color: #0b0f17;
     }
 
     .feedback {
@@ -379,56 +398,77 @@
       font-size: 0.84rem;
     }
 
-    .stars-row {
-      font-size: 1.6rem;
-      letter-spacing: 3px;
-      color: var(--gold);
-      text-align: center;
-      margin: 6px 0 8px;
-    }
-
-    .rate-box {
+    .rate-panel {
       background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 10px;
-      margin: 10px 0;
+      border-radius: 12px;
+      padding: 16px 12px;
+      margin: 8px 0;
       text-align: center;
+      animation: fadeSlideIn 0.25s ease;
     }
 
-    .rate-scale {
+    .star-picker {
       display: flex;
-      flex-wrap: wrap;
       justify-content: center;
-      gap: 6px;
-      margin-top: 8px;
+      gap: 8px;
+      margin: 12px 0 6px;
+      direction: ltr;
     }
 
-    .rate-chip {
-      padding: 5px 9px;
-      border-radius: 8px;
+    .star-choice-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--surface);
-      color: var(--text);
-      font-weight: 700;
-      font-size: 0.8rem;
+      color: var(--muted);
+      font-size: 1.55rem;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
+      transition: transform 0.14s ease, color 0.14s ease, border-color 0.14s ease, background 0.14s ease;
     }
 
-    .rate-chip.active {
-      border-color: var(--green);
-      background: var(--green-soft);
-      color: var(--green);
+    .star-choice-btn:hover,
+    .star-choice-btn.active {
+      color: var(--gold);
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      transform: scale(1.06);
     }
 
-    .farewell-box {
+    .thank-panel {
       background: var(--gold-soft);
       border: 1px solid var(--gold);
-      border-radius: 11px;
-      padding: 10px 12px;
-      margin-top: 10px;
-      line-height: 1.65;
-      font-size: 0.88rem;
+      border-radius: 12px;
+      padding: 16px 14px;
+      margin: 8px 0;
+      line-height: 1.75;
+      font-size: 0.9rem;
+      text-align: center;
+      animation: fadeSlideIn 0.3s ease;
+    }
+
+    .chosen-stars-badge {
+      font-size: 1.45rem;
+      letter-spacing: 3px;
+      color: var(--gold);
+      margin-bottom: 6px;
+      direction: ltr;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     .bottom-nav {
@@ -524,15 +564,16 @@
 
   <div id="toastBanner" class="toast-banner hidden"></div>
 
-  <!-- الصفحة 1: واجهة البداية -->
+  <!-- الصفحة 1: القائمة الرئيسية بشعار مكبّر وزر ابدأ التحدي الآن -->
   <section id="page-home" class="screen">
     <div class="hero-center">
       <div class="logo-mark" aria-hidden="true">
-        <svg width="56" height="56" viewBox="0 0 64 64" fill="none">
-          <path d="M32 7L52 15V31C52 44.5 43.2 53.5 32 57.5C20.8 53.5 12 44.5 12 31V15L32 7Z" fill="#1e3a5f" stroke="#f5b942" stroke-width="2.6"/>
-          <circle cx="30" cy="30" r="9.5" fill="#0f2537" stroke="#38bdf8" stroke-width="2.4"/>
-          <path d="M26.2 30.3L28.9 33L34.2 27.6" stroke="#4ade80" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-          <line x1="37" y1="37" x2="44.5" y2="44.5" stroke="#f5b942" stroke-width="3.4" stroke-linecap="round"/>
+        <svg width="98" height="98" viewBox="0 0 64 64" fill="none">
+          <path d="M32 6L53 14.5V31.5C53 45.5 43.8 54.5 32 58.5C20.2 54.5 11 45.5 11 31.5V14.5L32 6Z" fill="#173252" stroke="#f5b942" stroke-width="2.8"/>
+          <path d="M32 10.5L49 17.5V31C49 42.5 41.5 50 32 53.5C22.5 50 15 42.5 15 31V17.5L32 10.5Z" stroke="rgba(245,185,66,0.32)" stroke-width="1.2"/>
+          <circle cx="30" cy="30" r="10" fill="#0b2032" stroke="#38bdf8" stroke-width="2.5"/>
+          <path d="M25.8 30.3L28.7 33.2L34.5 27.3" stroke="#4ade80" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="37.5" y1="37.5" x2="45.5" y2="45.5" stroke="#f5b942" stroke-width="3.6" stroke-linecap="round"/>
         </svg>
       </div>
       <h1 class="app-title"><span class="ltr">ShieldQuest</span></h1>
@@ -587,7 +628,7 @@
     </div>
   </section>
 
-  <!-- الصفحة 3: محاكي القرار الذكي (قائمة واحدة ومؤشر فقط) -->
+  <!-- الصفحة 3: محاكي القرار الذكي -->
   <section id="page-sim" class="screen hidden">
     <div class="progress-wrap">
       <div class="progress-meta">
@@ -623,7 +664,7 @@
     </div>
   </section>
 
-  <!-- الصفحة 4: التقييم النهائي -->
+  <!-- الصفحة 4: تقييم اللعبة بالنجوم أولاً، ثم تظهر قائمة الشكر والمدح وزر إغلاق -->
   <section id="page-summary" class="screen hidden">
     <div class="page-head">
       <strong id="summaryTitle"></strong>
@@ -631,25 +672,20 @@
     </div>
 
     <div class="card">
-      <div class="stars-row" id="summaryStars" aria-label="Rating">★★★★★</div>
-      <p id="summaryVerdict" style="font-weight:700;text-align:center;margin:0 0 6px;font-size:0.92rem;"></p>
-      <p id="summaryAdvice" class="muted" style="line-height:1.55;text-align:center;margin:0;"></p>
-
-      <div class="rate-box">
-        <strong id="userRatePrompt" style="font-size:0.86rem;"></strong>
-        <div class="rate-scale" id="userRateScale"></div>
-        <div id="userRateResult" class="muted" style="margin-top:6px;font-weight:700;"></div>
+      <!-- القائمة الأولى: تقييم اللعبة بالنجوم -->
+      <div id="ratingStage" class="rate-panel">
+        <strong id="rateStageTitle" style="font-size:0.96rem;"></strong>
+        <p id="rateStageHint" class="muted" style="margin:6px 0 0;"></p>
+        <div class="star-picker" id="starPicker"></div>
       </div>
 
-      <div class="farewell-box" id="farewellMessage"></div>
-      <button type="button" class="primary-btn" id="retrySimBtn" onclick="playTone('click'); startSimulatorPage()"></button>
-    </div>
-
-    <div class="bottom-nav">
-      <button type="button" class="nav-action-btn" onclick="playTone('click'); goPage('menu')">
-        <span id="backArrowSummary">→</span>
-        <span id="backLabelSummary"></span>
-      </button>
+      <!-- القائمة الثانية: الشكر والمدح والتقدير بعد اختيار النجوم -->
+      <div id="appreciationStage" class="thank-panel hidden">
+        <div class="chosen-stars-badge" id="chosenStarsDisplay"></div>
+        <div id="praiseTitle" style="font-weight:800;font-size:1rem;margin-bottom:6px;"></div>
+        <div id="appreciationBody"></div>
+        <button type="button" class="close-btn" id="closeToHomeBtn" onclick="playTone('click'); closeSummaryToHome()"></button>
+      </div>
     </div>
   </section>
 
@@ -705,12 +741,12 @@
   </section>
 
   <script>
-    const STORAGE_KEY = "shieldquest_pi_v3";
+    const STORAGE_KEY = "shieldquest_pi_v4";
 
     const I18N = {
       ar: {
         tagline: "درّب نفسك على اكتشاف الاحتيال وحماية حسابك ومحفظتك داخل مجتمع <span class=\"ltr\">Pi</span>.",
-        startBtn: "ابدأ الآن",
+        startBtn: "ابدأ التحدي الآن",
         menuTitle: "اختر وجهتك",
         guest: "زائر PiNet",
         simTitle: "محاكي القرار الأمني الذكي",
@@ -735,9 +771,10 @@
         rightReasonLabel: "الإجابة الصحيحة وسبب صحتها:",
         pickFirst: "اختر خياراً واحداً أولاً قبل التحقق.",
         checkBeforeNext: "اضغط على «تحقق» أولاً لمعرفة النتيجة قبل الانتقال.",
-        summaryTitle: "التقييم النهائي ورسالة الشكر",
-        userRatePrompt: "ما تقييمك للتطبيق وكم تعطيه من نسبة مئوية؟",
-        retryBtn: "إعادة التدريب",
+        summaryTitle: "تقييم اللعبة ورسالة الشكر",
+        rateStageTitle: "ما تقييمك للعبة؟ اختر عدد النجوم",
+        rateStageHint: "اختر من نجمة واحدة إلى 5 نجوم لعرض رسالة الشكر.",
+        closeBtn: "إغلاق",
         dailyWin: "أحسنت! إجابة صحيحة — اجتزت التحدي اليومي (+100 نقطة و+1 سلسلة).",
         dailyFail: "إجابة خاطئة — راجع سبب الخطأ والصواب بالأسفل. عد غداً لتحدٍ جديد.",
         dailyAlready: "لقد أتممت تحدي اليوم بالفعل! عد غداً لتحدٍ جديد.",
@@ -745,7 +782,7 @@
       },
       en: {
         tagline: "Train yourself to spot scams and protect your account and wallet inside the <span class=\"ltr\">Pi</span> community.",
-        startBtn: "Start Now",
+        startBtn: "Start Challenge Now",
         menuTitle: "Choose Your Path",
         guest: "PiNet Guest",
         simTitle: "Smart Security Decision Simulator",
@@ -770,9 +807,10 @@
         rightReasonLabel: "Correct option & why it is right:",
         pickFirst: "Select one option first before checking.",
         checkBeforeNext: "Press 'Check' first to review your answer before moving on.",
-        summaryTitle: "Final Rating & Thank You",
-        userRatePrompt: "How do you rate the app and what percentage do you give it?",
-        retryBtn: "Train Again",
+        summaryTitle: "Game Rating & Thank You",
+        rateStageTitle: "How do you rate the game? Choose stars",
+        rateStageHint: "Pick from 1 to 5 stars to show your thank-you message.",
+        closeBtn: "Close",
         dailyWin: "Great job! Correct answer — daily challenge completed (+100 pts, +1 streak).",
         dailyFail: "Wrong answer — check why below. Come back tomorrow for a new challenge.",
         dailyAlready: "You already completed today's challenge! Come back tomorrow.",
@@ -1014,7 +1052,8 @@
     let points = 0;
     let totalCorrectEver = 0;
     let totalAnsweredEver = 0;
-    let userRatingPct = null;
+    let userStars = null;
+    let showThankCard = false;
     let streak = 0;
     let lastDailyDate = "";
     let dailySelectedId = null;
@@ -1034,7 +1073,7 @@
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("shieldquest_pi_v2");
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("shieldquest_pi_v3");
         if (!raw) return;
         const data = JSON.parse(raw);
         if (data.lang) lang = data.lang;
@@ -1045,10 +1084,9 @@
         if (typeof data.totalAnsweredEver === "number") totalAnsweredEver = data.totalAnsweredEver;
         if (typeof data.streak === "number") streak = data.streak;
         if (data.lastDailyDate) lastDailyDate = data.lastDailyDate;
-        if (data.userRatingPct !== undefined) userRatingPct = data.userRatingPct;
+        if (typeof data.userStars === "number") userStars = data.userStars;
         if (data.userName) userName = data.userName;
 
-        // إصلاح حالة سابقة كان فيها التحدي مكتملاً اليوم ولكن السلسلة بقيت 0
         if (lastDailyDate === getTodayStr() && streak === 0) {
           streak = 1;
           saveState();
@@ -1067,7 +1105,7 @@
           totalAnsweredEver,
           streak,
           lastDailyDate,
-          userRatingPct,
+          userStars,
           userName
         }));
       } catch {}
@@ -1212,8 +1250,9 @@
       document.getElementById("menuBoardTitle").textContent = t.boardTitle;
       document.getElementById("simPtsPrefix").textContent = t.simPtsPrefix;
       document.getElementById("summaryTitle").textContent = t.summaryTitle;
-      document.getElementById("userRatePrompt").textContent = t.userRatePrompt;
-      document.getElementById("retrySimBtn").textContent = t.retryBtn;
+      document.getElementById("rateStageTitle").textContent = t.rateStageTitle;
+      document.getElementById("rateStageHint").textContent = t.rateStageHint;
+      document.getElementById("closeToHomeBtn").textContent = t.closeBtn;
       document.getElementById("piBtn").innerHTML = userName
         ? `<span class="ltr">${userName}</span>`
         : `<span class="ltr">Sign in with Pi</span>`;
@@ -1223,10 +1262,10 @@
       ["menuArrow1", "menuArrow2", "menuArrow3", "nextArrowSim"].forEach(id => {
         document.getElementById(id).textContent = fwdArrow;
       });
-      ["backArrowMenu", "backArrowSim", "backArrowSummary", "backArrowDaily", "backArrowBoard"].forEach(id => {
+      ["backArrowMenu", "backArrowSim", "backArrowDaily", "backArrowBoard"].forEach(id => {
         document.getElementById(id).textContent = bwdArrow;
       });
-      ["backLabelMenu", "backLabelSim", "backLabelSummary", "backLabelDaily", "backLabelBoard"].forEach(id => {
+      ["backLabelMenu", "backLabelSim", "backLabelDaily", "backLabelBoard"].forEach(id => {
         document.getElementById(id).textContent = t.back;
       });
       document.getElementById("nextLabelSim").textContent = simIdx + 1 < SCENARIOS.length ? t.next : t.finish;
@@ -1256,6 +1295,9 @@
 
     function goPage(id) {
       currentPage = id;
+      if (id === "summary") {
+        showThankCard = false;
+      }
       ["page-home", "page-menu", "page-sim", "page-summary", "page-daily", "page-board"].forEach(p => {
         document.getElementById(p).classList.toggle("hidden", p !== "page-" + id);
       });
@@ -1399,62 +1441,57 @@
       }
     }
 
-    function renderRateButtons() {
-      const scaleEl = document.getElementById("userRateScale");
-      const choices = [60, 75, 85, 95, 100];
-      scaleEl.innerHTML = choices.map(pct => `
-        <button type="button" class="rate-chip ${userRatingPct === pct ? "active" : ""}" onclick="selectUserRating(${pct})">
-          <span class="ltr">${pct}%</span>
-        </button>
-      `).join("");
-
-      const resEl = document.getElementById("userRateResult");
-      if (userRatingPct !== null) {
-        resEl.textContent = lang === "ar"
-          ? `تقييمك المسجل للتطبيق: ${userRatingPct}%`
-          : `Your recorded app rating: ${userRatingPct}%`;
-      } else {
-        resEl.textContent = "";
-      }
+    function pickGameStars(starCount) {
+      playTone("ok");
+      userStars = starCount;
+      showThankCard = true;
+      saveState();
+      renderSummary();
     }
 
-    function selectUserRating(pct) {
-      playTone("ok");
-      userRatingPct = pct;
-      saveState();
-      renderRateButtons();
+    function closeSummaryToHome() {
+      showThankCard = false;
+      goPage("home");
     }
 
     function renderSummary() {
       const totalItems = SCENARIOS.length;
       const sessionCorrect = Object.values(simAnswers).filter(a => a.isRight).length;
-      const acc = Math.round((sessionCorrect / totalItems) * 100);
-      const starsCount = Math.max(1, Math.min(5, Math.round((acc / 100) * 5)));
-      const starsStr = "★".repeat(starsCount) + "☆".repeat(5 - starsCount);
+      document.getElementById("summaryScoreBadge").innerHTML = `<span class="ltr">${sessionCorrect}/${totalItems}</span>`;
 
-      document.getElementById("summaryStars").textContent = starsStr;
-      document.getElementById("summaryScoreBadge").innerHTML = `<span class="ltr">${sessionCorrect}/${totalItems} (${acc}%) • ${starsCount}/5 ★</span>`;
+      const pickerEl = document.getElementById("starPicker");
+      pickerEl.innerHTML = [1, 2, 3, 4, 5].map(n => `
+        <button type="button" class="star-choice-btn ${userStars === n ? "active" : ""}" aria-label="${n} Stars" onclick="pickGameStars(${n})">★</button>
+      `).join("");
 
-      const memberName = userName || (lang === "ar" ? "مشتركنا العزيز" : "Valued Participant");
-      const memberHtml = userName ? `<span class="ltr">${memberName}</span>` : memberName;
+      const ratingStageEl = document.getElementById("ratingStage");
+      const appreciationStageEl = document.getElementById("appreciationStage");
 
-      if (lang === "ar") {
-        document.getElementById("summaryVerdict").textContent =
-          acc >= 70 ? "تقييم ممتاز في اكتشاف أساليب الاحتيال وحماية الحساب." : "تقييم جيد كبداية، ومع المزيد من التدريب ستصبح أسرع في كشف الأفخاخ.";
-        document.getElementById("summaryAdvice").textContent =
-          "احرص دائماً على التحقق من المصدر وتجنّب مشاركة عبارة الاسترداد أو التسرع مع الروابط العاجلة.";
-        document.getElementById("farewellMessage").innerHTML =
-          `<strong>شكراً وتقديراً لمشاركتك واشتراكك معنا يا ${memberHtml}!</strong><br>نعتز بحضورك ومشاركتك في <span class="ltr">ShieldQuest: Pi Safety Academy</span> لحماية مجتمع <span class="ltr">Pi</span>. مع خالص التقدير والوداع إلى جولات قادمة.`;
-      } else {
-        document.getElementById("summaryVerdict").textContent =
-          acc >= 70 ? "Strong rating spotting scam traps and protecting accounts." : "Solid start — more practice will sharpen trap detection even further.";
-        document.getElementById("summaryAdvice").textContent =
-          "Always verify sources, never share your passphrase, and stay calm against urgent links.";
-        document.getElementById("farewellMessage").innerHTML =
-          `<strong>Thank you and appreciation for joining and participating with us, ${memberHtml}!</strong><br>We value your participation in <span class="ltr">ShieldQuest: Pi Safety Academy</span> to protect the <span class="ltr">Pi</span> community. Warm thanks and farewell.`;
+      ratingStageEl.classList.toggle("hidden", showThankCard);
+      appreciationStageEl.classList.toggle("hidden", !showThankCard);
+
+      if (showThankCard) {
+        const starsVal = userStars || 5;
+        const starsDisplay = "★".repeat(starsVal) + "☆".repeat(5 - starsVal);
+        document.getElementById("chosenStarsDisplay").textContent = starsDisplay;
+
+        const memberName = userName || (lang === "ar" ? "بطل الأمان" : "Safety Champion");
+        const memberHtml = userName ? `<span class="ltr">${memberName}</span>` : memberName;
+
+        if (lang === "ar") {
+          document.getElementById("praiseTitle").textContent =
+            `ألف شكر وتقدير لك يا ${memberName}! مساهمتك رائعة ومشرّفة`;
+          document.getElementById("appreciationBody").innerHTML =
+            `نشكرك على دخولك وتفاعلك ومشاركتك القيّمة في <span class="ltr">ShieldQuest: Pi Safety Academy</span>.<br>` +
+            `نثني على وعيك ويقظتك وحرصك على حماية حسابك ومجتمع <span class="ltr">Pi</span> من أساليب الاحتيال. حضورك ومساهمتك يضيفان قيمة حقيقية لهذا المشروع.`;
+        } else {
+          document.getElementById("praiseTitle").textContent =
+            `Big thank you and appreciation, ${memberName}! Your contribution is inspiring`;
+          document.getElementById("appreciationBody").innerHTML =
+            `Thank you for joining, engaging, and contributing to <span class="ltr">ShieldQuest: Pi Safety Academy</span>.<br>` +
+            `We truly praise your awareness and dedication to protecting accounts and the <span class="ltr">Pi</span> community from scams. Your participation makes a real difference.`;
+        }
       }
-
-      renderRateButtons();
     }
 
     function renderDaily() {
