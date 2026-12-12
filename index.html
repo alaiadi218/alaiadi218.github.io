@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>ShieldQuest: Pi Safety Academy</title>
+  <meta name="description" content="ShieldQuest helps Pi community members spot scams, phishing links, and passphrase traps through interactive decision scenarios and daily challenges." />
   <script src="https://sdk.minepi.com/pi-sdk.js"></script>
   <style>
     :root {
@@ -106,6 +107,12 @@
       font-size: 0.78rem;
       cursor: pointer;
       white-space: nowrap;
+    }
+
+    .pi-btn.connected {
+      background: var(--green-soft);
+      color: var(--green);
+      border: 1px solid var(--green);
     }
 
     .toast-banner {
@@ -460,6 +467,25 @@
       direction: ltr;
     }
 
+    .policy-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 12px;
+      font-size: 0.85rem;
+      line-height: 1.65;
+    }
+
+    .policy-box h3 {
+      margin: 8px 0 4px;
+      font-size: 0.92rem;
+      color: var(--gold);
+    }
+
+    .policy-box h3:first-child {
+      margin-top: 0;
+    }
+
     @keyframes fadeSlideIn {
       from {
         opacity: 0;
@@ -564,7 +590,7 @@
 
   <div id="toastBanner" class="toast-banner hidden"></div>
 
-  <!-- الصفحة 1: القائمة الرئيسية بشعار مكبّر وزر ابدأ التحدي الآن -->
+  <!-- الصفحة 1: القائمة الرئيسية -->
   <section id="page-home" class="screen">
     <div class="hero-center">
       <div class="logo-mark" aria-hidden="true">
@@ -582,6 +608,7 @@
       <div class="stats-strip">
         <span class="stat-pill"><span id="homePtsLabel"></span> <strong class="ltr" id="homePtsVal">0</strong></span>
         <span class="stat-pill"><span id="homeStreakLabel"></span> <strong class="ltr" id="homeStreakVal">0</strong></span>
+        <span class="stat-pill" id="homeRankPill"></span>
       </div>
       <button type="button" class="primary-btn" id="startBtn" onclick="playTone('click'); goPage('menu')"></button>
     </div>
@@ -618,6 +645,14 @@
         </div>
         <span id="menuArrow3">←</span>
       </button>
+
+      <button type="button" class="choice-card" onclick="playTone('click'); goPage('policy')">
+        <div>
+          <strong id="menuPolicyTitle"></strong>
+          <div class="muted" id="menuPolicyDesc"></div>
+        </div>
+        <span id="menuArrow4">←</span>
+      </button>
     </div>
 
     <div class="bottom-nav">
@@ -633,7 +668,7 @@
     <div class="progress-wrap">
       <div class="progress-meta">
         <span class="progress-pct-text ltr" id="progressPctText">0%</span>
-        <strong class="ltr" id="simStepLabel">1 / 6</strong>
+        <strong class="ltr" id="simStepLabel">1 / 10</strong>
       </div>
       <div class="progress-track">
         <div class="progress-fill" id="progressFillBar"></div>
@@ -664,7 +699,7 @@
     </div>
   </section>
 
-  <!-- الصفحة 4: تقييم اللعبة بالنجوم أولاً، ثم تظهر قائمة الشكر والمدح وزر إغلاق -->
+  <!-- الصفحة 4: التقييم بالنجوم أولاً، ثم رسالة الشكر والمدح وزر إغلاق -->
   <section id="page-summary" class="screen hidden">
     <div class="page-head">
       <strong id="summaryTitle"></strong>
@@ -672,14 +707,12 @@
     </div>
 
     <div class="card">
-      <!-- القائمة الأولى: تقييم اللعبة بالنجوم -->
       <div id="ratingStage" class="rate-panel">
         <strong id="rateStageTitle" style="font-size:0.96rem;"></strong>
         <p id="rateStageHint" class="muted" style="margin:6px 0 0;"></p>
         <div class="star-picker" id="starPicker"></div>
       </div>
 
-      <!-- القائمة الثانية: الشكر والمدح والتقدير بعد اختيار النجوم -->
       <div id="appreciationStage" class="thank-panel hidden">
         <div class="chosen-stars-badge" id="chosenStarsDisplay"></div>
         <div id="praiseTitle" style="font-weight:800;font-size:1rem;margin-bottom:6px;"></div>
@@ -711,7 +744,7 @@
     </div>
   </section>
 
-  <!-- الصفحة 6: لوحة الترتيب -->
+  <!-- الصفحة 6: لوحة الترتيب والرتب -->
   <section id="page-board" class="screen hidden">
     <div class="page-head">
       <strong><span class="ltr">Pi Safety Guardians</span></strong>
@@ -740,8 +773,27 @@
     </div>
   </section>
 
+  <!-- الصفحة 7: سياسة الخصوصية ونبذة التطبيق -->
+  <section id="page-policy" class="screen hidden">
+    <div class="page-head">
+      <strong id="policyPageTitle"></strong>
+      <span class="muted"><span class="ltr">ShieldQuest</span></span>
+    </div>
+
+    <div class="card">
+      <div class="policy-box" id="policyContent"></div>
+    </div>
+
+    <div class="bottom-nav">
+      <button type="button" class="nav-action-btn" onclick="playTone('click'); goPage('menu')">
+        <span id="backArrowPolicy">→</span>
+        <span id="backLabelPolicy"></span>
+      </button>
+    </div>
+  </section>
+
   <script>
-    const STORAGE_KEY = "shieldquest_pi_v4";
+    const STORAGE_KEY = "shieldquest_pi_v5";
 
     const I18N = {
       ar: {
@@ -750,10 +802,12 @@
         menuTitle: "اختر وجهتك",
         guest: "زائر PiNet",
         simTitle: "محاكي القرار الأمني الذكي",
-        simDesc: "قرار واحد صحيح أمام خيارات مضللة في 6 مواقف واقعية",
+        simDesc: "قرار واحد صحيح أمام خيارات مضللة في 10 مواقف واقعية",
         dailyTitle: "التحدي اليومي",
         dailyDoneTag: "مكتمل اليوم",
         boardTitle: "لوحة الترتيب والشارات",
+        policyTitle: "سياسة الخصوصية ونبذة التطبيق",
+        policyDesc: "شفافية البيانات والهدف من التطبيق",
         simPtsPrefix: "إجمالي النقاط:",
         back: "راجع",
         next: "التالي",
@@ -786,10 +840,12 @@
         menuTitle: "Choose Your Path",
         guest: "PiNet Guest",
         simTitle: "Smart Security Decision Simulator",
-        simDesc: "One right decision against realistic traps across 6 scenarios",
+        simDesc: "One right decision against realistic traps across 10 scenarios",
         dailyTitle: "Daily Challenge",
         dailyDoneTag: "Done Today",
         boardTitle: "Leaderboard & Badges",
+        policyTitle: "Privacy Policy & About",
+        policyDesc: "Data transparency & app overview",
         simPtsPrefix: "Total Points:",
         back: "Back",
         next: "Next",
@@ -980,6 +1036,114 @@
             why: { ar: "لأن الوعد في الدردشة وحده لا يحمي حقك بعد تسليم السلعة أو الرمز.", en: "Because a chat promise alone does not protect you after delivery." }
           }
         ]
+      },
+      {
+        type: { ar: "تطبيق خارجي بصلاحيات زائدة", en: "Over-Permissioned External App" },
+        text: {
+          ar: "أداة غير رسمية تطلب الوصول إلى صلاحيات كاملة أو رمز الأمان لتفعيل ميزة تسريع غير مؤكدة.",
+          en: "An unofficial tool asks for full permissions or security codes to enable an unverified boost feature."
+        },
+        options: [
+          {
+            id: "a",
+            label: { ar: "رفض الصلاحيات الزائدة والالتزام بالتطبيقات الموثوقة فقط", en: "Refuse excessive permissions and stick only to trusted apps" },
+            correct: true,
+            why: { ar: "لأن منح صلاحيات واسعة لأدوات غير موثوقة يفتح باباً خطيراً لاختراق الحساب.", en: "Because granting broad permissions to untrusted tools creates a serious breach risk." }
+          },
+          {
+            id: "b",
+            label: { ar: "منح الصلاحيات مؤقتاً ثم سحبها لاحقاً إذا لاحظت شيئاً غريباً", en: "Grant permissions temporarily and revoke later if something looks odd" },
+            correct: false,
+            why: { ar: "لأن الضرر قد يحدث خلال ثوانٍ بمجرد منح الصلاحية الحساسة.", en: "Because damage can happen within seconds once sensitive access is granted." }
+          },
+          {
+            id: "c",
+            label: { ar: "الموافقة لأن الوصف يبدو تقنياً واحترافياً", en: "Approve because the description sounds technical and professional" },
+            correct: false,
+            why: { ar: "لأن المصطلحات التقنية لا تعني أن الأداة آمنة أو معتمدة.", en: "Because technical jargon does not make a tool safe or authorized." }
+          }
+        ]
+      },
+      {
+        type: { ar: "انتحال شخصية مدير مجتمع", en: "Moderator Impersonation" },
+        text: {
+          ar: "شخص يزعم أنه مشرف أو منسق ويطلب منك تأكيد هويتك عبر رابط خاص لحل بلاغ قديم.",
+          en: "Someone claims to be a moderator and asks you to verify identity via a private link to resolve an old report."
+        },
+        options: [
+          {
+            id: "a",
+            label: { ar: "الدخول فوراً لحل البلاغ سريعاً", en: "Open immediately to resolve the report quickly" },
+            correct: false,
+            why: { ar: "لأن انتحال صفة المشرفين شائع جداً لدفع المستخدمين نحو روابط مزيفة.", en: "Because moderator impersonation is widely used to push users to fake links." }
+          },
+          {
+            id: "b",
+            label: { ar: "عدم استخدام روابط خاصة غير مؤكدة والتحقق من المسارات الرسمية", en: "Avoid unverified private links and check official channels instead" },
+            correct: true,
+            why: { ar: "لأن التحقق عبر القنوات الرسمية يحميك من انتحال الصفات والروابط المفخخة.", en: "Because official channel checks protect you from impersonation and traps." }
+          },
+          {
+            id: "c",
+            label: { ar: "إرسال اسم المستخدم وكلمة المرور لتأكيد الملكية", en: "Send username and login details to confirm ownership" },
+            correct: false,
+            why: { ar: "لأن بيانات الدخول يجب ألا تُرسل لأي شخص في الرسائل الخاصة.", en: "Because login credentials should never be sent in private messages." }
+          }
+        ]
+      },
+      {
+        type: { ar: "رمز التحقق لمرة واحدة (OTP)", en: "One-Time Verification Code" },
+        text: {
+          ar: "وصلتك رسالة فيها رمز تحقق سريع، ويطلب منك شخص مشاركته لإتمام خطوة مرتبطة بحسابك.",
+          en: "You receive a one-time code and someone asks you to share it to complete an account step."
+        },
+        options: [
+          {
+            id: "a",
+            label: { ar: "الاحتفاظ بالرمز سراً وعدم مشاركته مع أي طرف آخر", en: "Keep the code private and never share it with anyone else" },
+            correct: true,
+            why: { ar: "لأن رموز التحقق المؤقتة صُممت لحماية حسابك ولا ينبغي مشاركتها مع الآخرين.", en: "Because one-time codes exist to protect your account and must stay private." }
+          },
+          {
+            id: "b",
+            label: { ar: "مشاركته لأن صلاحيته قصيرة وتنتهي بعد دقائق", en: "Share it since it expires in a few minutes anyway" },
+            correct: false,
+            why: { ar: "لأن دقائق قليلة تكفي المهاجم لاستغلال الرمز في الوصول إلى الحساب.", en: "Because a few minutes is enough for an attacker to misuse the code." }
+          },
+          {
+            id: "c",
+            label: { ar: "مشاركته إذا بدا الشخص مطّلعاً على تفاصيل بسيطة", en: "Share it if the person seems to know minor details" },
+            correct: false,
+            why: { ar: "لأن معرفة بعض التفاصيل العامة لا تثبت هوية الطرف الآخر.", en: "Because knowing minor public details does not prove identity." }
+          }
+        ]
+      },
+      {
+        type: { ar: "وعود أرباح مضمونة وسريعة", en: "Guaranteed Fast Return Trap" },
+        text: {
+          ar: "إعلان يعد بمضاعفة الرصيد بسرعة وبنسبة مضمونة دون أي مخاطرة مقابل إرسال رصيد أولي.",
+          en: "An ad promises fast, risk-free balance multiplication in exchange for sending an initial deposit."
+        },
+        options: [
+          {
+            id: "a",
+            label: { ar: "تجربة مبلغ صغير أولاً لاختبار المصداقية", en: "Test with a small amount first to check credibility" },
+            correct: false,
+            why: { ar: "لأن وعود الأرباح المضمونة والسريعة خدعة كلاسيكية تفقدك ما ترسله.", en: "Because guaranteed fast return promises are classic traps that lose sent funds." }
+          },
+          {
+            id: "b",
+            label: { ar: "تجاهل العرض تماماً لأن الوعود المضمونة بلا مخاطرة غير واقعية", en: "Ignore the offer completely; risk-free guaranteed returns are unrealistic" },
+            correct: true,
+            why: { ar: "لأن الوعي بأن العروض المضمونة المبالغ فيها فخ يحمي رصيدك منذ البداية.", en: "Because recognizing unrealistic guaranteed returns protects funds upfront." }
+          },
+          {
+            id: "c",
+            label: { ar: "دعوة أصدقاء أولاً لمعرفة رأيهم قبل الإرسال", en: "Invite friends first to see what they think before sending" },
+            correct: false,
+            why: { ar: "لأن السؤال لا يغير حقيقة أن الفخ يكمن في إرسال الرصيد لعرض مضمون.", en: "Because asking around does not change the risk of sending funds to a guaranteed trap." }
+          }
+        ]
       }
     ];
 
@@ -1035,6 +1199,84 @@
             why: { ar: "لأن مشاركة الشاشة قد تكشف رموزاً حساسة أو إشعارات أمان خاصة بحسابك.", en: "Because screen sharing can expose sensitive codes or security notifications." }
           }
         ]
+      },
+      {
+        text: {
+          ar: "وصلتك رسالة تدّعي أن هناك تحديثاً إجبارياً يتطلب إعادة إدخال عبارة الاسترداد خلال ساعة لتفادي تجميد الرصيد.",
+          en: "You get a message claiming a mandatory update requires re-entering your passphrase within an hour to avoid frozen funds."
+        },
+        options: [
+          {
+            id: "d1",
+            label: { ar: "تجاهل الرسالة وعدم إدخال عبارة الاسترداد في أي موقع أو صفحة", en: "Ignore the message and never enter your passphrase on any site or page" },
+            correct: true,
+            why: { ar: "لأن عبارة الاسترداد سرية للغاية ولا تُطلب عبر روابط أو نماذج تحديث.", en: "Because a passphrase is strictly confidential and never requested via update forms." }
+          },
+          {
+            id: "d2",
+            label: { ar: "إدخالها لأن المهلة ساعة واحدة فقط", en: "Enter it because there is only a one-hour window" },
+            correct: false,
+            why: { ar: "لأن الاستعجال الزمني أسلوب ضغط نفسي شائع لدى المحتالين.", en: "Because time pressure is a common scammer tactic." }
+          },
+          {
+            id: "d3",
+            label: { ar: "إرسالها في رسالة خاصة لمتطوع يبدو خبيراً", en: "Send it in a DM to a volunteer who seems knowledgeable" },
+            correct: false,
+            why: { ar: "لأن مشاركة عبارة الاسترداد مع أي شخص تعرّض المحفظة لخطر فوري.", en: "Because sharing a passphrase with anyone puts the wallet at immediate risk." }
+          }
+        ]
+      },
+      {
+        text: {
+          ar: "رابط يشبه اسم منصة رسمية يظهر في إعلان خارجي ويطلب تسجيل الدخول للحصول على رصيد ترحيبي فوري.",
+          en: "A link resembling an official platform appears in an external ad and asks you to sign in for an instant welcome bonus."
+        },
+        options: [
+          {
+            id: "d1",
+            label: { ar: "تسجيل الدخول فوراً للحصول على الرصيد الترحيبي", en: "Sign in immediately to claim the welcome bonus" },
+            correct: false,
+            why: { ar: "لأن إعلانات المكافآت الفورية خارج المسارات الرسمية غالباً ما تكون صفحات تصيد.", en: "Because instant bonus ads outside official flows are often phishing pages." }
+          },
+          {
+            id: "d2",
+            label: { ar: "تجنب الرابط والاعتماد على المسارات الموثوقة والمعروفة فقط", en: "Avoid the link and use only trusted, verified pathways" },
+            correct: true,
+            why: { ar: "لأن الالتزام بالمسارات الموثوقة يقلل بشكل كبير من خطر التصيد الاحتيالي.", en: "Because sticking to verified pathways greatly reduces phishing risk." }
+          },
+          {
+            id: "d3",
+            label: { ar: "فتح الرابط في متصفح آخر دون حفظ كلمة المرور", en: "Open the link in another browser without saving the password" },
+            correct: false,
+            why: { ar: "لأن إدخال بياناتك في صفحة مزيفة يعرّضها للالتقاط فوراً.", en: "Because entering credentials on a fake page exposes them immediately." }
+          }
+        ]
+      },
+      {
+        text: {
+          ar: "شخص يطلب منك تسليم رمز رقمي أو خدمة مقابل وعد بإرسال المقابل بعد التحقق من حسابه غداً.",
+          en: "Someone asks you to deliver a digital code or service in exchange for a promise to send payment after checking their account tomorrow."
+        },
+        options: [
+          {
+            id: "d1",
+            label: { ar: "رفض التسليم المسبق حتى تتحقق شروط الاتفاق بوضوح", en: "Decline early delivery until agreement terms are clearly verified" },
+            correct: true,
+            why: { ar: "لأن التسليم المسبق دون ضمان واضح يضعك في موقف مكشوف.", en: "Because early delivery without clear assurance leaves you exposed." }
+          },
+          {
+            id: "d2",
+            label: { ar: "التسليم لأن الشخص نشط في المجتمع", en: "Deliver because the person is active in the community" },
+            correct: false,
+            why: { ar: "لأن النشاط العام لا يغني عن التحقق الواضح في المعاملات.", en: "Because general activity does not replace clear transaction verification." }
+          },
+          {
+            id: "d3",
+            label: { ar: "التسليم بعد أخذ وعد صوتي سريع", en: "Deliver after a quick voice promise" },
+            correct: false,
+            why: { ar: "لأن الوعود غير الموثقة لا تحمي حقك بعد التسليم.", en: "Because unverified promises do not protect you after delivery." }
+          }
+        ]
       }
     ];
 
@@ -1071,9 +1313,20 @@
       return DAILY_POOL[dayNum % DAILY_POOL.length];
     }
 
+    function getRankLabel(pts) {
+      if (lang === "ar") {
+        if (pts >= 800) return "الرتبة: درع ذهبي";
+        if (pts >= 350) return "الرتبة: حارس يقظ";
+        return "الرتبة: متدرب أمان";
+      }
+      if (pts >= 800) return "Rank: Golden Shield";
+      if (pts >= 350) return "Rank: Alert Guardian";
+      return "Rank: Safety Cadet";
+    }
+
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("shieldquest_pi_v3");
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("shieldquest_pi_v4");
         if (!raw) return;
         const data = JSON.parse(raw);
         if (data.lang) lang = data.lang;
@@ -1197,6 +1450,7 @@
       document.getElementById("simPtsVal").textContent = points;
       document.getElementById("homePtsVal").textContent = points;
       document.getElementById("homeStreakVal").textContent = streak;
+      document.getElementById("homeRankPill").textContent = getRankLabel(points);
       document.getElementById("ptsVal").textContent = points;
     }
 
@@ -1209,6 +1463,9 @@
       document.getElementById("themeIconSvg").innerHTML = isLight
         ? '<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>'
         : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+
+      const piBtn = document.getElementById("piBtn");
+      piBtn.classList.toggle("connected", Boolean(userName));
     }
 
     function toggleSound() {
@@ -1223,6 +1480,25 @@
       syncVisualControls();
       saveState();
       playTone("click");
+    }
+
+    function renderPolicy() {
+      const el = document.getElementById("policyContent");
+      if (lang === "ar") {
+        el.innerHTML = `
+          <h3>عن ShieldQuest: Pi Safety Academy</h3>
+          <p>تطبيق تفاعلي يهدف إلى تدريب أعضاء مجتمع <span class="ltr">Pi</span> على اكتشاف رسائل التصيد، الروابط المشبوهة، ومحاولات طلب عبارة الاسترداد قبل الوقوع في فخ الاحتيال.</p>
+          <h3>سياسة الخصوصية والبيانات</h3>
+          <p>نلتزم بمبدأ تقليل جمع البيانات: تُحفظ نقاطك، سلسلة التحدي اليومي، ولغة/مظهر الواجهة محلياً على جهازك لتحسين تجربتك. عند تسجيل الدخول بحساب <span class="ltr">Pi</span>، يُستخدم اسم المستخدم (<span class="ltr">username</span>) فقط لعرض هويتك داخل التطبيق دون جمع بيانات حساسة إضافية.</p>
+        `;
+      } else {
+        el.innerHTML = `
+          <h3>About ShieldQuest: Pi Safety Academy</h3>
+          <p>An interactive training app designed to help <span class="ltr">Pi</span> community members spot phishing messages, lookalike links, and passphrase traps before falling for scams.</p>
+          <h3>Privacy & Data Policy</h3>
+          <p>We follow data-minimization practices: your points, daily streak, and UI preferences are stored locally on your device. When signing in with <span class="ltr">Pi</span>, only your <span class="ltr">username</span> is used for in-app identity without collecting extra sensitive data.</p>
+        `;
+      }
     }
 
     function applyTranslations() {
@@ -1248,24 +1524,28 @@
       badge.classList.toggle("hidden", !doneToday);
 
       document.getElementById("menuBoardTitle").textContent = t.boardTitle;
+      document.getElementById("menuPolicyTitle").textContent = t.policyTitle;
+      document.getElementById("menuPolicyDesc").textContent = t.policyDesc;
+      document.getElementById("policyPageTitle").textContent = t.policyTitle;
+
       document.getElementById("simPtsPrefix").textContent = t.simPtsPrefix;
       document.getElementById("summaryTitle").textContent = t.summaryTitle;
       document.getElementById("rateStageTitle").textContent = t.rateStageTitle;
       document.getElementById("rateStageHint").textContent = t.rateStageHint;
       document.getElementById("closeToHomeBtn").textContent = t.closeBtn;
       document.getElementById("piBtn").innerHTML = userName
-        ? `<span class="ltr">${userName}</span>`
+        ? `✓ <span class="ltr">${userName}</span>`
         : `<span class="ltr">Sign in with Pi</span>`;
 
       const fwdArrow = isAr ? "←" : "→";
       const bwdArrow = isAr ? "→" : "←";
-      ["menuArrow1", "menuArrow2", "menuArrow3", "nextArrowSim"].forEach(id => {
+      ["menuArrow1", "menuArrow2", "menuArrow3", "menuArrow4", "nextArrowSim"].forEach(id => {
         document.getElementById(id).textContent = fwdArrow;
       });
-      ["backArrowMenu", "backArrowSim", "backArrowDaily", "backArrowBoard"].forEach(id => {
+      ["backArrowMenu", "backArrowSim", "backArrowDaily", "backArrowBoard", "backArrowPolicy"].forEach(id => {
         document.getElementById(id).textContent = bwdArrow;
       });
-      ["backLabelMenu", "backLabelSim", "backLabelDaily", "backLabelBoard"].forEach(id => {
+      ["backLabelMenu", "backLabelSim", "backLabelDaily", "backLabelBoard", "backLabelPolicy"].forEach(id => {
         document.getElementById(id).textContent = t.back;
       });
       document.getElementById("nextLabelSim").textContent = simIdx + 1 < SCENARIOS.length ? t.next : t.finish;
@@ -1278,7 +1558,9 @@
       document.getElementById("thPts").textContent = t.thPts;
       document.getElementById("thAcc").textContent = t.thAcc;
 
+      syncVisualControls();
       updateGreenProgressIndicator();
+      renderPolicy();
 
       if (currentPage === "sim") renderSim();
       if (currentPage === "summary") renderSummary();
@@ -1298,7 +1580,7 @@
       if (id === "summary") {
         showThankCard = false;
       }
-      ["page-home", "page-menu", "page-sim", "page-summary", "page-daily", "page-board"].forEach(p => {
+      ["page-home", "page-menu", "page-sim", "page-summary", "page-daily", "page-board", "page-policy"].forEach(p => {
         document.getElementById(p).classList.toggle("hidden", p !== "page-" + id);
       });
       applyTranslations();
@@ -1479,14 +1761,14 @@
         const memberHtml = userName ? `<span class="ltr">${memberName}</span>` : memberName;
 
         if (lang === "ar") {
-          document.getElementById("praiseTitle").textContent =
-            `ألف شكر وتقدير لك يا ${memberName}! مساهمتك رائعة ومشرّفة`;
+          document.getElementById("praiseTitle").innerHTML =
+            `ألف شكر وتقدير لك يا ${memberHtml}! مساهمتك رائعة ومشرّفة`;
           document.getElementById("appreciationBody").innerHTML =
             `نشكرك على دخولك وتفاعلك ومشاركتك القيّمة في <span class="ltr">ShieldQuest: Pi Safety Academy</span>.<br>` +
             `نثني على وعيك ويقظتك وحرصك على حماية حسابك ومجتمع <span class="ltr">Pi</span> من أساليب الاحتيال. حضورك ومساهمتك يضيفان قيمة حقيقية لهذا المشروع.`;
         } else {
-          document.getElementById("praiseTitle").textContent =
-            `Big thank you and appreciation, ${memberName}! Your contribution is inspiring`;
+          document.getElementById("praiseTitle").innerHTML =
+            `Big thank you and appreciation, ${memberHtml}! Your contribution is inspiring`;
           document.getElementById("appreciationBody").innerHTML =
             `Thank you for joining, engaging, and contributing to <span class="ltr">ShieldQuest: Pi Safety Academy</span>.<br>` +
             `We truly praise your awareness and dedication to protecting accounts and the <span class="ltr">Pi</span> community from scams. Your participation makes a real difference.`;
@@ -1608,6 +1890,12 @@
       `).join("");
     }
 
+    function onIncompletePaymentFound(payment) {
+      try {
+        console.log("Incomplete Pi payment detected:", payment);
+      } catch {}
+    }
+
     async function signInWithPi() {
       playTone("click");
       if (window.Pi && typeof window.Pi.authenticate === "function") {
@@ -1615,7 +1903,7 @@
           if (typeof window.Pi.init === "function") {
             window.Pi.init({ version: "2.0" });
           }
-          const auth = await window.Pi.authenticate(["username"], () => {});
+          const auth = await window.Pi.authenticate(["username"], onIncompletePaymentFound);
           if (auth && auth.user && auth.user.username) {
             userName = auth.user.username;
             saveState();
