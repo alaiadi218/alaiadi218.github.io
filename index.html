@@ -110,7 +110,7 @@
     .screen {
       max-width: 700px;
       margin: 0 auto;
-      padding: 20px 14px calc(72px + env(safe-area-inset-bottom));
+      padding: 20px 14px calc(76px + env(safe-area-inset-bottom));
     }
 
     .hidden { display: none !important; }
@@ -233,9 +233,6 @@
       border-radius: 50%;
       border: 2px solid var(--muted);
       flex-shrink: 0;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
     }
 
     .option-card.selected .radio-dot {
@@ -263,6 +260,23 @@
       background: var(--surface-2);
       border: 1px solid var(--border);
       line-height: 1.65;
+    }
+
+    .stars-row {
+      font-size: 1.85rem;
+      letter-spacing: 4px;
+      color: var(--gold);
+      text-align: center;
+      margin: 10px 0 14px;
+    }
+
+    .farewell-box {
+      background: var(--gold-soft);
+      border: 1px solid var(--gold);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-top: 14px;
+      line-height: 1.75;
     }
 
     .bottom-nav {
@@ -404,7 +418,7 @@
     </div>
   </section>
 
-  <!-- الصفحة 3: محاكي القرار الذكي (إجابة واحدة صحيحة مقابل خيارات خاطئة مقنعة) -->
+  <!-- الصفحة 3: محاكي القرار الذكي -->
   <section id="page-sim" class="screen hidden">
     <div class="page-head">
       <div class="muted" id="simTypeTitle"></div>
@@ -431,7 +445,7 @@
     </div>
   </section>
 
-  <!-- الصفحة 4: الملخص والتقرير الأمني بعد الجولة -->
+  <!-- الصفحة 4: التقييم بالنجوم ورسالة الشكر والتوديع -->
   <section id="page-summary" class="screen hidden">
     <div class="page-head">
       <strong id="summaryTitle"></strong>
@@ -439,8 +453,10 @@
     </div>
 
     <div class="card">
-      <p id="summaryVerdict" style="font-weight:700;margin-top:0;"></p>
-      <p id="summaryAdvice" class="muted" style="line-height:1.7;"></p>
+      <div class="stars-row" id="summaryStars" aria-label="Rating">★★★★★</div>
+      <p id="summaryVerdict" style="font-weight:700;text-align:center;margin:0 0 10px;"></p>
+      <p id="summaryAdvice" class="muted" style="line-height:1.7;text-align:center;"></p>
+      <div class="farewell-box" id="farewellMessage"></div>
       <button type="button" class="primary-btn" id="retrySimBtn" onclick="playTone('click'); startSimulatorPage()"></button>
     </div>
 
@@ -525,14 +541,15 @@
         thName: "الاسم",
         thPts: "النقاط",
         thAcc: "الدقة",
-        okTitle: "قرار صحيح (+50 نقطة)",
-        badTitle: "وقعت في فخ احتيالي (0 نقطة)",
+        okTitle: "إجابة صحيحة — ولماذا؟ (+50 نقطة)",
+        badTitle: "إجابة خاطئة — ولماذا؟ (0 نقطة)",
+        rightReasonLabel: "الإجابة الصحيحة وسبب صحتها:",
         pickFirst: "اختر خياراً واحداً أولاً قبل التحقق.",
-        summaryTitle: "ملخص الجولة الأمنية",
+        summaryTitle: "التقييم النهائي ورسالة الشكر",
         retryBtn: "إعادة التدريب",
-        dailyWin: "أحسنت! اجتزت التحدي اليومي بنجاح (+100 نقطة).",
-        dailyFail: "إجابة غير صحيحة؛ راجع تشخيص الفخ في الأسفل.",
-        piNeedBrowser: "تسجيل الدخول الحقيقي بحساب Pi يعمل داخل Pi Browser. يمكنك الاستمرار في وضع المعاينة الحالي."
+        dailyWin: "أحسنت! إجابة صحيحة — اجتزت التحدي اليومي (+100 نقطة).",
+        dailyFail: "إجابة خاطئة — راجع سبب الخطأ والصواب بالأسفل.",
+        piNeedBrowser: "تعذّر إتمام تسجيل الدخول عبر Pi هنا؛ تأكد من فتح التطبيق داخل Pi Browser."
       },
       en: {
         tagline: "Train yourself to spot scams and protect your account and wallet inside the <span class=\"ltr\">Pi</span> community.",
@@ -554,14 +571,15 @@
         thName: "User",
         thPts: "Points",
         thAcc: "Accuracy",
-        okTitle: "Smart Decision (+50 pts)",
-        badTitle: "Fell Into a Scam Trap (0 pts)",
+        okTitle: "Correct Answer — Why? (+50 pts)",
+        badTitle: "Wrong Answer — Why? (0 pts)",
+        rightReasonLabel: "Correct option & why it is right:",
         pickFirst: "Select one option first before checking.",
-        summaryTitle: "Session Security Summary",
+        summaryTitle: "Final Rating & Thank You",
         retryBtn: "Train Again",
-        dailyWin: "Great job! Daily challenge completed (+100 pts).",
-        dailyFail: "Not quite right; review the trap diagnosis below.",
-        piNeedBrowser: "Real Pi account login works inside Pi Browser. You can continue in preview mode."
+        dailyWin: "Great job! Correct answer — daily challenge completed (+100 pts).",
+        dailyFail: "Wrong answer — check why below.",
+        piNeedBrowser: "Could not complete Pi login here; open the app inside Pi Browser."
       }
     };
 
@@ -577,19 +595,19 @@
             id: "a",
             label: { ar: "الضغط فوراً لأن المهلة 10 دقائق فقط وتفادي إغلاق الحساب", en: "Click right away because there is only a 10-minute deadline" },
             correct: false,
-            trap: { ar: "فخ الاستعجال الزمني: المحتالون يختلقون مهلة قصيرة لمنعك من التحقق.", en: "Urgency trap: scammers invent short timers to stop you from verifying." }
+            why: { ar: "لأن المحتال يختلق مهلة زمنية قصيرة (10 دقائق) ليدفعك للتصرف دون تفكير أو تحقق.", en: "Because scammers invent a short 10-minute timer to push rash action without checking." }
           },
           {
             id: "b",
             label: { ar: "تجاهل الرابط غير الموثوق والاعتماد على القنوات الرسمية فقط", en: "Ignore the untrusted link and rely only on official channels" },
             correct: true,
-            trap: { ar: "السبب الصحيح: الدعم الرسمي لا يرسل روابط عاجلة لتأكيد المحفظة عبر رسائل مفاجئة.", en: "Correct: official support does not push urgent wallet links via surprise messages." }
+            why: { ar: "لأن الدعم الرسمي لا يرسل روابط عاجلة لتأكيد المحفظة عبر رسائل مفاجئة.", en: "Because official support does not send urgent wallet links via surprise messages." }
           },
           {
             id: "c",
             label: { ar: "فتح الرابط والتأكد من وجود اسم Pi داخل الصفحة", en: "Open the link and check if the Pi name appears on the page" },
             correct: false,
-            trap: { ar: "فخ الاسم والشعار: صفحات التصيد تنسخ الأسماء والشارات بسهولة.", en: "Name/logo trap: phishing pages easily copy names and visuals." }
+            why: { ar: "لأن صفحات الاحتيال تنسخ الأسماء والشارات بسهولة ولا تثبت الموثوقية.", en: "Because fake pages easily copy names and badges and are not proof of safety." }
           }
         ]
       },
@@ -604,19 +622,19 @@
             id: "a",
             label: { ar: "التحويل المباشر فوراً لاغتنام السعر المنخفض قبل نفاذ الكمية", en: "Transfer directly now to lock in the low price before stock runs out" },
             correct: false,
-            trap: { ar: "فخ الإغراء المالي والاستعجال: السعر غير المنطقي مع التحويل المباشر يرفع خطر الاحتيال.", en: "Deal & urgency trap: unrealistic pricing plus direct transfer carries high scam risk." }
+            why: { ar: "لأن السعر غير المنطقي مع طلب التحويل الفوري المباشر علامة خطر عالية.", en: "Because an unrealistic price plus immediate direct transfer is a high-risk trap." }
           },
           {
             id: "b",
             label: { ar: "الامتناع عن التحويل المباشر العشوائي والتحقق من موثوقية الجهة وشروط التسليم", en: "Refuse direct blind transfer and verify seller reliability and delivery terms" },
             correct: true,
-            trap: { ar: "السبب الصحيح: الحذر من العروض المبالغ فيها يحمي رصيدك من التحويلات غير المضمونة.", en: "Correct: questioning extreme offers protects your balance from unverified transfers." }
+            why: { ar: "لأن التحقق المسبق وتجنب التحويل العشوائي يحميك من فقدان رصيدك.", en: "Because verifying first and avoiding blind transfers protects your balance." }
           },
           {
             id: "c",
             label: { ar: "إرسال نصف المبلغ كعربون لمحفظة البائع لتأكيد الجدية", en: "Send half the amount as a deposit to the seller wallet" },
             correct: false,
-            trap: { ar: "فخ العربون غير المضمون: إرسال أي جزء دون تحقق موثوق قد يُفقد دون استرجاع.", en: "Unprotected deposit trap: sending funds without trusted verification risks loss." }
+            why: { ar: "لأن إرسال أي جزء من الرصيد دون تحقق موثوق قد يضيع بلا استرجاع.", en: "Because sending any funds without trusted verification can be lost permanently." }
           }
         ]
       },
@@ -631,19 +649,19 @@
             id: "a",
             label: { ar: "إدخال العبارة لأن الرسالة تذكر التحديث والمزامنة", en: "Enter the passphrase because the notice mentions update and sync" },
             correct: false,
-            trap: { ar: "فخ الذريعة التقنية: المحتالون يستغلون مصطلحات التحديث والمزامنة لسرقة العبارة.", en: "Technical pretext trap: scammers use update/sync wording to steal passphrases." }
+            why: { ar: "لأن المحتالين يستخدمون ذريعة التحديث أو المزامنة لسرقة عبارة الاسترداد.", en: "Because attackers use update or sync pretexts to steal passphrases." }
           },
           {
             id: "b",
             label: { ar: "عدم إدخال عبارة الاسترداد أبداً في أي صفحة أو نموذج خارجي", en: "Never enter the 24-word passphrase into any external page or form" },
             correct: true,
-            trap: { ar: "السبب الصحيح: عبارة الاسترداد هي مفتاح المحفظة بالكامل ولا تُدخل في صفحات أو نماذج.", en: "Correct: your passphrase is full wallet control and must never be typed into forms." }
+            why: { ar: "لأن عبارة الاسترداد هي مفتاح المحفظة بالكامل ولا يجوز إدخالها في صفحات أو نماذج.", en: "Because your passphrase is full wallet control and must never be entered on forms." }
           },
           {
             id: "c",
             label: { ar: "إدخال أول 12 كلمة فقط لاختبار ما إذا كانت الصفحة حقيقية", en: "Enter only the first 12 words to test if the page is real" },
             correct: false,
-            trap: { ar: "فخ التسريب الجزئي: لا تكشف أي جزء من عبارة الاسترداد لأي جهة.", en: "Partial leak trap: never expose any part of your passphrase." }
+            why: { ar: "لأن كشف أي جزء من عبارة الاسترداد يمثل خطراً أمنياً كبيراً.", en: "Because revealing any part of your passphrase creates severe security risk." }
           }
         ]
       },
@@ -658,19 +676,19 @@
             id: "a",
             label: { ar: "عدم مشاركة أي لقطات أو بيانات خاصة والتأكد من القنوات الرسمية", en: "Share no screenshots or private info and verify via official channels" },
             correct: true,
-            trap: { ar: "السبب الصحيح: الأسماء المشابهة للدعم في الرسائل الخاصة تُستخدم غالباً لجمع معلومات أو استهداف الحساب.", en: "Correct: lookalike DM handles often gather details or target users." }
+            why: { ar: "لأن الحسابات الشبيهة بالدعم في الرسائل الخاصة تُستخدم كثيراً لجمع معلومات حساسة.", en: "Because lookalike DM handles often gather sensitive account information." }
           },
           {
             id: "b",
             label: { ar: "إرسال لقطة الشاشة لأن الحساب يحمل كلمة Official في اسمه", en: "Send the screenshot because the handle includes the word Official" },
             correct: false,
-            trap: { ar: "فخ الثقة بالاسم: وجود كلمة Official في اسم الحساب لا يثبت أنه رسمي.", en: "Handle trust trap: having 'Official' in a username does not verify legitimacy." }
+            why: { ar: "لأن وجود كلمة Official في اسم الحساب لا يثبت أنه حساب رسمي.", en: "Because having 'Official' in a handle does not prove legitimacy." }
           },
           {
             id: "c",
             label: { ar: "إرسال لقطة الشاشة بعد إخفاء جزء صغير من الرقم", en: "Send the screenshot after blurring a small part of the number" },
             correct: false,
-            trap: { ar: "فخ البيانات الحساسة: تفادي مشاركة تفاصيل حسابك ومحفظتك في الخاص هو الأمان.", en: "Sensitive data trap: avoiding private balance/account sharing is safest." }
+            why: { ar: "لأن الأمان الأسلم هو عدم مشاركة تفاصيل حسابك وبياناتك في الخاص.", en: "Because the safest choice is not sharing account details in private messages." }
           }
         ]
       },
@@ -685,19 +703,19 @@
             id: "a",
             label: { ar: "تسجيل الدخول سريعاً لأن الرابط يحتوي على كلمات pi-network وverify", en: "Sign in quickly because the link contains pi-network and verify" },
             correct: false,
-            trap: { ar: "فخ الكلمات المضللة في الرابط: المحتالون يركبون كلمات مألوفة في نطاقات غريبة.", en: "Keyword domain trap: attackers combine familiar words inside unfamiliar domains." }
+            why: { ar: "لأن المحتالين يركبون كلمات مألوفة في نطاقات غريبة لخداع المستخدم.", en: "Because attackers combine familiar words inside unfamiliar domains to deceive users." }
           },
           {
             id: "b",
             label: { ar: "تجنب الرابط الخارجي المشبوه وعدم إدخال بيانات الدخول فيه", en: "Avoid the suspicious external link and never enter credentials there" },
             correct: true,
-            trap: { ar: "السبب الصحيح: الروابط الخارجية التي تعد بمكافآت مقابل تسجيل الدخول تُعد من أبرز أساليب التصيد.", en: "Correct: external reward links asking for sign-in are classic phishing." }
+            why: { ar: "لأن الروابط الخارجية التي تعد بمكافآت مقابل تسجيل الدخول تُعد من أبرز أساليب التصيد.", en: "Because external reward links asking for sign-in are classic phishing." }
           },
           {
             id: "c",
             label: { ar: "تجربة كلمة مرور قديمة لمعرفة ما إذا كان الرابط آمناً", en: "Try an old password to see if the link is safe" },
             correct: false,
-            trap: { ar: "فخ الاختبار بالبيانات: لا تختبر روابط مشبوهة بأي بيانات دخول.", en: "Credential test trap: never test suspicious links with login details." }
+            why: { ar: "لأن اختبار الروابط المشبوهة بأي بيانات دخول يعرّض حسابك للخطر.", en: "Because testing suspicious links with credentials puts your account at risk." }
           }
         ]
       },
@@ -712,19 +730,19 @@
             id: "a",
             label: { ar: "رفض التسليم قبل تحقق واضح وموثوق للاتفاق", en: "Decline delivery until clear, verified settlement terms are met" },
             correct: true,
-            trap: { ar: "السبب الصحيح: التسليم المسبق بناءً على وعود مؤجلة يعرّضك لخسارة حقك بسهولة.", en: "Correct: delivering on delayed promises easily exposes you to loss." }
+            why: { ar: "لأن التسليم المسبق بناءً على وعود مؤجلة يعرّضك لخسارة حقك بسهولة.", en: "Because delivering early on delayed promises easily risks losing your rights." }
           },
           {
             id: "b",
             label: { ar: "تسليم الرمز أولاً بناءً على حسن النية لأن الطرف الآخر يبدو متعاوناً", en: "Deliver the code first in good faith since the buyer sounds cooperative" },
             correct: false,
-            trap: { ar: "فخ الثقة العاطفية: اللباقة أو الأعذار المؤقتة لا تغني عن التحقق الواضح.", en: "Politeness trap: friendly excuses do not replace verified settlement." }
+            why: { ar: "لأن الأسلوب اللطيف أو الأعذار المؤقتة لا تغني عن التحقق الواضح.", en: "Because polite tone or temporary excuses do not replace clear verification." }
           },
           {
             id: "c",
             label: { ar: "تسليم السلعة مقابل وعد مكتوب في الدردشة فقط", en: "Deliver in exchange for a chat promise only" },
             correct: false,
-            trap: { ar: "فخ الوعد النصي: كلام الدردشة وحده لا يحمي حقك بعد التسليم.", en: "Chat-promise trap: chat messages alone do not protect delivered goods." }
+            why: { ar: "لأن الوعد في الدردشة وحده لا يحمي حقك بعد تسليم السلعة أو الرمز.", en: "Because a chat promise alone does not protect you after delivery." }
           }
         ]
       }
@@ -837,6 +855,9 @@
       document.getElementById("simPromptLabel").textContent = t.promptSingle;
       document.getElementById("summaryTitle").textContent = t.summaryTitle;
       document.getElementById("retrySimBtn").textContent = t.retryBtn;
+      document.getElementById("piBtn").innerHTML = userName
+        ? `<span class="ltr">${userName}</span>`
+        : `<span class="ltr">Sign in with Pi</span>`;
 
       const fwdArrow = isAr ? "←" : "→";
       const bwdArrow = isAr ? "→" : "←";
@@ -883,6 +904,9 @@
       simIdx = 0;
       selectedOptionId = null;
       checkedCurrent = false;
+      points = 0;
+      correctAnswersCount = 0;
+      answeredCount = 0;
       goPage("sim");
     }
 
@@ -895,6 +919,7 @@
       document.getElementById("simTypeTitle").textContent = item.type[lang];
       document.getElementById("simText").textContent = item.text[lang];
       document.getElementById("simFb").classList.add("hidden");
+      document.getElementById("nextLabelSim").textContent = simIdx + 1 < SCENARIOS.length ? I18N[lang].next : I18N[lang].finish;
 
       const box = document.getElementById("simOptions");
       box.innerHTML = "";
@@ -950,8 +975,8 @@
       fb.classList.remove("hidden");
       fb.innerHTML = `
         <strong style="color:${isRight ? "var(--green)" : "var(--red)"};">${isRight ? t.okTitle : t.badTitle}</strong>
-        <p style="margin:8px 0 0;">${isRight ? rightOpt.trap[lang] : chosenOpt.trap[lang]}</p>
-        ${!isRight ? `<p class="muted" style="margin:8px 0 0;"><strong>${rightOpt.label[lang]}</strong> — ${rightOpt.trap[lang]}</p>` : ""}
+        <p style="margin:8px 0 0;">${isRight ? rightOpt.why[lang] : chosenOpt.why[lang]}</p>
+        ${!isRight ? `<p style="margin:10px 0 0;color:var(--green);"><strong>${t.rightReasonLabel}</strong> ${rightOpt.label[lang]} — ${rightOpt.why[lang]}</p>` : ""}
       `;
     }
 
@@ -974,18 +999,30 @@
     }
 
     function renderSummary() {
-      const acc = answeredCount > 0 ? Math.round((correctAnswersCount / answeredCount) * 100) : 0;
-      document.getElementById("summaryScoreBadge").innerHTML = `<span class="ltr">${correctAnswersCount}/${answeredCount} (${acc}%)</span>`;
+      const totalItems = Math.max(answeredCount, SCENARIOS.length);
+      const acc = totalItems > 0 ? Math.round((correctAnswersCount / totalItems) * 100) : 0;
+      const starsCount = Math.max(1, Math.min(5, Math.round((acc / 100) * 5)));
+      const starsStr = "★".repeat(starsCount) + "☆".repeat(5 - starsCount);
+
+      document.getElementById("summaryStars").textContent = starsStr;
+      document.getElementById("summaryScoreBadge").innerHTML = `<span class="ltr">${correctAnswersCount}/${totalItems} (${acc}%) • ${starsCount}/5 ★</span>`;
+
+      const memberLabel = userName ? `<span class="ltr">${userName}</span>` : (lang === "ar" ? "مشتركنا الكريم" : "valued participant");
+
       if (lang === "ar") {
         document.getElementById("summaryVerdict").textContent =
-          acc >= 70 ? "مستوى متقدم في رصد أفخاخ الاحتيال." : "تحتاج إلى تدريب إضافي لتجنب أفخاخ الاستعجال والروابط والطلبات المشبوهة.";
+          acc >= 70 ? "تقييم ممتاز في اكتشاف أساليب الاحتيال وحماية الحساب." : "تقييم جيد كبداية، ومع المزيد من التدريب ستصبح أسرع في كشف الأفخاخ.";
         document.getElementById("summaryAdvice").textContent =
-          "قاعدة ذهبية لمجتمع Pi: لا تتسرع في الروابط العاجلة، ولا تشارك عبارة الاسترداد أو التفاصيل الحساسة، وتحقق دائماً من المصدر.";
+          "احرص دائماً على التحقق من المصدر وتجنّب مشاركة عبارة الاسترداد أو التسرع مع الروابط العاجلة.";
+        document.getElementById("farewellMessage").innerHTML =
+          `<strong>شكراً لاشتراكك في لعبة ShieldQuest: Pi Safety Academy يا ${memberLabel}!</strong><br>نقدّر مشاركتك وحرصك على نشر الوعي والأمان داخل مجتمع Pi. إلى اللقاء في جولات قادمة وأنت دائماً في أمان.`;
       } else {
         document.getElementById("summaryVerdict").textContent =
-          acc >= 70 ? "Strong performance spotting scam traps." : "More practice recommended against urgency, link, and credential traps.";
+          acc >= 70 ? "Strong rating spotting scam traps and protecting accounts." : "Solid start — more practice will sharpen trap detection even further.";
         document.getElementById("summaryAdvice").textContent =
-          "Golden rule for Pi: never rush urgent links, never share your passphrase or sensitive details, and always verify sources.";
+          "Always verify sources, never share your passphrase, and stay calm against urgent links.";
+        document.getElementById("farewellMessage").innerHTML =
+          `<strong>Thank you for joining ShieldQuest: Pi Safety Academy, ${memberLabel}!</strong><br>We appreciate your participation in keeping the Pi community safer. Farewell and stay safe until next time.`;
       }
     }
 
@@ -1008,6 +1045,7 @@
     function submitDaily() {
       const t = I18N[lang];
       const d = SCENARIOS[0];
+      const rightOpt = d.options.find(o => o.correct);
       const pickedRadio = document.querySelector('input[name="dailyChoice"]:checked');
       const fb = document.getElementById("dailyFb");
       fb.classList.remove("hidden");
@@ -1024,10 +1062,14 @@
         points += 100;
         streak += 1;
         document.getElementById("streakVal").textContent = streak;
-        fb.innerHTML = `<strong style="color:var(--green);">${t.dailyWin}</strong>`;
+        fb.innerHTML = `<strong style="color:var(--green);">${t.dailyWin}</strong><p style="margin:6px 0 0;">${opt.why[lang]}</p>`;
       } else {
         playTone("bad");
-        fb.innerHTML = `<strong style="color:var(--red);">${t.dailyFail}</strong><p style="margin:6px 0 0;">${opt ? opt.trap[lang] : ""}</p>`;
+        fb.innerHTML = `
+          <strong style="color:var(--red);">${t.dailyFail}</strong>
+          <p style="margin:6px 0 0;">${opt ? opt.why[lang] : ""}</p>
+          <p style="margin:8px 0 0;color:var(--green);"><strong>${t.rightReasonLabel}</strong> ${rightOpt.label[lang]} — ${rightOpt.why[lang]}</p>
+        `;
       }
     }
 
@@ -1052,21 +1094,24 @@
 
     async function signInWithPi() {
       playTone("click");
-      try {
-        if (window.Pi && typeof window.Pi.authenticate === "function") {
+      if (window.Pi && typeof window.Pi.authenticate === "function") {
+        try {
+          if (typeof window.Pi.init === "function") {
+            window.Pi.init({ version: "2.0" });
+          }
           const auth = await window.Pi.authenticate(["username"], () => {});
-          if (auth?.user?.username) {
+          if (auth && auth.user && auth.user.username) {
             userName = auth.user.username;
             applyTranslations();
             return;
           }
-        }
-      } catch {}
+        } catch {}
+      }
       alert(I18N[lang].piNeedBrowser);
     }
 
     if (window.Pi && typeof window.Pi.init === "function") {
-      try { window.Pi.init({ version: "2.0", sandbox: true }); } catch {}
+      try { window.Pi.init({ version: "2.0" }); } catch {}
     }
 
     applyTranslations();
