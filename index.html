@@ -410,7 +410,7 @@
       font-weight: 800;
       font-size: 0.88rem;
       cursor: pointer;
-      margin-top: 10px;
+      margin-top: 8px;
       transition: background 0.15s ease, color 0.15s ease;
     }
 
@@ -419,14 +419,25 @@
       color: #0b0f17;
     }
 
+    .summary-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .summary-actions button {
+      margin-top: 0;
+      flex: 1;
+    }
+
     .feedback {
       margin-top: 8px;
       padding: 9px 11px;
       border-radius: 10px;
       background: var(--surface-2);
       border: 1px solid var(--border);
-      line-height: 1.5;
-      font-size: 0.84rem;
+      line-height: 1.48;
+      font-size: 0.83rem;
     }
 
     .rate-panel {
@@ -725,7 +736,7 @@
     </div>
   </section>
 
-  <!-- الصفحة 4: التقييم بالنجوم أولاً، ثم رسالة الشكر والمدح وزر إغلاق -->
+  <!-- الصفحة 4: التقييم بالنجوم أولاً، ثم رسالة الشكر والمدح وأزرار الانتقال -->
   <section id="page-summary" class="screen hidden">
     <div class="page-head">
       <strong id="summaryTitle"></strong>
@@ -743,7 +754,10 @@
         <div class="chosen-stars-badge" id="chosenStarsDisplay"></div>
         <div id="praiseTitle" style="font-weight:800;font-size:1rem;margin-bottom:6px;"></div>
         <div id="appreciationBody"></div>
-        <button type="button" class="close-btn" id="closeToHomeBtn" onclick="playTone('click'); closeSummaryToHome()"></button>
+        <div class="summary-actions">
+          <button type="button" class="secondary-btn" id="toBoardFromSummaryBtn" onclick="playTone('click'); goPage('board')"></button>
+          <button type="button" class="close-btn" id="closeToHomeBtn" onclick="playTone('click'); closeSummaryToHome()"></button>
+        </div>
       </div>
     </div>
   </section>
@@ -821,7 +835,7 @@
   </section>
 
   <script>
-    const STORAGE_KEY = "shieldquest_pi_v6";
+    const STORAGE_KEY = "shieldquest_pi_v7";
 
     const I18N = {
       ar: {
@@ -830,7 +844,7 @@
         supporterBtn: "فتح شارة حارس Pi الداعم (1 Pi)",
         supporterActiveBtn: "شارة حارس Pi الداعم مفعّلة ✓",
         supporterBadgeText: "حارس Pi داعم",
-        supporterUnlockedMsg: "تم تفعيل شارة حارس Pi الداعم وإضافة +150 نقطة!",
+        supporterUnlockedMsg: "تم فتح شارة حارس Pi الداعم وإضافة +150 نقطة (يتطلب تأكيد خادم للإنتاج).",
         menuTitle: "اختر وجهتك",
         guest: "زائر PiNet",
         simTitle: "محاكي القرار الأمني الذكي",
@@ -855,17 +869,18 @@
         thRank: "الرتبة",
         thPts: "النقاط",
         thAcc: "الدقة",
-        okTitle: "إجابة صحيحة — ولماذا؟ (+50 نقطة)",
-        badTitle: "إجابة خاطئة — ولماذا؟ (0 نقطة)",
-        rightReasonLabel: "الإجابة الصحيحة وسبب صحتها:",
+        okTitle: "إجابة صحيحة (+50 نقطة)",
+        badTitle: "إجابة خاطئة (0 نقطة)",
+        rightReasonLabel: "الصواب:",
         pickFirst: "اختر خياراً واحداً أولاً قبل التحقق.",
         checkBeforeNext: "اضغط على «تحقق» أولاً لمعرفة النتيجة قبل الانتقال.",
         summaryTitle: "تقييم اللعبة ورسالة الشكر",
         rateStageTitle: "ما تقييمك للعبة؟ اختر عدد النجوم",
         rateStageHint: "اختر من نجمة واحدة إلى 5 نجوم لعرض رسالة الشكر.",
+        toBoardBtn: "لوحة الترتيب",
         closeBtn: "إغلاق",
         dailyWin: "أحسنت! إجابة صحيحة — اجتزت التحدي اليومي (+100 نقطة و+1 سلسلة).",
-        dailyFail: "إجابة خاطئة — راجع سبب الخطأ والصواب بالأسفل. عد غداً لتحدٍ جديد.",
+        dailyFail: "إجابة خاطئة — راجع الصواب بالأسفل. عد غداً لتحدٍ جديد.",
         dailyAlready: "لقد أتممت تحدي اليوم بالفعل! عد غداً لتحدٍ جديد.",
         piNeedBrowser: "افتح التطبيق داخل Pi Browser لتنفيذ ميزة Pi الرسمية."
       },
@@ -875,7 +890,7 @@
         supporterBtn: "Unlock Pi Supporter Badge (1 Pi)",
         supporterActiveBtn: "Pi Supporter Badge Active ✓",
         supporterBadgeText: "Pi Supporter",
-        supporterUnlockedMsg: "Pi Supporter Badge unlocked and +150 pts added!",
+        supporterUnlockedMsg: "Pi Supporter Badge unlocked (+150 pts; backend approval/completion required in production).",
         menuTitle: "Choose Your Path",
         guest: "PiNet Guest",
         simTitle: "Smart Security Decision Simulator",
@@ -900,17 +915,18 @@
         thRank: "Rank",
         thPts: "Points",
         thAcc: "Accuracy",
-        okTitle: "Correct Answer — Why? (+50 pts)",
-        badTitle: "Wrong Answer — Why? (0 pts)",
-        rightReasonLabel: "Correct option & why it is right:",
+        okTitle: "Correct Answer (+50 pts)",
+        badTitle: "Wrong Answer (0 pts)",
+        rightReasonLabel: "Correct:",
         pickFirst: "Select one option first before checking.",
         checkBeforeNext: "Press 'Check' first to review your answer before moving on.",
         summaryTitle: "Game Rating & Thank You",
         rateStageTitle: "How do you rate the game? Choose stars",
         rateStageHint: "Pick from 1 to 5 stars to show your thank-you message.",
+        toBoardBtn: "Leaderboard",
         closeBtn: "Close",
         dailyWin: "Great job! Correct answer — daily challenge completed (+100 pts, +1 streak).",
-        dailyFail: "Wrong answer — check why below. Come back tomorrow for a new challenge.",
+        dailyFail: "Wrong answer — check the right answer below. Come back tomorrow for a new challenge.",
         dailyAlready: "You already completed today's challenge! Come back tomorrow.",
         piNeedBrowser: "Open this app inside Pi Browser to use this official Pi feature."
       }
@@ -1380,7 +1396,7 @@
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("shieldquest_pi_v5");
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("shieldquest_pi_v6");
         if (!raw) return;
         const data = JSON.parse(raw);
         if (data.lang) lang = data.lang;
@@ -1615,6 +1631,7 @@
       document.getElementById("summaryTitle").textContent = t.summaryTitle;
       document.getElementById("rateStageTitle").textContent = t.rateStageTitle;
       document.getElementById("rateStageHint").textContent = t.rateStageHint;
+      document.getElementById("toBoardFromSummaryBtn").textContent = t.toBoardBtn;
       document.getElementById("closeToHomeBtn").textContent = t.closeBtn;
       document.getElementById("piBtn").innerHTML = userName
         ? `✓ <span class="ltr">${userName}</span>`
@@ -1739,11 +1756,9 @@
         const chosenOpt = item.options.find(o => o.id === selectedOptionId);
         const isRight = savedAnswer.isRight;
         fb.classList.remove("hidden");
-        fb.innerHTML = `
-          <strong style="color:${isRight ? "var(--green)" : "var(--red)"};">${isRight ? t.okTitle : t.badTitle}</strong>
-          <p style="margin:6px 0 0;">${isRight ? rightOpt.why[lang] : chosenOpt.why[lang]}</p>
-          ${!isRight ? `<p style="margin:6px 0 0;color:var(--green);"><strong>${t.rightReasonLabel}</strong> ${rightOpt.label[lang]} — ${rightOpt.why[lang]}</p>` : ""}
-        `;
+        fb.innerHTML = isRight
+          ? `<strong style="color:var(--green);">${t.okTitle}</strong><p style="margin:5px 0 0;">${rightOpt.why[lang]}</p>`
+          : `<strong style="color:var(--red);">${t.badTitle}</strong><p style="margin:5px 0 0;">${chosenOpt ? chosenOpt.why[lang] : ""}</p><p style="margin:5px 0 0;color:var(--green);"><strong>${t.rightReasonLabel}</strong> ${rightOpt.label[lang]} — ${rightOpt.why[lang]}</p>`;
       } else {
         fb.classList.add("hidden");
       }
@@ -1823,7 +1838,8 @@
     function renderSummary() {
       const totalItems = SCENARIOS.length;
       const sessionCorrect = Object.values(simAnswers).filter(a => a.isRight).length;
-      document.getElementById("summaryScoreBadge").innerHTML = `<span class="ltr">${sessionCorrect}/${totalItems}</span>`;
+      document.getElementById("summaryScoreBadge").innerHTML =
+        `<span class="ltr">${sessionCorrect}/${totalItems}</span> • ${I18N[lang].ptsPrefix} <strong class="ltr">${points}</strong>`;
 
       const pickerEl = document.getElementById("starPicker");
       pickerEl.innerHTML = [1, 2, 3, 4, 5].map(n => `
