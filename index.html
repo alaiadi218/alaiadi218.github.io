@@ -28,8 +28,8 @@
       --surface-2: #eef2f7;
       --text: #0f172a;
       --muted: #475569;
-      --gold: #b45309;
-      --gold-soft: rgba(180, 83, 9, 0.12);
+      --gold: #d97706;
+      --gold-soft: rgba(217, 119, 6, 0.14);
       --green: #15803d;
       --green-soft: rgba(21, 128, 61, 0.12);
       --red: #b91c1c;
@@ -364,32 +364,32 @@
 
     .primary-btn {
       width: 100%;
-      padding: 9px 12px;
-      border-radius: 10px;
+      padding: 10px 14px;
+      border-radius: 11px;
       border: none;
       background: var(--gold);
       color: #0b0f17;
       font-weight: 800;
-      font-size: 0.88rem;
+      font-size: 0.92rem;
       cursor: pointer;
-      margin-top: 8px;
+      margin-top: 10px;
       transition: opacity 0.15s ease, transform 0.15s ease;
     }
 
     .primary-btn:disabled {
-      opacity: 0.55;
+      opacity: 0.5;
       cursor: not-allowed;
     }
 
     .secondary-btn {
       width: 100%;
-      padding: 8px 12px;
+      padding: 9px 12px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
       font-weight: 700;
-      font-size: 0.84rem;
+      font-size: 0.86rem;
       cursor: pointer;
       margin-top: 8px;
       transition: border-color 0.15s ease, background 0.15s ease;
@@ -400,34 +400,30 @@
       background: var(--gold-soft);
     }
 
-    .close-btn {
+    .gold-home-btn {
       width: 100%;
-      padding: 9px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--gold);
-      background: transparent;
-      color: var(--gold);
+      padding: 11px 14px;
+      border-radius: 11px;
+      border: none;
+      background: linear-gradient(135deg, #f5b942, #d97706);
+      color: #0b0f17;
       font-weight: 800;
-      font-size: 0.88rem;
+      font-size: 0.95rem;
       cursor: pointer;
-      margin-top: 8px;
-      transition: background 0.15s ease, color 0.15s ease;
+      box-shadow: 0 6px 18px rgba(245, 185, 66, 0.25);
+      transition: transform 0.15s ease, filter 0.15s ease;
     }
 
-    .close-btn:hover {
-      background: var(--gold);
-      color: #0b0f17;
+    .gold-home-btn:hover {
+      filter: brightness(1.05);
+      transform: translateY(-1px);
     }
 
     .summary-actions {
       display: flex;
+      flex-direction: column;
       gap: 8px;
-      margin-top: 12px;
-    }
-
-    .summary-actions button {
-      margin-top: 0;
-      flex: 1;
+      margin-top: 14px;
     }
 
     .feedback {
@@ -440,78 +436,88 @@
       font-size: 0.83rem;
     }
 
-    /* شاشة النجوم الكبيرة التفاعلية */
+    /* مرحلة النجوم في سطر واحد متناسق وتلوين ذهبي */
     .rate-panel {
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 24px 16px;
+      padding: 22px 12px;
       margin: 8px 0;
       text-align: center;
       animation: fadeSlideIn 0.25s ease;
     }
 
-    .star-picker-large {
+    .star-row-single {
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 10px;
-      margin: 18px 0 10px;
+      gap: 6px;
+      margin: 18px auto 12px;
       direction: ltr;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
+      max-width: 100%;
     }
 
-    .star-choice-btn-large {
-      width: 56px;
-      height: 56px;
-      border-radius: 14px;
+    .star-btn-single {
+      width: 48px;
+      height: 52px;
+      flex: 0 0 auto;
+      border-radius: 12px;
       border: 1.5px solid var(--border);
       background: var(--surface);
       color: var(--muted);
-      font-size: 2.15rem;
+      font-size: 1.85rem;
       line-height: 1;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: transform 0.15s ease, color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+      transition: transform 0.14s ease, color 0.14s ease, border-color 0.14s ease, background 0.14s ease;
     }
 
-    .star-choice-btn-large:hover,
-    .star-choice-btn-large.active {
+    .star-btn-single.gold-star {
+      color: #f5b942;
+      border-color: #f5b942;
+      background: rgba(245, 185, 66, 0.18);
+      transform: scale(1.05);
+    }
+
+    .selected-stars-readout {
+      font-size: 0.92rem;
+      font-weight: 700;
       color: var(--gold);
-      border-color: var(--gold);
-      background: var(--gold-soft);
-      transform: scale(1.08);
+      min-height: 22px;
+      margin-top: 4px;
     }
 
-    /* قائمة الشكر المنسقة بخط جميل بعد اختيار النجوم */
+    /* قائمة الشكر المنسقة بخط جميل وكبير جداً في المنتصف */
     .thank-panel-fancy {
       background: linear-gradient(160deg, var(--gold-soft), var(--surface-2));
       border: 1.5px solid var(--gold);
       border-radius: 16px;
-      padding: 22px 18px;
+      padding: 22px 16px;
       margin: 8px 0;
-      line-height: 1.85;
-      font-size: 0.96rem;
+      line-height: 1.8;
       text-align: center;
       animation: fadeSlideIn 0.3s ease;
     }
 
-    .calligraphy-heading {
+    .calligraphy-hero {
       font-family: "Amiri", "Scheherazade New", "Traditional Arabic", Georgia, serif;
-      font-size: 1.48rem;
+      font-size: 2.15rem;
       font-weight: 700;
       color: var(--gold);
-      margin-bottom: 10px;
-      line-height: 1.5;
+      margin: 6px auto 14px;
+      line-height: 1.45;
+      text-align: center;
+      text-shadow: 0 2px 12px rgba(245, 185, 66, 0.2);
     }
 
     .appreciation-list {
       list-style: none;
       padding: 0;
       margin: 12px 0 4px;
-      text-align: start;
+      text-align: center;
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -520,17 +526,17 @@
     .appreciation-list li {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 10px 12px;
-      font-size: 0.9rem;
-      line-height: 1.6;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 0.94rem;
+      line-height: 1.65;
     }
 
     .chosen-stars-badge {
-      font-size: 1.55rem;
+      font-size: 1.6rem;
       letter-spacing: 4px;
-      color: var(--gold);
-      margin-bottom: 6px;
+      color: #f5b942;
+      margin-bottom: 4px;
       direction: ltr;
     }
 
@@ -768,7 +774,7 @@
     </div>
   </section>
 
-  <!-- الصفحة 4: التقييم بالنجوم الكبيرة ثم اختفاء النجوم وظهور قائمة الشكر المنسقة -->
+  <!-- الصفحة 4: تلوين النجوم بالذهبي ثم زر التالي ثم قائمة الشكر المنسقة وزر قائمة رئيسية الذهبي -->
   <section id="page-summary" class="screen hidden">
     <div class="page-head">
       <strong id="summaryTitle"></strong>
@@ -777,18 +783,20 @@
 
     <div class="card">
       <div id="ratingStage" class="rate-panel">
-        <div class="calligraphy-heading" id="rateStageTitle"></div>
+        <div style="font-weight:800;font-size:1.05rem;" id="rateStageTitle"></div>
         <p id="rateStageHint" class="muted" style="margin:6px 0 0;"></p>
-        <div class="star-picker-large" id="starPicker"></div>
+        <div class="star-row-single" id="starPicker"></div>
+        <div class="selected-stars-readout" id="selectedStarsReadout"></div>
+        <button type="button" class="primary-btn" id="confirmStarsNextBtn" disabled onclick="revealAppreciationList()"></button>
       </div>
 
       <div id="appreciationStage" class="thank-panel-fancy hidden">
         <div class="chosen-stars-badge" id="chosenStarsDisplay"></div>
-        <div class="calligraphy-heading" id="praiseTitle"></div>
+        <div class="calligraphy-hero" id="thankHeroBig"></div>
         <ul class="appreciation-list" id="appreciationList"></ul>
         <div class="summary-actions">
+          <button type="button" class="gold-home-btn" id="mainMenuGoldBtn" onclick="playTone('click'); closeSummaryToHome()"></button>
           <button type="button" class="secondary-btn" id="toBoardFromSummaryBtn" onclick="playTone('click'); goPage('board')"></button>
-          <button type="button" class="close-btn" id="closeToHomeBtn" onclick="playTone('click'); closeSummaryToHome()"></button>
         </div>
       </div>
     </div>
@@ -867,7 +875,7 @@
   </section>
 
   <script>
-    const STORAGE_KEY = "shieldquest_pi_v10";
+    const STORAGE_KEY = "shieldquest_pi_v11";
 
     const I18N = {
       ar: {
@@ -910,10 +918,12 @@
         pickFirst: "اختر خياراً واحداً أولاً قبل التحقق.",
         checkBeforeNext: "اضغط على «تحقق» أولاً لمعرفة النتيجة قبل الانتقال.",
         summaryTitle: "تقييم اللعبة ورسالة الشكر",
-        rateStageTitle: "ما تقييمك للعبة؟ اختر عدد النجوم",
-        rateStageHint: "اضغط على عدد النجوم الذي تريده لتظهر قائمة الشكر باسمك.",
+        rateStageTitle: "اختر عدد النجوم لتقييم اللعبة",
+        rateStageHint: "اضغط على النجوم لتتلون بالذهبي ثم اضغط التالي.",
+        confirmStarsNextBtn: "التالي",
+        thankHeroBig: "شكر وتقدير",
         toBoardBtn: "لوحة الترتيب",
-        closeBtn: "إغلاق",
+        mainMenuGoldBtn: "قائمة رئيسية",
         dailyWin: "أحسنت! إجابة صحيحة — اجتزت التحدي اليومي (+100 نقطة و+1 سلسلة).",
         dailyFail: "إجابة خاطئة — راجع الصواب بالأسفل. عد غداً لتحدٍ جديد.",
         dailyAlready: "لقد أتممت تحدي اليوم بالفعل! عد غداً لتحدٍ جديد.",
@@ -959,10 +969,12 @@
         pickFirst: "Select one option first before checking.",
         checkBeforeNext: "Press 'Check' first to review your answer before moving on.",
         summaryTitle: "Game Rating & Thank You",
-        rateStageTitle: "How do you rate the game? Choose stars",
-        rateStageHint: "Tap the stars you want to reveal your personalized thank-you list.",
+        rateStageTitle: "Choose stars to rate the game",
+        rateStageHint: "Tap the stars to highlight them in gold, then tap Next.",
+        confirmStarsNextBtn: "Next",
+        thankHeroBig: "Thank You & Appreciation",
         toBoardBtn: "Leaderboard",
-        closeBtn: "Close",
+        mainMenuGoldBtn: "Main Menu",
         dailyWin: "Great job! Correct answer — daily challenge completed (+100 pts, +1 streak).",
         dailyFail: "Wrong answer — check the right answer below. Come back tomorrow for a new challenge.",
         dailyAlready: "You already completed today's challenge! Come back tomorrow.",
@@ -1438,7 +1450,7 @@
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("shieldquest_pi_v9") || localStorage.getItem("shieldquest_pi_v8");
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("shieldquest_pi_v10") || localStorage.getItem("shieldquest_pi_v9") || localStorage.getItem("shieldquest_pi_v8");
         if (!raw) return;
         const data = JSON.parse(raw);
         if (data.lang) lang = data.lang;
@@ -1673,8 +1685,10 @@
       document.getElementById("summaryTitle").textContent = t.summaryTitle;
       document.getElementById("rateStageTitle").textContent = t.rateStageTitle;
       document.getElementById("rateStageHint").textContent = t.rateStageHint;
+      document.getElementById("confirmStarsNextBtn").textContent = t.confirmStarsNextBtn;
+      document.getElementById("thankHeroBig").textContent = t.thankHeroBig;
       document.getElementById("toBoardFromSummaryBtn").textContent = t.toBoardBtn;
-      document.getElementById("closeToHomeBtn").textContent = t.closeBtn;
+      document.getElementById("mainMenuGoldBtn").textContent = t.mainMenuGoldBtn;
       document.getElementById("piBtn").innerHTML = userName
         ? `✓ <span class="ltr">${userName}</span>`
         : `<span class="ltr">Sign in with Pi</span>`;
@@ -1864,11 +1878,17 @@
       }
     }
 
-    function pickGameStars(starCount) {
-      playTone("ok");
+    function selectStarsOnly(starCount) {
+      playTone("click");
       userStars = starCount;
-      showThankCard = true;
       saveState();
+      renderSummary();
+    }
+
+    function revealAppreciationList() {
+      if (!userStars) return;
+      playTone("ok");
+      showThankCard = true;
       renderSummary();
     }
 
@@ -1884,9 +1904,22 @@
         `<span class="ltr">${sessionCorrect}/${totalItems}</span> • ${I18N[lang].ptsPrefix} <strong class="ltr">${points}</strong>`;
 
       const pickerEl = document.getElementById("starPicker");
-      pickerEl.innerHTML = [1, 2, 3, 4, 5].map(n => `
-        <button type="button" class="star-choice-btn-large ${userStars === n ? "active" : ""}" aria-label="${n} Stars" onclick="pickGameStars(${n})">★</button>
-      `).join("");
+      pickerEl.innerHTML = [1, 2, 3, 4, 5].map(n => {
+        const isLit = typeof userStars === "number" && n <= userStars;
+        return `<button type="button" class="star-btn-single ${isLit ? "gold-star" : ""}" aria-label="${n} Stars" onclick="selectStarsOnly(${n})">★</button>`;
+      }).join("");
+
+      const readoutEl = document.getElementById("selectedStarsReadout");
+      if (typeof userStars === "number") {
+        readoutEl.textContent = lang === "ar"
+          ? `تم تحديد ${userStars} من 5 نجوم`
+          : `Selected ${userStars} of 5 stars`;
+      } else {
+        readoutEl.textContent = "";
+      }
+
+      const nextStarsBtn = document.getElementById("confirmStarsNextBtn");
+      nextStarsBtn.disabled = typeof userStars !== "number";
 
       const ratingStageEl = document.getElementById("ratingStage");
       const appreciationStageEl = document.getElementById("appreciationStage");
@@ -1899,26 +1932,17 @@
         const starsDisplay = "★".repeat(starsVal) + "☆".repeat(5 - starsVal);
         document.getElementById("chosenStarsDisplay").textContent = starsDisplay;
 
-        const memberName = userName || (lang === "ar" ? "بطل الأمان" : "Safety Champion");
-        const memberHtml = userName ? `<span class="ltr">${memberName}</span>` : memberName;
-
         if (lang === "ar") {
-          document.getElementById("praiseTitle").innerHTML =
-            `ألف شكر وتقدير لك يا ${memberHtml}`;
           document.getElementById("appreciationList").innerHTML = `
-            <li><strong>الاسم:</strong> ${memberHtml}</li>
-            <li><strong>تقييمك المختار:</strong> <span class="ltr">${starsVal} / 5</span> نجوم</li>
-            <li><strong>شكر وتقدير:</strong> نثني على مشاركتك ووعيك في حماية حسابك ومحفظتك ومجتمع <span class="ltr">Pi</span> من الاحتيال.</li>
-            <li><strong>إنجازك الحالي:</strong> رصيدك الآن <strong class="ltr">${points}</strong> نقطة (${getShortRank(points)}).</li>
+            <li><strong>شكر وتقدير:</strong> نثني على مشاركتك ووعيك في حماية الحساب والمحفظة ومجتمع <span class="ltr">Pi</span> من الاحتيال.</li>
+            <li><strong>التقييم المختار:</strong> <span class="ltr">${starsVal} / 5</span> نجوم ذهبية.</li>
+            <li><strong>الرصيد والرتبة:</strong> <strong class="ltr">${points}</strong> نقطة (${getShortRank(points)}).</li>
           `;
         } else {
-          document.getElementById("praiseTitle").innerHTML =
-            `Thank you and appreciation, ${memberHtml}`;
           document.getElementById("appreciationList").innerHTML = `
-            <li><strong>Name:</strong> ${memberHtml}</li>
-            <li><strong>Selected Rating:</strong> <span class="ltr">${starsVal} / 5</span> stars</li>
-            <li><strong>Appreciation:</strong> We praise your awareness and contribution to protecting accounts and the <span class="ltr">Pi</span> community from scams.</li>
-            <li><strong>Current Progress:</strong> Your balance is now <strong class="ltr">${points}</strong> points (${getShortRank(points)}).</li>
+            <li><strong>Thank You & Appreciation:</strong> We praise your awareness and contribution to protecting accounts, wallets, and the <span class="ltr">Pi</span> community from scams.</li>
+            <li><strong>Selected Rating:</strong> <span class="ltr">${starsVal} / 5</span> gold stars.</li>
+            <li><strong>Points & Rank:</strong> <strong class="ltr">${points}</strong> points (${getShortRank(points)}).</li>
           `;
         }
       }
