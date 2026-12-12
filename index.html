@@ -835,7 +835,7 @@
   </section>
 
   <script>
-    const STORAGE_KEY = "shieldquest_pi_v8";
+    const STORAGE_KEY = "shieldquest_pi_v9";
 
     const I18N = {
       ar: {
@@ -847,6 +847,7 @@
         supporterUnlockedMsg: "تم فتح شارة حارس Pi الداعم وإضافة +150 نقطة (يتطلب تأكيد خادم للإنتاج).",
         paymentErrorMsg: "تعذّر إتمام الدفع حالياً — تحقق من إعدادات التطبيق في Pi Developer Portal أو مسار الخادم.",
         paymentCancelledMsg: "تم إلغاء عملية الدفع.",
+        authErrorMsg: "تعذّر تسجيل الدخول عبر Pi حالياً — تأكد من فتح التطبيق داخل Pi Browser.",
         menuTitle: "اختر وجهتك",
         guest: "زائر PiNet",
         simTitle: "محاكي القرار الأمني الذكي",
@@ -895,6 +896,7 @@
         supporterUnlockedMsg: "Pi Supporter Badge unlocked (+150 pts; backend approval/completion required in production).",
         paymentErrorMsg: "Could not complete the payment right now — check Pi Developer Portal app settings or backend flow.",
         paymentCancelledMsg: "Payment was cancelled.",
+        authErrorMsg: "Could not sign in with Pi right now — make sure you are inside Pi Browser.",
         menuTitle: "Choose Your Path",
         guest: "PiNet Guest",
         simTitle: "Smart Security Decision Simulator",
@@ -1368,7 +1370,11 @@
     let toastTimer = null;
 
     function getTodayStr() {
-      return new Date().toISOString().slice(0, 10);
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
     }
 
     function getDailyItem() {
@@ -1400,7 +1406,7 @@
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("shieldquest_pi_v7");
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("shieldquest_pi_v8");
         if (!raw) return;
         const data = JSON.parse(raw);
         if (data.lang) lang = data.lang;
@@ -2063,7 +2069,7 @@
           applyTranslations();
         }
       } catch {
-        showToast(I18N[lang].paymentErrorMsg);
+        showToast(I18N[lang].authErrorMsg);
       }
     }
 
