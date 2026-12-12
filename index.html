@@ -230,6 +230,11 @@
       margin-inline-start: 6px;
     }
 
+    .badge-gold {
+      background: var(--gold-soft);
+      color: var(--gold);
+    }
+
     .page-head {
       display: flex;
       align-items: center;
@@ -374,6 +379,25 @@
     .primary-btn:disabled {
       opacity: 0.55;
       cursor: not-allowed;
+    }
+
+    .secondary-btn {
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .secondary-btn:hover {
+      border-color: var(--gold);
+      background: var(--gold-soft);
     }
 
     .close-btn {
@@ -538,7 +562,7 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
     }
 
     th, td {
@@ -609,8 +633,10 @@
         <span class="stat-pill"><span id="homePtsLabel"></span> <strong class="ltr" id="homePtsVal">0</strong></span>
         <span class="stat-pill"><span id="homeStreakLabel"></span> <strong class="ltr" id="homeStreakVal">0</strong></span>
         <span class="stat-pill" id="homeRankPill"></span>
+        <span class="stat-pill badge-gold hidden" id="supporterPill"></span>
       </div>
       <button type="button" class="primary-btn" id="startBtn" onclick="playTone('click'); goPage('menu')"></button>
+      <button type="button" class="secondary-btn" id="supporterBtn" onclick="playTone('click'); unlockSupporterBadge()"></button>
     </div>
   </section>
 
@@ -757,6 +783,7 @@
           <tr>
             <th>#</th>
             <th id="thName"></th>
+            <th id="thRank"></th>
             <th id="thPts"></th>
             <th id="thAcc"></th>
           </tr>
@@ -782,6 +809,7 @@
 
     <div class="card">
       <div class="policy-box" id="policyContent"></div>
+      <button type="button" class="secondary-btn" id="resetDemoBtn" onclick="playTone('click'); resetDemoState()"></button>
     </div>
 
     <div class="bottom-nav">
@@ -793,12 +821,16 @@
   </section>
 
   <script>
-    const STORAGE_KEY = "shieldquest_pi_v5";
+    const STORAGE_KEY = "shieldquest_pi_v6";
 
     const I18N = {
       ar: {
         tagline: "درّب نفسك على اكتشاف الاحتيال وحماية حسابك ومحفظتك داخل مجتمع <span class=\"ltr\">Pi</span>.",
         startBtn: "ابدأ التحدي الآن",
+        supporterBtn: "فتح شارة حارس Pi الداعم (1 Pi)",
+        supporterActiveBtn: "شارة حارس Pi الداعم مفعّلة ✓",
+        supporterBadgeText: "حارس Pi داعم",
+        supporterUnlockedMsg: "تم تفعيل شارة حارس Pi الداعم وإضافة +150 نقطة!",
         menuTitle: "اختر وجهتك",
         guest: "زائر PiNet",
         simTitle: "محاكي القرار الأمني الذكي",
@@ -807,7 +839,9 @@
         dailyDoneTag: "مكتمل اليوم",
         boardTitle: "لوحة الترتيب والشارات",
         policyTitle: "سياسة الخصوصية ونبذة التطبيق",
-        policyDesc: "شفافية البيانات والهدف من التطبيق",
+        policyDesc: "شفافية البيانات وإدارة جلسة الاختبار",
+        resetDemoBtn: "تسجيل الخروج / إعادة ضبط بيانات الاختبار",
+        resetDoneMsg: "تمت إعادة ضبط بيانات الاختبار المحلية بنجاح.",
         simPtsPrefix: "إجمالي النقاط:",
         back: "راجع",
         next: "التالي",
@@ -818,6 +852,7 @@
         streakPrefix: "السلسلة:",
         ptsPrefix: "النقاط:",
         thName: "الاسم",
+        thRank: "الرتبة",
         thPts: "النقاط",
         thAcc: "الدقة",
         okTitle: "إجابة صحيحة — ولماذا؟ (+50 نقطة)",
@@ -832,11 +867,15 @@
         dailyWin: "أحسنت! إجابة صحيحة — اجتزت التحدي اليومي (+100 نقطة و+1 سلسلة).",
         dailyFail: "إجابة خاطئة — راجع سبب الخطأ والصواب بالأسفل. عد غداً لتحدٍ جديد.",
         dailyAlready: "لقد أتممت تحدي اليوم بالفعل! عد غداً لتحدٍ جديد.",
-        piNeedBrowser: "افتح التطبيق داخل Pi Browser لتسجيل الدخول بحساب Pi الرسمي."
+        piNeedBrowser: "افتح التطبيق داخل Pi Browser لتنفيذ ميزة Pi الرسمية."
       },
       en: {
         tagline: "Train yourself to spot scams and protect your account and wallet inside the <span class=\"ltr\">Pi</span> community.",
         startBtn: "Start Challenge Now",
+        supporterBtn: "Unlock Pi Supporter Badge (1 Pi)",
+        supporterActiveBtn: "Pi Supporter Badge Active ✓",
+        supporterBadgeText: "Pi Supporter",
+        supporterUnlockedMsg: "Pi Supporter Badge unlocked and +150 pts added!",
         menuTitle: "Choose Your Path",
         guest: "PiNet Guest",
         simTitle: "Smart Security Decision Simulator",
@@ -845,7 +884,9 @@
         dailyDoneTag: "Done Today",
         boardTitle: "Leaderboard & Badges",
         policyTitle: "Privacy Policy & About",
-        policyDesc: "Data transparency & app overview",
+        policyDesc: "Data transparency & test session controls",
+        resetDemoBtn: "Sign Out / Reset Test Data",
+        resetDoneMsg: "Local test data has been reset.",
         simPtsPrefix: "Total Points:",
         back: "Back",
         next: "Next",
@@ -856,6 +897,7 @@
         streakPrefix: "Streak:",
         ptsPrefix: "Points:",
         thName: "User",
+        thRank: "Rank",
         thPts: "Points",
         thAcc: "Accuracy",
         okTitle: "Correct Answer — Why? (+50 pts)",
@@ -870,7 +912,7 @@
         dailyWin: "Great job! Correct answer — daily challenge completed (+100 pts, +1 streak).",
         dailyFail: "Wrong answer — check why below. Come back tomorrow for a new challenge.",
         dailyAlready: "You already completed today's challenge! Come back tomorrow.",
-        piNeedBrowser: "Open this app inside Pi Browser to sign in with your official Pi account."
+        piNeedBrowser: "Open this app inside Pi Browser to use this official Pi feature."
       }
     };
 
@@ -1301,6 +1343,7 @@
     let dailySelectedId = null;
     let dailyCheckedToday = false;
     let userName = "";
+    let supporterBadge = false;
     let currentPage = "home";
     let toastTimer = null;
 
@@ -1324,9 +1367,20 @@
       return "Rank: Safety Cadet";
     }
 
+    function getShortRank(pts) {
+      if (lang === "ar") {
+        if (pts >= 800) return "درع ذهبي";
+        if (pts >= 350) return "حارس يقظ";
+        return "متدرب أمان";
+      }
+      if (pts >= 800) return "Golden Shield";
+      if (pts >= 350) return "Alert Guardian";
+      return "Safety Cadet";
+    }
+
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("shieldquest_pi_v4");
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("shieldquest_pi_v5");
         if (!raw) return;
         const data = JSON.parse(raw);
         if (data.lang) lang = data.lang;
@@ -1339,6 +1393,7 @@
         if (data.lastDailyDate) lastDailyDate = data.lastDailyDate;
         if (typeof data.userStars === "number") userStars = data.userStars;
         if (data.userName) userName = data.userName;
+        if (typeof data.supporterBadge === "boolean") supporterBadge = data.supporterBadge;
 
         if (lastDailyDate === getTodayStr() && streak === 0) {
           streak = 1;
@@ -1359,9 +1414,28 @@
           streak,
           lastDailyDate,
           userStars,
-          userName
+          userName,
+          supporterBadge
         }));
       } catch {}
+    }
+
+    function resetDemoState() {
+      points = 0;
+      totalCorrectEver = 0;
+      totalAnsweredEver = 0;
+      userStars = null;
+      showThankCard = false;
+      streak = 0;
+      lastDailyDate = "";
+      dailySelectedId = null;
+      dailyCheckedToday = false;
+      userName = "";
+      supporterBadge = false;
+      simAnswers = {};
+      saveState();
+      showToast(I18N[lang].resetDoneMsg);
+      goPage("home");
     }
 
     function showToast(msg) {
@@ -1452,6 +1526,14 @@
       document.getElementById("homeStreakVal").textContent = streak;
       document.getElementById("homeRankPill").textContent = getRankLabel(points);
       document.getElementById("ptsVal").textContent = points;
+
+      const supPill = document.getElementById("supporterPill");
+      supPill.textContent = I18N[lang].supporterBadgeText;
+      supPill.classList.toggle("hidden", !supporterBadge);
+
+      const supBtn = document.getElementById("supporterBtn");
+      supBtn.textContent = supporterBadge ? I18N[lang].supporterActiveBtn : I18N[lang].supporterBtn;
+      supBtn.disabled = supporterBadge;
     }
 
     function syncVisualControls() {
@@ -1527,6 +1609,7 @@
       document.getElementById("menuPolicyTitle").textContent = t.policyTitle;
       document.getElementById("menuPolicyDesc").textContent = t.policyDesc;
       document.getElementById("policyPageTitle").textContent = t.policyTitle;
+      document.getElementById("resetDemoBtn").textContent = t.resetDemoBtn;
 
       document.getElementById("simPtsPrefix").textContent = t.simPtsPrefix;
       document.getElementById("summaryTitle").textContent = t.summaryTitle;
@@ -1555,6 +1638,7 @@
       document.getElementById("streakPrefix").textContent = t.streakPrefix;
       document.getElementById("ptsPrefix").textContent = t.ptsPrefix;
       document.getElementById("thName").textContent = t.thName;
+      document.getElementById("thRank").textContent = t.thRank;
       document.getElementById("thPts").textContent = t.thPts;
       document.getElementById("thAcc").textContent = t.thAcc;
 
@@ -1874,16 +1958,21 @@
     function renderBoard() {
       const activeUser = userName || I18N[lang].guest;
       const acc = totalAnsweredEver > 0 ? Math.round((totalCorrectEver / totalAnsweredEver) * 100) + "%" : "0%";
+      const selfRank = supporterBadge
+        ? `${getShortRank(points)} • ${I18N[lang].supporterBadgeText}`
+        : getShortRank(points);
+
       const rows = [
-        { name: "Pioneer_Amina", pts: 1420, acc: "92%", isSelf: false, isPlainText: false },
-        { name: "Tariq_Guard", pts: 1180, acc: "86%", isSelf: false, isPlainText: false },
-        { name: activeUser, pts: points, acc, isSelf: true, isPlainText: !userName }
+        { name: "Pioneer_Amina", rank: lang === "ar" ? "درع ذهبي" : "Golden Shield", pts: 1420, acc: "92%", isSelf: false, isPlainText: false },
+        { name: "Tariq_Guard", rank: lang === "ar" ? "درع ذهبي" : "Golden Shield", pts: 1180, acc: "86%", isSelf: false, isPlainText: false },
+        { name: activeUser, rank: selfRank, pts: points, acc, isSelf: true, isPlainText: !userName }
       ].sort((a, b) => b.pts - a.pts);
 
       document.getElementById("boardBody").innerHTML = rows.map((r, i) => `
         <tr class="${r.isSelf ? "highlight-row" : ""}">
           <td><span class="ltr">${i + 1}</span></td>
           <td>${r.isPlainText ? r.name : `<span class="ltr">${r.name}</span>`}</td>
+          <td>${r.rank}</td>
           <td><span class="ltr">${r.pts}</span></td>
           <td><span class="ltr">${r.acc}</span></td>
         </tr>
@@ -1894,6 +1983,41 @@
       try {
         console.log("Incomplete Pi payment detected:", payment);
       } catch {}
+    }
+
+    async function unlockSupporterBadge() {
+      if (supporterBadge) return;
+      if (window.Pi && typeof window.Pi.createPayment === "function") {
+        try {
+          if (typeof window.Pi.init === "function") {
+            window.Pi.init({ version: "2.0" });
+          }
+          await window.Pi.createPayment(
+            {
+              amount: 1,
+              memo: "ShieldQuest Supporter Badge",
+              metadata: { badge: "supporter" }
+            },
+            {
+              onReadyForServerApproval: function () {},
+              onReadyForServerCompletion: function () {
+                supporterBadge = true;
+                points += 150;
+                playTone("ok");
+                saveState();
+                applyTranslations();
+                showToast(I18N[lang].supporterUnlockedMsg);
+              },
+              onCancel: function () {},
+              onError: function () {
+                showToast(I18N[lang].piNeedBrowser);
+              }
+            }
+          );
+          return;
+        } catch {}
+      }
+      showToast(I18N[lang].piNeedBrowser);
     }
 
     async function signInWithPi() {
@@ -1920,7 +2044,6 @@
     }
 
     loadState();
-    syncVisualControls();
     applyTranslations();
   </script>
 </body>
