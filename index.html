@@ -60,24 +60,24 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 14px;
+      padding: 8px 12px;
       border-bottom: 1px solid var(--border);
       background: var(--surface);
       position: sticky;
       top: 0;
       z-index: 20;
-      gap: 8px;
+      gap: 6px;
     }
 
     .icon-group {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 4px;
     }
 
     .icon-only-btn {
-      width: 42px;
-      height: 42px;
+      width: 34px;
+      height: 34px;
       border: 1px solid transparent;
       background: transparent;
       color: var(--text);
@@ -86,126 +86,120 @@
       justify-content: center;
       cursor: pointer;
       padding: 0;
-      border-radius: 10px;
-      transition: transform 0.15s ease, color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+      border-radius: 8px;
+      transition: transform 0.15s ease, color 0.15s ease, background 0.15s ease;
     }
 
     .icon-only-btn:hover {
       color: var(--gold);
       background: var(--gold-soft);
-      border-color: var(--gold);
     }
 
     .pi-btn {
-      height: 40px;
-      padding: 0 14px;
-      border-radius: 12px;
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 9px;
       border: none;
       background: var(--gold);
       color: #0b0f17;
       font-weight: 800;
-      font-size: 0.85rem;
+      font-size: 0.78rem;
       cursor: pointer;
       white-space: nowrap;
-      transition: opacity 0.15s ease, transform 0.15s ease;
-    }
-
-    .pi-btn:active {
-      transform: scale(0.97);
     }
 
     .toast-banner {
       max-width: 700px;
-      margin: 10px auto 0;
-      padding: 10px 14px;
-      border-radius: 12px;
+      margin: 8px auto 0;
+      padding: 8px 12px;
+      border-radius: 10px;
       background: var(--gold-soft);
       border: 1px solid var(--gold);
       color: var(--text);
-      font-size: 0.88rem;
+      font-size: 0.84rem;
       text-align: center;
     }
 
     .screen {
       max-width: 700px;
       margin: 0 auto;
-      padding: 18px 14px calc(76px + env(safe-area-inset-bottom));
+      padding: 12px 12px calc(24px + env(safe-area-inset-bottom));
     }
 
     .hidden { display: none !important; }
 
     .hero-center {
       text-align: center;
-      padding: 20px 12px;
+      padding: 14px 10px;
     }
 
     .logo-mark {
-      width: 92px;
-      height: 92px;
-      margin: 0 auto 14px;
-      border-radius: 24px;
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 10px;
+      border-radius: 20px;
       background: linear-gradient(145deg, #0d1b2a, #172a45);
       border: 2px solid var(--gold);
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
       overflow: hidden;
     }
 
     .app-title {
       margin: 0;
-      font-size: 1.7rem;
+      font-size: 1.5rem;
       font-weight: 800;
     }
 
     .hero-quote {
-      margin: 14px auto 22px;
+      margin: 10px auto 16px;
       max-width: 540px;
-      font-size: 1.05rem;
+      font-size: 0.96rem;
       font-weight: 600;
       color: var(--gold);
-      line-height: 1.85;
+      line-height: 1.7;
     }
 
     .stats-strip {
       display: flex;
       justify-content: center;
-      gap: 12px;
-      margin-bottom: 20px;
+      gap: 8px;
+      margin-bottom: 14px;
       flex-wrap: wrap;
     }
 
     .stat-pill {
       background: var(--surface);
       border: 1px solid var(--border);
-      padding: 8px 14px;
+      padding: 5px 12px;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 700;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 18px;
+      border-radius: 14px;
+      padding: 12px;
     }
 
     .choice-card {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 10px;
       width: 100%;
       text-align: start;
       background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 15px 16px;
+      border-radius: 11px;
+      padding: 11px 12px;
       color: var(--text);
       cursor: pointer;
-      margin-bottom: 12px;
+      margin-bottom: 8px;
       transition: 0.15s ease;
     }
 
@@ -220,9 +214,9 @@
 
     .badge-tag {
       display: inline-block;
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 800;
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: 999px;
       background: var(--green-soft);
       color: var(--green);
@@ -233,25 +227,26 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 10px;
-      gap: 10px;
+      margin-bottom: 8px;
+      gap: 8px;
+      font-size: 0.88rem;
     }
 
     .progress-wrap {
-      margin-bottom: 14px;
+      margin-bottom: 8px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 10px 14px;
+      border-radius: 11px;
+      padding: 8px 10px;
     }
 
     .progress-meta {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 0.88rem;
+      font-size: 0.82rem;
       font-weight: 700;
-      margin-bottom: 7px;
+      margin-bottom: 6px;
     }
 
     .progress-pct-text {
@@ -261,7 +256,7 @@
 
     .progress-track {
       width: 100%;
-      height: 11px;
+      height: 8px;
       background: var(--surface-2);
       border-radius: 999px;
       overflow: hidden;
@@ -272,33 +267,39 @@
       width: 0%;
       background: linear-gradient(90deg, #16a34a, #22c55e);
       border-radius: 999px;
-      transition: width 0.35s ease;
+      transition: width 0.3s ease;
     }
 
     .scenario-box {
       background: var(--surface-2);
-      border-inline-start: 4px solid var(--gold);
-      border-radius: 12px;
-      padding: 14px 16px;
-      margin: 10px 0 14px;
-      line-height: 1.75;
+      border-inline-start: 3px solid var(--gold);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin: 0 0 8px;
+      line-height: 1.55;
+      font-size: 0.92rem;
       font-weight: 500;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
     }
 
     .option-card {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 9px;
       width: 100%;
       text-align: start;
-      padding: 13px 14px;
-      border-radius: 12px;
+      padding: 8px 10px;
+      border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
-      font-size: 0.95rem;
-      line-height: 1.5;
-      margin-bottom: 10px;
+      font-size: 0.86rem;
+      line-height: 1.38;
       cursor: pointer;
       transition: 0.15s ease;
     }
@@ -327,12 +328,11 @@
     }
 
     .radio-dot {
-      width: 18px;
-      height: 18px;
+      width: 14px;
+      height: 14px;
       border-radius: 50%;
       border: 2px solid var(--muted);
       flex-shrink: 0;
-      transition: 0.15s ease;
     }
 
     .option-card.selected .radio-dot {
@@ -352,13 +352,13 @@
 
     .primary-btn {
       width: 100%;
-      padding: 13px 16px;
-      border-radius: 12px;
+      padding: 9px 12px;
+      border-radius: 10px;
       border: none;
       background: var(--gold);
       color: #0b0f17;
       font-weight: 800;
-      font-size: 0.98rem;
+      font-size: 0.88rem;
       cursor: pointer;
       margin-top: 8px;
       transition: opacity 0.15s ease;
@@ -370,28 +370,29 @@
     }
 
     .feedback {
-      margin-top: 14px;
-      padding: 14px;
-      border-radius: 12px;
+      margin-top: 8px;
+      padding: 9px 11px;
+      border-radius: 10px;
       background: var(--surface-2);
       border: 1px solid var(--border);
-      line-height: 1.65;
+      line-height: 1.5;
+      font-size: 0.84rem;
     }
 
     .stars-row {
-      font-size: 1.85rem;
-      letter-spacing: 4px;
+      font-size: 1.6rem;
+      letter-spacing: 3px;
       color: var(--gold);
       text-align: center;
-      margin: 8px 0 12px;
+      margin: 6px 0 8px;
     }
 
     .rate-box {
       background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      margin: 14px 0;
+      border-radius: 11px;
+      padding: 10px;
+      margin: 10px 0;
       text-align: center;
     }
 
@@ -399,18 +400,18 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 8px;
-      margin-top: 10px;
+      gap: 6px;
+      margin-top: 8px;
     }
 
     .rate-chip {
-      padding: 8px 12px;
-      border-radius: 10px;
+      padding: 5px 9px;
+      border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
       font-weight: 700;
-      font-size: 0.88rem;
+      font-size: 0.8rem;
       cursor: pointer;
     }
 
@@ -423,36 +424,35 @@
     .farewell-box {
       background: var(--gold-soft);
       border: 1px solid var(--gold);
-      border-radius: 14px;
-      padding: 14px 16px;
-      margin-top: 14px;
-      line-height: 1.8;
+      border-radius: 11px;
+      padding: 10px 12px;
+      margin-top: 10px;
+      line-height: 1.65;
+      font-size: 0.88rem;
     }
 
     .bottom-nav {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      margin-top: 18px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
+      gap: 8px;
+      margin-top: 8px;
     }
 
     .nav-action-btn {
       flex: 1;
-      min-height: 46px;
+      height: 36px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 11px 14px;
-      border-radius: 12px;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 9px;
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
       font-weight: 700;
-      font-size: 0.96rem;
+      font-size: 0.82rem;
       cursor: pointer;
     }
 
@@ -472,11 +472,11 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.9rem;
+      font-size: 0.86rem;
     }
 
     th, td {
-      padding: 10px 8px;
+      padding: 8px 6px;
       border-bottom: 1px solid var(--border);
       text-align: start;
       white-space: nowrap;
@@ -487,14 +487,18 @@
       font-weight: 700;
     }
 
-    .muted { color: var(--muted); font-size: 0.88rem; }
+    .muted { color: var(--muted); font-size: 0.82rem; }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="icon-group">
+      <button type="button" class="pi-btn" id="piBtn" onclick="signInWithPi()"><span class="ltr">Sign in with Pi</span></button>
+    </div>
+
+    <div class="icon-group">
       <button type="button" class="icon-only-btn" id="soundBtn" aria-label="Sound" onclick="toggleSound()">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
           <path id="soundWave1" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
           <path id="soundWave2" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
@@ -502,23 +506,19 @@
       </button>
 
       <button type="button" class="icon-only-btn" id="themeBtn" aria-label="Theme" onclick="toggleTheme()">
-        <svg id="themeIconSvg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <svg id="themeIconSvg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
         </svg>
       </button>
 
       <button type="button" class="icon-only-btn" id="langBtn" aria-label="Language" onclick="toggleLang()">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <circle cx="12" cy="12" r="9"></circle>
           <path d="M3 12h18"></path>
           <path d="M12 3a14 14 0 0 1 0 18"></path>
           <path d="M12 3a14 14 0 0 0 0 18"></path>
         </svg>
       </button>
-    </div>
-
-    <div class="icon-group">
-      <button type="button" class="pi-btn" id="piBtn" onclick="signInWithPi()"><span class="ltr">Sign in with Pi</span></button>
     </div>
   </header>
 
@@ -528,7 +528,7 @@
   <section id="page-home" class="screen">
     <div class="hero-center">
       <div class="logo-mark" aria-hidden="true">
-        <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+        <svg width="56" height="56" viewBox="0 0 64 64" fill="none">
           <path d="M32 7L52 15V31C52 44.5 43.2 53.5 32 57.5C20.8 53.5 12 44.5 12 31V15L32 7Z" fill="#1e3a5f" stroke="#f5b942" stroke-width="2.6"/>
           <circle cx="30" cy="30" r="9.5" fill="#0f2537" stroke="#38bdf8" stroke-width="2.4"/>
           <path d="M26.2 30.3L28.9 33L34.2 27.6" stroke="#4ade80" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
@@ -536,7 +536,7 @@
         </svg>
       </div>
       <h1 class="app-title"><span class="ltr">ShieldQuest</span></h1>
-      <p class="muted" style="margin:4px 0 0;"><span class="ltr">Pi Safety Academy</span></p>
+      <p class="muted" style="margin:2px 0 0;"><span class="ltr">Pi Safety Academy</span></p>
       <p class="hero-quote" id="heroTagline"></p>
       <div class="stats-strip">
         <span class="stat-pill"><span id="homePtsLabel"></span> <strong class="ltr" id="homePtsVal">0</strong></span>
@@ -587,15 +587,12 @@
     </div>
   </section>
 
-  <!-- الصفحة 3: محاكي القرار الذكي -->
+  <!-- الصفحة 3: محاكي القرار الذكي (قائمة واحدة ومؤشر فقط) -->
   <section id="page-sim" class="screen hidden">
     <div class="progress-wrap">
       <div class="progress-meta">
-        <span id="progressLabel"></span>
-        <span>
-          <span class="progress-pct-text ltr" id="progressPctText">0%</span>
-          • <strong class="ltr" id="simStepLabel">1 / 6</strong>
-        </span>
+        <span class="progress-pct-text ltr" id="progressPctText">0%</span>
+        <strong class="ltr" id="simStepLabel">1 / 6</strong>
       </div>
       <div class="progress-track">
         <div class="progress-fill" id="progressFillBar"></div>
@@ -609,8 +606,7 @@
 
     <div class="card">
       <div class="scenario-box" id="simText"></div>
-      <div class="muted" id="simPromptLabel" style="margin-bottom:10px;"></div>
-      <div id="simOptions"></div>
+      <div id="simOptions" class="options-list"></div>
       <button type="button" class="primary-btn" id="simCheckBtn" onclick="checkSim()"></button>
       <div id="simFb" class="feedback hidden"></div>
     </div>
@@ -636,13 +632,13 @@
 
     <div class="card">
       <div class="stars-row" id="summaryStars" aria-label="Rating">★★★★★</div>
-      <p id="summaryVerdict" style="font-weight:700;text-align:center;margin:0 0 8px;"></p>
-      <p id="summaryAdvice" class="muted" style="line-height:1.7;text-align:center;margin:0;"></p>
+      <p id="summaryVerdict" style="font-weight:700;text-align:center;margin:0 0 6px;font-size:0.92rem;"></p>
+      <p id="summaryAdvice" class="muted" style="line-height:1.55;text-align:center;margin:0;"></p>
 
       <div class="rate-box">
-        <strong id="userRatePrompt"></strong>
+        <strong id="userRatePrompt" style="font-size:0.86rem;"></strong>
         <div class="rate-scale" id="userRateScale"></div>
-        <div id="userRateResult" class="muted" style="margin-top:8px;font-weight:700;"></div>
+        <div id="userRateResult" class="muted" style="margin-top:6px;font-weight:700;"></div>
       </div>
 
       <div class="farewell-box" id="farewellMessage"></div>
@@ -666,7 +662,7 @@
 
     <div class="card">
       <div class="scenario-box" id="dailyText"></div>
-      <div id="dailyOptions"></div>
+      <div id="dailyOptions" class="options-list"></div>
       <button type="button" class="primary-btn" id="dailyConfirmBtn" onclick="submitDaily()"></button>
       <div id="dailyFb" class="feedback hidden"></div>
     </div>
@@ -709,7 +705,7 @@
   </section>
 
   <script>
-    const STORAGE_KEY = "shieldquest_pi_v2";
+    const STORAGE_KEY = "shieldquest_pi_v3";
 
     const I18N = {
       ar: {
@@ -722,9 +718,7 @@
         dailyTitle: "التحدي اليومي",
         dailyDoneTag: "مكتمل اليوم",
         boardTitle: "لوحة الترتيب والشارات",
-        progressLabel: "مؤشر التقدم في الأسئلة",
         simPtsPrefix: "إجمالي النقاط:",
-        promptSingle: "اختر التصرف أو التفسير الصحيح الوحيد (خيار واحد فقط):",
         back: "راجع",
         next: "التالي",
         finish: "النتيجة",
@@ -744,8 +738,8 @@
         summaryTitle: "التقييم النهائي ورسالة الشكر",
         userRatePrompt: "ما تقييمك للتطبيق وكم تعطيه من نسبة مئوية؟",
         retryBtn: "إعادة التدريب",
-        dailyWin: "أحسنت! إجابة صحيحة — اجتزت التحدي اليومي (+100 نقطة).",
-        dailyFail: "إجابة خاطئة — راجع سبب الخطأ والصواب بالأسفل. يمكنك المحاولة غداً لتحدٍ جديد.",
+        dailyWin: "أحسنت! إجابة صحيحة — اجتزت التحدي اليومي (+100 نقطة و+1 سلسلة).",
+        dailyFail: "إجابة خاطئة — راجع سبب الخطأ والصواب بالأسفل. عد غداً لتحدٍ جديد.",
         dailyAlready: "لقد أتممت تحدي اليوم بالفعل! عد غداً لتحدٍ جديد.",
         piNeedBrowser: "افتح التطبيق داخل Pi Browser لتسجيل الدخول بحساب Pi الرسمي."
       },
@@ -759,9 +753,7 @@
         dailyTitle: "Daily Challenge",
         dailyDoneTag: "Done Today",
         boardTitle: "Leaderboard & Badges",
-        progressLabel: "Question Progress Indicator",
         simPtsPrefix: "Total Points:",
-        promptSingle: "Select the single correct decision or explanation (one option only):",
         back: "Back",
         next: "Next",
         finish: "Summary",
@@ -781,7 +773,7 @@
         summaryTitle: "Final Rating & Thank You",
         userRatePrompt: "How do you rate the app and what percentage do you give it?",
         retryBtn: "Train Again",
-        dailyWin: "Great job! Correct answer — daily challenge completed (+100 pts).",
+        dailyWin: "Great job! Correct answer — daily challenge completed (+100 pts, +1 streak).",
         dailyFail: "Wrong answer — check why below. Come back tomorrow for a new challenge.",
         dailyAlready: "You already completed today's challenge! Come back tomorrow.",
         piNeedBrowser: "Open this app inside Pi Browser to sign in with your official Pi account."
@@ -1013,11 +1005,10 @@
     let soundOn = true;
     let audioCtx = null;
 
-    // بيانات الجلسة والحفظ الدائم
     let simIdx = 0;
     let selectedOptionId = null;
     let checkedCurrent = false;
-    let simAnswers = {}; // { [stepIdx]: { chosenId, isRight } }
+    let simAnswers = {};
     let currentShuffledOptions = [];
 
     let points = 0;
@@ -1043,7 +1034,7 @@
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("shieldquest_pi_v2");
         if (!raw) return;
         const data = JSON.parse(raw);
         if (data.lang) lang = data.lang;
@@ -1056,6 +1047,12 @@
         if (data.lastDailyDate) lastDailyDate = data.lastDailyDate;
         if (data.userRatingPct !== undefined) userRatingPct = data.userRatingPct;
         if (data.userName) userName = data.userName;
+
+        // إصلاح حالة سابقة كان فيها التحدي مكتملاً اليوم ولكن السلسلة بقيت 0
+        if (lastDailyDate === getTodayStr() && streak === 0) {
+          streak = 1;
+          saveState();
+        }
       } catch {}
     }
 
@@ -1081,7 +1078,7 @@
       el.textContent = msg;
       el.classList.remove("hidden");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.add("hidden"), 3600);
+      toastTimer = setTimeout(() => el.classList.add("hidden"), 3400);
     }
 
     function shuffleArray(arr) {
@@ -1213,9 +1210,7 @@
       badge.classList.toggle("hidden", !doneToday);
 
       document.getElementById("menuBoardTitle").textContent = t.boardTitle;
-      document.getElementById("progressLabel").textContent = t.progressLabel;
       document.getElementById("simPtsPrefix").textContent = t.simPtsPrefix;
-      document.getElementById("simPromptLabel").textContent = t.promptSingle;
       document.getElementById("summaryTitle").textContent = t.summaryTitle;
       document.getElementById("userRatePrompt").textContent = t.userRatePrompt;
       document.getElementById("retrySimBtn").textContent = t.retryBtn;
@@ -1338,8 +1333,8 @@
         fb.classList.remove("hidden");
         fb.innerHTML = `
           <strong style="color:${isRight ? "var(--green)" : "var(--red)"};">${isRight ? t.okTitle : t.badTitle}</strong>
-          <p style="margin:8px 0 0;">${isRight ? rightOpt.why[lang] : chosenOpt.why[lang]}</p>
-          ${!isRight ? `<p style="margin:10px 0 0;color:var(--green);"><strong>${t.rightReasonLabel}</strong> ${rightOpt.label[lang]} — ${rightOpt.why[lang]}</p>` : ""}
+          <p style="margin:6px 0 0;">${isRight ? rightOpt.why[lang] : chosenOpt.why[lang]}</p>
+          ${!isRight ? `<p style="margin:6px 0 0;color:var(--green);"><strong>${t.rightReasonLabel}</strong> ${rightOpt.label[lang]} — ${rightOpt.why[lang]}</p>` : ""}
         `;
       } else {
         fb.classList.add("hidden");
@@ -1544,10 +1539,12 @@
         fb.innerHTML = `<strong style="color:var(--green);">${t.dailyWin}</strong><p style="margin:6px 0 0;">${opt.why[lang]}</p>`;
       } else {
         playTone("bad");
+        if (streak === 0) streak = 1;
+        document.getElementById("streakVal").textContent = streak;
         fb.innerHTML = `
           <strong style="color:var(--red);">${t.dailyFail}</strong>
           <p style="margin:6px 0 0;">${opt ? opt.why[lang] : ""}</p>
-          <p style="margin:8px 0 0;color:var(--green);"><strong>${t.rightReasonLabel}</strong> ${rightOpt.label[lang]} — ${rightOpt.why[lang]}</p>
+          <p style="margin:6px 0 0;color:var(--green);"><strong>${t.rightReasonLabel}</strong> ${rightOpt.label[lang]} — ${rightOpt.why[lang]}</p>
         `;
       }
 
@@ -1556,18 +1553,18 @@
     }
 
     function renderBoard() {
-      const activeUser = userName || (lang === "ar" ? "زائر PiNet" : "PiNet Guest");
+      const activeUser = userName || I18N[lang].guest;
       const acc = totalAnsweredEver > 0 ? Math.round((totalCorrectEver / totalAnsweredEver) * 100) + "%" : "0%";
       const rows = [
-        { name: "Pioneer_Amina", pts: 1420, acc: "92%", isSelf: false },
-        { name: "Tariq_Guard", pts: 1180, acc: "86%", isSelf: false },
-        { name: activeUser, pts: points, acc, isSelf: true }
+        { name: "Pioneer_Amina", pts: 1420, acc: "92%", isSelf: false, isPlainText: false },
+        { name: "Tariq_Guard", pts: 1180, acc: "86%", isSelf: false, isPlainText: false },
+        { name: activeUser, pts: points, acc, isSelf: true, isPlainText: !userName }
       ].sort((a, b) => b.pts - a.pts);
 
       document.getElementById("boardBody").innerHTML = rows.map((r, i) => `
         <tr class="${r.isSelf ? "highlight-row" : ""}">
           <td><span class="ltr">${i + 1}</span></td>
-          <td>${r.isSelf && !userName ? r.name : `<span class="ltr">${r.name}</span>`}</td>
+          <td>${r.isPlainText ? r.name : `<span class="ltr">${r.name}</span>`}</td>
           <td><span class="ltr">${r.pts}</span></td>
           <td><span class="ltr">${r.acc}</span></td>
         </tr>
