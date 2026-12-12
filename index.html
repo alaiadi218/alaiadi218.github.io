@@ -436,7 +436,6 @@
       font-size: 0.83rem;
     }
 
-    /* مرحلة النجوم في سطر واحد متناسق وتلوين ذهبي */
     .rate-panel {
       background: var(--surface-2);
       border: 1px solid var(--border);
@@ -490,7 +489,6 @@
       margin-top: 4px;
     }
 
-    /* قائمة الشكر المنسقة بخط جميل وكبير جداً في المنتصف */
     .thank-panel-fancy {
       background: linear-gradient(160deg, var(--gold-soft), var(--surface-2));
       border: 1.5px solid var(--gold);
@@ -875,7 +873,8 @@
   </section>
 
   <script>
-    const STORAGE_KEY = "shieldquest_pi_v11";
+    const STORAGE_KEY = "shieldquest_pi_v12";
+    const BACKEND_URL = (window.SHIELDQUEST_BACKEND_URL || "").replace(/\/+$/, "");
 
     const I18N = {
       ar: {
@@ -884,7 +883,7 @@
         supporterBtn: "فتح شارة حارس Pi الداعم (1 Pi)",
         supporterActiveBtn: "شارة حارس Pi الداعم مفعّلة ✓",
         supporterBadgeText: "حارس Pi داعم",
-        supporterUnlockedMsg: "تم فتح شارة حارس Pi الداعم وإضافة +150 نقطة (يتطلب تأكيد خادم للإنتاج).",
+        supporterUnlockedMsg: "تم فتح شارة حارس Pi الداعم وإضافة +150 نقطة بنجاح.",
         paymentErrorMsg: "تعذّر إتمام الدفع حالياً — تحقق من إعدادات التطبيق في Pi Developer Portal أو مسار الخادم.",
         paymentCancelledMsg: "تم إلغاء عملية الدفع.",
         authErrorMsg: "تعذّر تسجيل الدخول عبر Pi حالياً — تأكد من فتح التطبيق داخل Pi Browser.",
@@ -935,7 +934,7 @@
         supporterBtn: "Unlock Pi Supporter Badge (1 Pi)",
         supporterActiveBtn: "Pi Supporter Badge Active ✓",
         supporterBadgeText: "Pi Supporter",
-        supporterUnlockedMsg: "Pi Supporter Badge unlocked (+150 pts; backend approval/completion required in production).",
+        supporterUnlockedMsg: "Pi Supporter Badge unlocked (+150 pts).",
         paymentErrorMsg: "Could not complete the payment right now — check Pi Developer Portal app settings or backend flow.",
         paymentCancelledMsg: "Payment was cancelled.",
         authErrorMsg: "Could not sign in with Pi right now — make sure you are inside Pi Browser.",
@@ -1075,13 +1074,13 @@
             id: "a",
             label: { ar: "عدم مشاركة أي لقطات أو بيانات خاصة والتأكد من القنوات الرسمية", en: "Share no screenshots or private info and verify via official channels" },
             correct: true,
-            why: { ar: "لأن الحسابات الشبيهة بالدعم في الرسائل الخاصة تُستخدم كثيراً لجمع معلومات حساسة.", en: "Because lookalike DM handles often gather sensitive account information." }
+            why: { ar: "لأن المحتالين غالباً ما يضيفون كلمات مثل Official أو Support لانتحال الصفة وجمع معلومات حساسة في الرسائل الخاصة.", en: "Because scammers often add words like Official or Support to impersonate staff and gather sensitive info in DMs." }
           },
           {
             id: "b",
             label: { ar: "إرسال لقطة الشاشة لأن الحساب يحمل كلمة Official في اسمه", en: "Send the screenshot because the handle includes the word Official" },
             correct: false,
-            why: { ar: "لأن وجود كلمة Official في اسم الحساب لا يثبت أنه حساب رسمي.", en: "Because having 'Official' in a handle does not prove legitimacy." }
+            why: { ar: "لأن وجود كلمة Official في اسم الحساب أو المعرّف لا يثبت أنه حساب رسمي، بل يُستغل للخداع.", en: "Because having 'Official' in a handle does not prove legitimacy and is commonly used to deceive." }
           },
           {
             id: "c",
@@ -1368,13 +1367,13 @@
         options: [
           {
             id: "d1",
-            label: { ar: "رفض التسليم المسبق حتى تتحقق شروط الاتفاق بوضوح", en: "Decline early delivery until agreement terms are clearly verified" },
+            label: { ar: "عدم تسليم الرمز أو الخدمة قبل استلام المقابل الفعلي الواضح والتحقق من الاتفاق", en: "Do not deliver the code or service before receiving clear, verified payment" },
             correct: true,
-            why: { ar: "لأن التسليم المسبق دون ضمان واضح يضعك في موقف مكشوف.", en: "Because early delivery without clear assurance leaves you exposed." }
+            why: { ar: "لأن عدم تسليم الرمز أو الخدمة قبل استلام المقابل الواضح يحميك من الوعود غير المضمونة.", en: "Because withholding delivery until clear payment is verified protects you from unfulfilled promises." }
           },
           {
             id: "d2",
-            label: { ar: "التسليم لأن الشخص نشط في المجتمع", en: "Deliver because the person is active in the community" },
+            label: { ar: "تسليم الرمز أو الخدمة لأن الشخص نشط في المجتمع", en: "Deliver because the person is active in the community" },
             correct: false,
             why: { ar: "لأن النشاط العام لا يغني عن التحقق الواضح في المعاملات.", en: "Because general activity does not replace clear transaction verification." }
           },
@@ -1450,7 +1449,12 @@
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("shieldquest_pi_v10") || localStorage.getItem("shieldquest_pi_v9") || localStorage.getItem("shieldquest_pi_v8");
+        const raw =
+          localStorage.getItem(STORAGE_KEY) ||
+          localStorage.getItem("shieldquest_pi_v11") ||
+          localStorage.getItem("shieldquest_pi_v10") ||
+          localStorage.getItem("shieldquest_pi_v9") ||
+          localStorage.getItem("shieldquest_pi_v8");
         if (!raw) return;
         const data = JSON.parse(raw);
         if (data.lang) lang = data.lang;
@@ -1641,14 +1645,14 @@
           <h3>نبذة عن <span class="ltr">ShieldQuest: Pi Safety Academy</span></h3>
           <p>تطبيق تفاعلي يهدف إلى تدريب أعضاء مجتمع <span class="ltr">Pi</span> على اكتشاف رسائل التصيد، الروابط المشبوهة، ومحاولات طلب عبارة الاسترداد قبل الوقوع في فخ الاحتيال.</p>
           <h3>سياسة الخصوصية والبيانات</h3>
-          <p>نلتزم بمبدأ تقليل جمع البيانات: تُحفظ نقاطك، سلسلة التحدي اليومي، ولغة/مظهر الواجهة محلياً على جهازك لتحسين تجربتك. عند تسجيل الدخول بحساب <span class="ltr">Pi</span>، يُستخدم اسم المستخدم (<span class="ltr">username</span>) فقط لعرض هويتك داخل التطبيق دون جمع بيانات حساسة إضافية.</p>
+          <p>نلتزم بمبدأ تقليل جمع البيانات: تُحفظ نقاطك، سلسلة التحدي اليومي، ولغة/مظهر الواجهة محلياً على جهازك لتحسين تجربتك. عند تسجيل الدخول بحساب <span class="ltr">Pi</span>، يُستخدم اسم المستخدم (<span class="ltr">username</span>) فقط لعرض هويتك داخل التطبيق دون جمع بيانات حساسة إضافية أو طلب عبارة الاسترداد نهائياً.</p>
         `;
       } else {
         el.innerHTML = `
           <h3>About <span class="ltr">ShieldQuest: Pi Safety Academy</span></h3>
           <p>An interactive training app designed to help <span class="ltr">Pi</span> community members spot phishing messages, lookalike links, and passphrase traps before falling for scams.</p>
           <h3>Privacy & Data Policy</h3>
-          <p>We follow data-minimization practices: your points, daily streak, and UI preferences are stored locally on your device. When signing in with <span class="ltr">Pi</span>, only your <span class="ltr">username</span> is used for in-app identity without collecting extra sensitive data.</p>
+          <p>We follow data-minimization practices: your points, daily streak, and UI preferences are stored locally on your device. When signing in with <span class="ltr">Pi</span>, only your <span class="ltr">username</span> is used for in-app identity without collecting extra sensitive data or ever asking for a passphrase.</p>
         `;
       }
     }
@@ -2067,9 +2071,39 @@
       `).join("");
     }
 
-    function onIncompletePaymentFound(payment) {
+    async function callPiBackend(path, payload) {
+      if (!BACKEND_URL) return null;
+      const res = await fetch(`${BACKEND_URL}${path}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || data.ok === false) {
+        throw new Error(data.message || I18N[lang].paymentErrorMsg);
+      }
+      return data;
+    }
+
+    function completeBadgeReward() {
+      if (supporterBadge) return;
+      supporterBadge = true;
+      points += 150;
+      playTone("ok");
+      saveState();
+      applyTranslations();
+      showToast(I18N[lang].supporterUnlockedMsg);
+    }
+
+    async function onIncompletePaymentFound(payment) {
       try {
-        console.log("Incomplete Pi payment detected:", payment);
+        if (BACKEND_URL && payment && payment.identifier && payment.transaction && payment.transaction.txid) {
+          await callPiBackend("/api/pi/complete", {
+            paymentId: payment.identifier,
+            txid: payment.transaction.txid
+          });
+          completeBadgeReward();
+        }
       } catch {}
     }
 
@@ -2084,21 +2118,33 @@
         if (typeof window.Pi.init === "function") {
           window.Pi.init({ version: "2.0" });
         }
+
+        if (!userName && typeof window.Pi.authenticate === "function") {
+          const auth = await window.Pi.authenticate(["username", "payments"], onIncompletePaymentFound);
+          if (auth && auth.user && auth.user.username) {
+            userName = auth.user.username;
+            saveState();
+            applyTranslations();
+          }
+        }
+
         await window.Pi.createPayment(
           {
             amount: 1,
-            memo: "ShieldQuest Supporter Badge",
-            metadata: { badge: "supporter" }
+            memo: "ShieldQuest Permanent Pi Guardian Badge (1 Pi)",
+            metadata: { badge: "supporter", username: userName || "" }
           },
           {
-            onReadyForServerApproval: function () {},
-            onReadyForServerCompletion: function () {
-              supporterBadge = true;
-              points += 150;
-              playTone("ok");
-              saveState();
-              applyTranslations();
-              showToast(I18N[lang].supporterUnlockedMsg);
+            onReadyForServerApproval: async function (paymentId) {
+              if (BACKEND_URL) {
+                await callPiBackend("/api/pi/approve", { paymentId });
+              }
+            },
+            onReadyForServerCompletion: async function (paymentId, txid) {
+              if (BACKEND_URL) {
+                await callPiBackend("/api/pi/complete", { paymentId, txid });
+              }
+              completeBadgeReward();
             },
             onCancel: function () {
               showToast(I18N[lang].paymentCancelledMsg);
@@ -2124,7 +2170,7 @@
         if (typeof window.Pi.init === "function") {
           window.Pi.init({ version: "2.0" });
         }
-        const auth = await window.Pi.authenticate(["username"], onIncompletePaymentFound);
+        const auth = await window.Pi.authenticate(["username", "payments"], onIncompletePaymentFound);
         if (auth && auth.user && auth.user.username) {
           userName = auth.user.username;
           saveState();
